@@ -24,6 +24,13 @@
 - การปิดเครือข่ายของ Python ทำที่ระดับ socket ของ Python ไม่ได้ตัดเครือข่ายระดับระบบ
 - ยังไม่ได้ประเมินการแพ็ก PaddleOCR หรือ EasyOCR เข้าแอป Windows
 
+## ตัวกันข้อมูล
+
+- `plan` สร้าง `plan.json` (schema 2) ที่อ้างชุดต้นทางพร้อม hash ของ `dataset.json`, `cases.json`, `boxes.json` และเฉพาะภาพ development
+- `run` (รวม `--download`) และตัวอ่าน Tesseract สร้าง plan ซ้ำจากชุดต้นทางแล้วต้องตรงกันทุกค่า ก่อนโหลดโมเดล เปิด browser หรือสร้างผล `plan.json` แบบเก่าถูกปฏิเสธ ต้องสร้างใหม่
+- Tesseract บันทึก hash ของภาพตัดใน `crops.json` และ `run` ตรวจเทียบ ถ้าไม่มี `crops.json` จะตรวจได้แค่ว่ามีไฟล์ครบ จึงต้องรัน Tesseract ก่อนเสมอ
+- คำว่า synthetic มาจากค่าที่ระบุในชุดข้อมูลเอง ตัวกันจึงป้องกันการใช้ผิดชุดโดยไม่ตั้งใจ ไม่ได้พิสูจน์ที่มาของชุดที่มีคนปลอมขึ้น
+
 ## ทำซ้ำ
 
 รันจาก root ต้องมีชุดสังเคราะห์ตาม [ocr-synthetic.md](ocr-synthetic.md), `desktop/ui-dist` ที่ build แล้ว, Node.js 24, Microsoft Edge และ Python 3.12 สิ่งที่ติดตั้งทั้งหมดอยู่ใต้ `build/ocr-engine-comparison/` ซึ่ง Git ignore ไว้ รายการ package ครบอยู่ที่ `pipFreeze` ในรายงาน ใช้โฟลเดอร์ `work` และไฟล์ผลใหม่ทุกครั้ง

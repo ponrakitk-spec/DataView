@@ -1,7 +1,9 @@
 // Engine comparison only: make the shared crops, then read them with the app's Tesseract.js assets.
 // node desktop/ocr-engine-tesseract.mjs WORK OUTPUT.json
-// WORK/plan.json comes from "ocr_engine_compare.py plan", which admits development images only.
-// Needs Node 24, Microsoft Edge and a built desktop/ui-dist.
+// WORK/plan.json comes from "ocr_engine_compare.py plan". The same Python check verifies it against
+// its source dataset before any image, browser or output is touched.
+// Needs Node 24, Microsoft Edge, .venv-desktop and a built desktop/ui-dist.
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -9,12 +11,23 @@ import { createServer } from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+process.on("uncaughtException", () => {
+  console.error("error: The comparison failed or the plan is not verifiable. Create a new plan.");
+  process.exit(1);
+});
 const [work, output] = process.argv.slice(2);
-if (!work || !output) throw new Error("Expected WORK OUTPUT.json");
+if (!work || !output) throw new Error();
 const desktop = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(desktop, "ui-dist");
 const { chromium } = createRequire(new URL("../web/package.json", import.meta.url))("playwright-core");
-const entries = JSON.parse(await readFile(path.join(work, "plan.json"), "utf8"));
+const planText = await readFile(path.join(work, "plan.json"), "utf8");
+const repository = path.dirname(desktop);
+const checked = spawnSync(path.join(repository, ".venv-desktop/Scripts/python.exe"),
+  ["-B", "-X", "utf8", "-m", "desktop.ocr_engine_compare", "verify"],
+  { cwd: repository, input: planText, encoding: "utf8", windowsHide: true, maxBuffer: 16 * 1024 * 1024 });
+if (checked.status !== 0) throw new Error();
+const entries = JSON.parse(checked.stdout);
+const crops = {};
 await mkdir(path.join(work, "crops")); // Refuses to mix runs.
 
 const server = createServer(async (request, response) => {
@@ -65,9 +78,16 @@ try {
         image.close();
         return canvas.toDataURL("image/png").split(",")[1];
       }, { base64: bytes.toString("base64"), rectangle });
-      await writeFile(path.join(work, "crops", `${entry.id}-${field}.png`), Buffer.from(data, "base64"), { flag: "wx" });
+      const crop = Buffer.from(data, "base64");
+      crops[`${entry.id}-${field}.png`] = createHash("sha256").update(crop).digest("hex");
+      await writeFile(path.join(work, "crops", `${entry.id}-${field}.png`), crop, { flag: "wx" });
     }
   }
+  // Lets the other engines confirm they read exactly these crops of this plan.
+  await writeFile(path.join(work, "crops.json"), JSON.stringify({
+    planSha256: createHash("sha256").update(planText).digest("hex"),
+    files: crops,
+  }), { flag: "wx" });
 
   const coldInitMs = await page.evaluate(async () => {
     const started = performance.now();
@@ -93,15 +113,15 @@ try {
 
   const rows = [];
   for (const entry of entries) {
-    const crops = {};
+    const images = {};
     const started = performance.now();
     for (const field of Object.keys(entry.boxes)) {
-      crops[field] = (await readFile(path.join(work, "crops", `${entry.id}-${field}.png`))).toString("base64");
+      images[field] = (await readFile(path.join(work, "crops", `${entry.id}-${field}.png`))).toString("base64");
     }
     let row;
     try {
       const fields = {};
-      for (const [field, base64] of Object.entries(crops)) {
+      for (const [field, base64] of Object.entries(images)) {
         fields[field] = await page.evaluate(({ base64, field }) => window.readField(base64, field), { base64, field });
       }
       row = { id: entry.id, fields };

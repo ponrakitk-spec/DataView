@@ -1,6 +1,14 @@
 """Local engine comparison guards; invented text only, no images or model imports."""
 from pathlib import Path
+from contextlib import redirect_stdout
+from io import StringIO
+import base64
+import hashlib
+import json
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 try:
     from desktop.ocr_engine_compare import select_development_cases, score_results
@@ -79,6 +87,78 @@ class EngineComparisonTests(unittest.TestCase):
         result = score_results([case()], [row(fields={"name": "สมมติ ทดสอบนำ", "address": "99 ถนนสมมติ ต.ทดสอบ"})])
         self.assertEqual(result["fields"]["name"]["exact"], 0)
         self.assertEqual(result["fields"]["address"]["exact"], 0)
+
+    def run_without_models(self, work, output, download=False):
+        from desktop import ocr_engine_compare as comparison
+        calls = []
+        self.model_calls = calls
+
+        def factory(*args):
+            calls.append("model initialized")
+            return lambda field, image: calls.append(field) or FIELDS[field]
+
+        fake_psutil = SimpleNamespace(Process=lambda: SimpleNamespace(
+            memory_info=lambda: SimpleNamespace(peak_wset=0)))
+        with patch.dict(comparison.ADAPTERS, {"paddle": factory}), \
+                patch.object(comparison, "block_network", lambda: None), \
+                patch.dict("os.environ", {}), \
+                patch.dict("sys.modules", {"psutil": fake_psutil}), redirect_stdout(StringIO()):
+            comparison.run("paddle", work, work / "models", output, 1, download)
+        return calls
+
+    def test_run_rejects_unmarked_or_holdout_plan_before_model_or_output(self):
+        for record in ({"id": "SYN-A"}, {"id": "SYN-A", "split": "holdout", "synthetic": False}):
+            with self.subTest(record=record), TemporaryDirectory() as temporary:
+                work = Path(temporary)
+                (work / "plan.json").write_text(json.dumps([record]), encoding="utf-8")
+                output = work / "result.json"
+                self.reject(self.run_without_models, work, output)
+                self.assertEqual(self.model_calls, [])
+                self.assertFalse(output.exists())
+                self.assertFalse((work / "models").exists())
+
+    def test_run_rejects_empty_plan_before_model_or_output(self):
+        with TemporaryDirectory() as temporary:
+            work = Path(temporary)
+            (work / "plan.json").write_text("[]", encoding="utf-8")
+            self.reject(self.run_without_models, work, work / "result.json")
+            self.assertEqual(self.model_calls, [])
+            self.assertFalse((work / "models").exists())
+
+    def test_download_mode_also_rejects_unvalidated_plan(self):
+        with TemporaryDirectory() as temporary:
+            work = Path(temporary)
+            (work / "plan.json").write_text(json.dumps([{"id": "SYN-A", "split": "validation"}]), encoding="utf-8")
+            self.reject(self.run_without_models, work, work / "result.json", True)
+            self.assertEqual(self.model_calls, [])
+            self.assertFalse((work / "models").exists())
+
+    def test_plan_created_from_reviewed_synthetic_development_can_be_run(self):
+        from desktop import ocr_engine_compare as comparison
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            dataset, work = root / "dataset", root / "work"
+            dataset.mkdir()
+            # An invented transparent pixel, never a document or personal image.
+            pixels = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j0X8AAAAASUVORK5CYII=")
+            image = dataset / "synthetic.png"
+            image.write_bytes(pixels)
+            fingerprint = hashlib.sha256(pixels).hexdigest()
+            item = {**case(), "name": str(image), "imageSha256": fingerprint, "width": 1, "height": 1}
+            annotation = {"id": item["id"], "reviewed": True, "imageSha256": fingerprint,
+                          "boxes": {field: [0, 0, 1, 1] for field in FIELDS}}
+            for filename, content in (("dataset.json", {"synthetic": True}), ("cases.json", [item]), ("boxes.json", [annotation])):
+                (dataset / filename).write_text(json.dumps(content, ensure_ascii=False), encoding="utf-8")
+            with redirect_stdout(StringIO()):
+                comparison.plan(dataset, work)
+            crops = work / "crops"
+            crops.mkdir(exist_ok=True)
+            for field in FIELDS:
+                (crops / f"{item['id']}-{field}.png").write_bytes(pixels)
+            output = work / "result.json"
+            calls = self.run_without_models(work, output)
+            self.assertEqual(calls, ["model initialized", "name", "address"])
+            self.assertEqual(len(json.loads(output.read_text(encoding="utf-8"))["rows"]), 1)
 
 
 if __name__ == "__main__":

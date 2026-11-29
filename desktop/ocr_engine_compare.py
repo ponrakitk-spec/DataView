@@ -4,9 +4,12 @@ Not part of the application. The command line is described in docs/ocr-engine-co
 Engine libraries are imported only inside their own adapter, from their own virtual environment.
 """
 import argparse
+import hashlib
 import json
+import math
 import os
 from pathlib import Path
+import re
 import statistics
 import sys
 import time
@@ -14,6 +17,9 @@ import time
 FIELDS = ("name", "address")
 SPLITS = ("development", "validation", "holdout")
 TITLES = ("นางสาว", "นาง", "นาย")
+PLAN_SCHEMA = 2
+SOURCES = ("dataset.json", "cases.json", "boxes.json")
+SAFE_ID = re.compile(r"[A-Za-z0-9_-]+")
 
 
 def select_development_cases(cases, dataset_root, metadata):
@@ -98,20 +104,85 @@ def write_new(path, value):
         json.dump(value, output, ensure_ascii=False, indent=2)
 
 
-def plan(dataset, work):
-    """List the development images and their drawn boxes for the crop step."""
-    selected = load_selection(dataset)
-    boxes = {item["id"]: item for item in json.loads((dataset / "boxes.json").read_text(encoding="utf-8"))}
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def build_plan(dataset):
+    """Validate the source manifests, then the development images, and describe them."""
+    dataset = Path(dataset).resolve()
+    raw = {name: (dataset / name).read_bytes() for name in SOURCES}
+    metadata, cases, boxes = (json.loads(raw[name].decode("utf-8")) for name in SOURCES)
+    selected = select_development_cases(cases, dataset, metadata)
+    annotations = {item["id"]: item for item in boxes}
+    if len(annotations) != len(boxes):
+        raise ValueError("The box manifest has duplicate records")
     entries = []
     for item in selected:
-        box = boxes.get(item["id"])
-        if not box or box.get("reviewed") is not True or box.get("imageSha256") != item["imageSha256"]:
-            raise ValueError("A development record has no matching box")
-        entries.append({"id": item["id"], "image": item["name"], "imageSha256": item["imageSha256"],
-                        "boxes": {field: box["boxes"][field] for field in FIELDS}})
+        box = annotations.get(item["id"])
+        if (not SAFE_ID.fullmatch(item["id"]) or not box or box.get("reviewed") is not True
+                or box.get("imageSha256") != item.get("imageSha256")):
+            raise ValueError("A development record has an unsafe ID or no matching box")
+        rectangles = {field: box["boxes"][field] for field in FIELDS}
+        for rectangle in rectangles.values():
+            if (len(rectangle) != 4 or not all(type(v) in (int, float) and math.isfinite(v) for v in rectangle)
+                    or not (0 <= rectangle[0] < rectangle[2] and 0 <= rectangle[1] < rectangle[3])):
+                raise ValueError("A development record has an invalid box")
+        entries.append({"id": item["id"], "image": str(Path(item["name"]).resolve()),
+                        "imageSha256": item["imageSha256"], "boxes": rectangles})
+    # Image bytes are read only after every manifest check has passed.
+    if any(digest(Path(entry["image"]).read_bytes()) != entry["imageSha256"] for entry in entries):
+        raise ValueError("A source image does not match its manifest")
+    return {"schema": PLAN_SCHEMA, "dataset": str(dataset),
+            "sources": {name: digest(data) for name, data in raw.items()}, "entries": entries}
+
+
+def verify_plan(text):
+    """Accept a plan only if rebuilding it from its source dataset gives the same plan."""
+    try:
+        plan = json.loads(text)
+        if (not isinstance(plan, dict) or plan.get("schema") != PLAN_SCHEMA
+                or not isinstance(plan.get("dataset"), str) or build_plan(plan["dataset"]) != plan):
+            raise ValueError
+    except Exception:  # Never echo record content or paths.
+        raise ValueError("The comparison plan is not verifiable. Create a new plan") from None
+    return plan["entries"]
+
+
+def load_plan(work):
+    try:
+        text = (work / "plan.json").read_text(encoding="utf-8")
+    except (OSError, UnicodeError):
+        raise ValueError("The comparison plan cannot be read") from None
+    return verify_plan(text)
+
+
+def verify_crops(work, entries):
+    """Require both crops per image, and their recorded hashes when the crop step recorded them."""
+    try:
+        folder = work.resolve() / "crops"
+        paths = [folder / f"{entry['id']}-{field}.png" for entry in entries for field in FIELDS]
+        if any(path.resolve() != path or not path.is_file() for path in paths):
+            raise ValueError
+        record = work / "crops.json"
+        if record.exists():
+            recorded = json.loads(record.read_text(encoding="utf-8"))
+            if (recorded["planSha256"] != digest((work / "plan.json").read_bytes())
+                    or recorded["files"] != {path.name: digest(path.read_bytes()) for path in paths}):
+                raise ValueError
+    except Exception:
+        raise ValueError("The crops do not match the verified plan") from None
+
+
+def plan(dataset, work):
+    """Record the verified development images and their drawn boxes for the crop step."""
+    try:
+        planned = build_plan(dataset)
+    except Exception:
+        raise ValueError("The dataset cannot be verified as synthetic development data") from None
     work.mkdir(parents=True, exist_ok=True)
-    write_new(work / "plan.json", entries)
-    print(f"Planned {len(entries)} development images.")
+    write_new(work / "plan.json", planned)
+    print(f"Planned {len(planned['entries'])} development images.")
 
 
 def block_network():
@@ -197,15 +268,17 @@ ADAPTERS = {"paddle": paddle_adapter, "easyocr": easyocr_adapter}
 
 def run(engine, work, models, output, threads, download):
     """Read the prepared crops with one engine, in that engine's environment."""
-    entries = json.loads((work / "plan.json").read_text(encoding="utf-8"))
+    entries = load_plan(work)  # Before any model folder, model or output exists.
+    if not download:
+        if output.exists():
+            raise ValueError("Results already exist. Choose a new output path")
+        verify_crops(work, entries)
     models.mkdir(parents=True, exist_ok=True)
     if download:
         os.environ["OCR_COMPARE_DOWNLOAD"] = "1"
         ADAPTERS[engine](models.resolve(), threads)
         print("Models are ready.")
         return
-    if output.exists():
-        raise ValueError("Results already exist. Choose a new output path")
     block_network()
     started = time.perf_counter()
     read = ADAPTERS[engine](models.resolve(), threads)
@@ -252,6 +325,7 @@ def main(argv=None):
     runner.add_argument("output", type=Path)
     runner.add_argument("--threads", type=int, default=4)
     runner.add_argument("--download", action="store_true", help="Only fetch the official models")
+    commands.add_parser("verify", help="Check a plan from standard input and print its entries")
     scorer = commands.add_parser("score")
     scorer.add_argument("dataset", type=Path)
     scorer.add_argument("results", type=Path, nargs="+")
@@ -259,12 +333,17 @@ def main(argv=None):
     try:
         if args.command == "plan":
             plan(args.dataset.resolve(), args.work)
+        elif args.command == "verify":
+            print(json.dumps(verify_plan(sys.stdin.buffer.read().decode("utf-8"))))
         elif args.command == "run":
             run(args.engine, args.work, args.models, args.output, args.threads, args.download)
         else:
             score(args.dataset.resolve(), args.results)
     except ValueError as error:
-        parser.exit(1, f"error: {error}\n")
+        # Decoder errors are subclasses and can quote input; show only messages written here.
+        parser.exit(1, f"error: {error if type(error) is ValueError else 'Invalid input'}\n")
+    except Exception:
+        parser.exit(1, "error: The comparison failed\n")
 
 
 if __name__ == "__main__":
