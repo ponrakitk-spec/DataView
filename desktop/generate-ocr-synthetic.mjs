@@ -1,11 +1,13 @@
 // Generate an invented OCR dataset. Takes no images, PDFs or personal data.
-// node desktop/generate-ocr-synthetic.mjs OUTPUT --seed 20261129
+// node desktop/generate-ocr-synthetic.mjs OUTPUT --seed 20261129 [--corpus fresh-v2]
+// Without --corpus the original vocabulary is used and the output is unchanged.
 // Needs Node 24, web/node_modules (playwright-core), desktop/node_modules (font) and Microsoft Edge.
 import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { FRESH_V2 } from "./ocr-synthetic-corpus-fresh.mjs";
 
 const VARIANTS = {
   clear: { type: "image/png" },
@@ -29,6 +31,23 @@ const GIVEN = ["กิ่งแก้ว", "ธีรวัฒน์", "ปิ�
 const FAMILY = ["สมมติวงศ์", "ทดสอบเจริญ", "สังเคราะห์ศรี", "สมมติรุ่งเรือง", "ทดสอบพิทักษ์"];
 const TITLES = ["นาย", "นาย", "นางสาว", "นาง"];
 const PLACES = ["ร่มเย็น", "บัวหลวง", "ทุ่งกว้าง", "น้ำใส", "ป่าสัก"];
+
+// Built-in vocabularies only; no external files are accepted.
+const CORPORA = new Map([[FRESH_V2.id, FRESH_V2]]);
+
+function freshTemplate(corpus, index) {
+  const place = corpus.places[index % corpus.places.length];
+  const area = index % 2
+    ? `ต.ทดสอบ${place} อ.ตัวอย่าง${place} จ.สังเคราะห์`
+    : `ตำบลทดสอบ${place} อำเภอตัวอย่าง${place} จังหวัดสังเคราะห์`;
+  return {
+    templateId: corpus.prefix + "T" + String(index + 1).padStart(2, "0"),
+    title: TITLES[index % TITLES.length],
+    name: `${corpus.given[index]} ${corpus.family[index]}`,
+    addressLines: [`${corpus.house(index)} ถนนสมมติ${place}`, area],
+    taxId: withCheckDigit(corpus.taxBody(index)),
+  };
+}
 
 function template(index) {
   const number = index + 1;
@@ -250,7 +269,7 @@ async function draw({ card, layout, variants, degrees }) {
   return results;
 }
 
-async function generate(output, seed) {
+async function generate(output, seed, corpus) {
   if (existsSync(output)) throw new Error("Output already exists. Choose a new path.");
   const require = createRequire(new URL("../web/package.json", import.meta.url));
   const { chromium } = require("playwright-core");
@@ -263,7 +282,8 @@ async function generate(output, seed) {
       base64: bytes.toString("base64") });
   }
 
-  const splits = assignSplits(seed, GIVEN.length);
+  const templates = GIVEN.map((_, index) => corpus ? freshTemplate(corpus, index) : template(index));
+  const splits = assignSplits(seed, templates.length);
   const cases = [];
   const boxes = [];
   const images = [];
@@ -283,8 +303,8 @@ async function generate(output, seed) {
         document.fonts.add(await face.load());
       }
     }, fonts);
-    for (let index = 0; index < GIVEN.length; index++) {
-      const card = template(index);
+    for (let index = 0; index < templates.length; index++) {
+      const card = templates[index];
       const next = random(seed + index + 1);
       const { minDegrees, maxDegrees } = VARIANTS.skew;
       const degrees = Number(((next() < 0.5 ? -1 : 1) * (minDegrees + next() * (maxDegrees - minDegrees))).toFixed(3));
@@ -316,6 +336,11 @@ async function generate(output, seed) {
     fonts: fonts.map(({ filename, sha256 }) => ({ filename, sha256 })),
     variants: VARIANTS, layout: LAYOUT, templates: parameters,
   };
+  if (corpus) {
+    // Binds the words and numbers actually drawn: SHA-256 of the 20 templates as compact JSON.
+    Object.assign(metadata, { generatorVersion: 2, corpusId: corpus.id,
+      corpusSha256: createHash("sha256").update(JSON.stringify(templates)).digest("hex") });
+  }
   await mkdir(path.dirname(output), { recursive: true });
   await mkdir(output); // Fails instead of reusing a directory created meanwhile.
   await mkdir(path.join(output, "images"));
@@ -327,12 +352,13 @@ async function generate(output, seed) {
   console.log(`Generated ${cases.length} invented images and 48 text cases (seed ${seed}).`);
 }
 
-const [target, flag, value, ...extra] = process.argv.slice(2);
-if (!target || target.startsWith("-") || flag !== "--seed" || !/^\d{1,9}$/.test(value ?? "") || extra.length) {
-  console.error("Expected OUTPUT --seed NUMBER");
+const [target, flag, value, corpusFlag, corpusId, ...extra] = process.argv.slice(2);
+if (!target || target.startsWith("-") || flag !== "--seed" || !/^\d{1,9}$/.test(value ?? "") || extra.length ||
+    (corpusFlag !== undefined && (corpusFlag !== "--corpus" || !CORPORA.has(corpusId)))) {
+  console.error("Expected OUTPUT --seed NUMBER [--corpus fresh-v2]");
   process.exitCode = 1;
 } else {
-  await generate(path.resolve(target), Number(value)).catch(error => {
+  await generate(path.resolve(target), Number(value), CORPORA.get(corpusId)).catch(error => {
     console.error("error: " + error.message);
     process.exitCode = 1;
   });

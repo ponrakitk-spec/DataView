@@ -1,0 +1,73 @@
+{
+  "synthetic": true,
+  "stage": "dataset prepared only; no OCR or scoring was run",
+  "corpusId": "fresh-v2",
+  "corpusSha256": "5de80b74a118237b99a13a8d270ef2e720bbe017a1ef52998f7153741424a8fc",
+  "generatorVersion": 2,
+  "seed": 20261130,
+  "renderer": "Microsoft Edge 158.0.4370.45 headless canvas, playwright-core 1.65.1",
+  "fonts": [
+    {
+      "filename": "ibm-plex-sans-thai-thai-400-normal.woff2",
+      "sha256": "2d66381c26d32bf2a95bfe559d1a5ed5475fcdac3fa128e45a33301010d42056"
+    },
+    {
+      "filename": "ibm-plex-sans-thai-latin-400-normal.woff2",
+      "sha256": "82ddd36544e4776857cce6ab26d0e509d10c1eeddf872c1b16f421489b0096a7"
+    }
+  ],
+  "images": 120,
+  "templates": 20,
+  "splitImages": {
+    "development": 72,
+    "validation": 24,
+    "holdout": 24
+  },
+  "splitTemplates": {
+    "development": 12,
+    "validation": 4,
+    "holdout": 4
+  },
+  "variants": {
+    "clear": 20,
+    "small": 20,
+    "skew": 20,
+    "faint": 20,
+    "blur": 20,
+    "compressed": 20
+  },
+  "checks": {
+    "images": 120,
+    "uniqueImageHashes": 120,
+    "imageHashesMatch": 120,
+    "imageSizesMatch": 120,
+    "boxesInBoundsAndBound": 120,
+    "validTaxChecksum": 120,
+    "sharedGivenNamesWithLegacy": 0,
+    "sharedSurnamesWithLegacy": 0,
+    "sharedAddressesWithLegacy": 0,
+    "sharedTaxIdsWithLegacy": 0,
+    "distinctGivenNames": 20,
+    "distinctSurnames": 20,
+    "textFixturesIdenticalToLegacy": true
+  },
+  "nameMarkCoverage": {
+    "templatesWithToneMarks": 5,
+    "templatesWithUpperVowels": 20,
+    "templatesWithLowerVowels": 12,
+    "templatesWithThanthakhat": 13,
+    "templatesWithSaraAm": 6
+  },
+  "sha256": {
+    "boxes.json": "a38d776ffbbbf9c91aae8c41058972c14d029552fbc117891d22f8958db92c5b",
+    "dataset.json": "efc888aeaf0417fa6230fa60bf857d42ca70f1b8aed43c9dc332cdad18c99e6c",
+    "text-cases.json": "685c2987a0aa2c51437f0dc2c6bd85245cc7f9736e31d9cc81ce968529d3c430",
+    "casesWithoutDirectories": "fa3dd35f0edb9190363ed34cfb728604ab83d5153e66aae1d557c0061442dff8",
+    "allImagesInIdOrder": "8b5b264f0791f68f34d41f949557e3304d46e64d0b2bcdf68b175975eb44d331"
+  },
+  "generatorSha256LfNormalized": {
+    "desktop/generate-ocr-synthetic.mjs": "6932913c49f836e74dc7bafe79e903df63c9c6bd410835357588e637c0324dce",
+    "desktop/ocr-synthetic-corpus-fresh.mjs": "70fae8bd257c247e869ab462dfcd0dbd50a0b8a48d97aa2bbce8a2ffcdea075e"
+  },
+  "textFixtures": "unchanged legacy parser regression; not a new-word test"
+}
