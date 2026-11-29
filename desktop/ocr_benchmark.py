@@ -2,7 +2,10 @@
 
 Install desktop/requirements-ocr-benchmark.txt in the desktop virtual environment.
 prepare SOURCE OUTPUT creates a private cases.json for this certificate template.
-report DATASET RESULTS prints aggregate scores, including the reserved validation set.
+report DATASET RESULTS prints aggregate scores for development and validation.
+It scores against user-reviewed card text (cardExpected with cardReviewed true);
+--answer-source pdf compares with the certificate answers instead, and
+--split holdout is the only way to score the holdout set.
 Raw answers and OCR output belong under the ignored build directory.
 """
 import argparse
@@ -16,6 +19,10 @@ import unicodedata
 from pypdf import PdfReader
 from pypdf.generic import DecodedStreamObject, NameObject
 from fontTools.ttLib import TTFont
+
+
+FIELD_NAMES = ("taxId", "name", "address")
+SPLITS = ("development", "validation", "holdout")
 
 
 def canonical(value):
@@ -119,32 +126,96 @@ def prepare(source, output):
     print(f"Prepared {len(cases)} local pairs. Every third pair is reserved for validation.")
 
 
-def report(dataset, results, fields=("taxId", "name", "address"), raw=False):
-    cases = json.loads((dataset / "cases.json").read_text(encoding="utf-8"))
-    answers = {case["id"]: case for case in cases}
-    rows = json.loads(results.read_text(encoding="utf-8"))
-    ids = [row["id"] for row in rows]
-    if len(ids) != len(set(ids)) or any(key not in answers for key in ids):
-        raise ValueError("Results contain duplicate or unknown sample IDs")
-    for split in ("development", "validation"):
-        selected = [row for row in rows if answers[row["id"]]["split"] == split]
-        expected_count = sum(case["split"] == split for case in cases)
-        print(f"{split}: {len(selected)}/{expected_count} measured")
-        if not selected:
+def read_records(path):
+    """Load a list of records keyed by ID. Messages never quote file content or paths."""
+    try:
+        records = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        raise ValueError("Cannot read an input JSON file") from None
+    if not isinstance(records, list) or not all(
+            isinstance(item, dict) and isinstance(item.get("id"), str) and item["id"]
+            for item in records):
+        raise ValueError("Input must be a list of records with text IDs")
+    keyed = {item["id"]: item for item in records}
+    if len(keyed) != len(records):
+        raise ValueError("Input contains duplicate record IDs")
+    return keyed
+
+
+def reference_answers(case, answer_source):
+    answers = case.get("cardExpected" if answer_source == "card" else "expected")
+    if answer_source == "card" and case.get("cardReviewed") is not True:
+        raise ValueError("Card answers must be reviewed before scoring")
+    if not isinstance(answers, dict) or not all(
+            isinstance(answers.get(field), str) and canonical(answers[field])
+            for field in FIELD_NAMES):
+        raise ValueError("Reference answers are missing or incomplete")
+    return answers
+
+
+def measured_values(row, fields, raw):
+    """Return (values, fields flagged for review). A failed read is blank everywhere."""
+    if "error" in row:
+        if not isinstance(row["error"], str) or not row["error"] or "scan" in row or "rawFields" in row:
+            raise ValueError("A result has an invalid error record")
+        return dict.fromkeys(fields, ""), []
+    scan = row.get("scan")
+    if not isinstance(scan, dict):
+        raise ValueError("A result has no scan")
+    values = row.get("rawFields") if raw else scan.get("fields")
+    review = scan.get("review")
+    if (not isinstance(values, dict) or not all(isinstance(values.get(field), str) for field in fields)
+            or not isinstance(review, list) or not all(isinstance(item, str) for item in review)):
+        raise ValueError("A result has missing or invalid values")
+    return values, review
+
+
+def report(dataset, results, fields=("taxId", "name", "address"), raw=False, *,
+           answer_source="card", split=None):
+    """Print aggregate scores only, after every selected record has been validated."""
+    if answer_source not in ("card", "pdf") or split not in (None, *SPLITS):
+        raise ValueError("Unknown answer source or split")
+    if not fields or any(field not in FIELD_NAMES for field in fields):
+        raise ValueError("Unknown field selection")
+    cases = read_records(dataset / "cases.json")
+    if any(case.get("split") not in SPLITS for case in cases.values()):
+        raise ValueError("Dataset contains a missing or unknown split")
+    rows = read_records(results)
+    if any(key not in cases for key in rows):
+        raise ValueError("Results contain unknown record IDs")
+    # The holdout split is scored only on request.
+    chosen = (split,) if split else ("development", "validation")
+    selected = {key: case for key, case in cases.items() if case["split"] in chosen}
+    if not selected:
+        raise ValueError("The selected split is empty")
+    if any(key not in rows for key in selected):
+        raise ValueError("Results are incomplete for the selected split")
+
+    lines = []
+    for name in chosen:
+        pairs = [(reference_answers(case, answer_source), *measured_values(rows[key], fields, raw))
+                 for key, case in selected.items() if case["split"] == name]
+        total = len(pairs)
+        lines.append(f"{name}: {total}/{total} measured, source={answer_source}")
+        if not total:
             continue
         for field in fields:
-            exact, scores, unflagged = 0, [], 0
-            for row in selected:
-                actual = row["rawFields"][field] if raw else row["scan"]["fields"][field]
-                expected = answers[row["id"]]["expected"][field]
+            exact, scores, blank, unflagged = 0, [], 0, 0
+            for answers, values, review in pairs:
+                actual, expected = values[field], answers[field]
                 matched = canonical(actual) == canonical(expected)
+                empty = not canonical(actual)
                 exact += matched
                 scores.append(similarity(actual, expected))
-                unflagged += bool(actual and not matched and field not in row["scan"]["review"])
-            print(f"  {field}: exact={exact}/{len(selected)}, "
-                  f"character similarity={100 * sum(scores) / len(scores):.1f}%, "
-                  f"wrong without review={unflagged}")
-    print("Comparison normalizes Unicode and whitespace. Spelling and address abbreviations remain literal.")
+                blank += empty
+                unflagged += not empty and not matched and field not in review
+            lines.append(f"  {field}: exact={exact}/{total}, "
+                         f"character similarity={100 * sum(scores) / total:.1f}%, "
+                         f"blank={blank}, wrong without review={unflagged}")
+    lines.append("Comparison normalizes Unicode and whitespace. Spelling and address abbreviations remain literal.")
+    if answer_source == "pdf":
+        lines.append("PDF answers measure the certificate output, not the accuracy of reading card text.")
+    print("\n".join(lines))
 
 
 if __name__ == "__main__":
@@ -160,8 +231,16 @@ if __name__ == "__main__":
                              default=("taxId", "name", "address"))
     report_args.add_argument("--raw", action="store_true",
                              help="Measure diagnostic text before field acceptance")
+    report_args.add_argument("--answer-source", choices=("card", "pdf"), default="card",
+                             help="Reviewed card text (default) or certificate PDF answers")
+    report_args.add_argument("--split", choices=SPLITS,
+                             help="Score one split; the default is development and validation")
     args = parser.parse_args()
     if args.command == "prepare":
         prepare(args.source, args.output)
     else:
-        report(args.dataset, args.results, args.fields, args.raw)
+        try:
+            report(args.dataset, args.results, args.fields, args.raw,
+                   answer_source=args.answer_source, split=args.split)
+        except ValueError as error:
+            parser.exit(1, f"error: {error}\n")
