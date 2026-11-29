@@ -1,0 +1,120 @@
+{
+  "synthetic": true,
+  "stage": "dataset prepared only; no OCR or scoring was run",
+  "status": "fresh-v3 awaits review; fresh-v2 is kept but was not chosen as the main dataset",
+  "corpusId": "fresh-v3",
+  "corpusSha256": "d0ddaf29300d16a32a43c8c0e15856da07976ff67e25e7a2a73882a7fb696ad0",
+  "generatorVersion": 3,
+  "splitPolicy": {
+    "description": "Shuffle the 20 templates with the seeded generator (positions 0-11 development, 12-15 validation, 16-19 holdout) and keep the first shuffle in which every split meets the minimums.",
+    "maximumShuffles": 10000,
+    "counted": "the full NFC name, once per template",
+    "toneTemplates": {
+      "development": 6,
+      "validation": 2,
+      "holdout": 2
+    },
+    "everySplit": {
+      "upperVowel": "[\\u0e31\\u0e34-\\u0e37\\u0e47\\u0e4d]",
+      "lowerVowel": "[\\u0e38-\\u0e3a]",
+      "saraAm": "\\u0e33",
+      "thanthakhat": "\\u0e4c"
+    },
+    "tone": "[\\u0e48-\\u0e4b]"
+  },
+  "splitPolicySha256": "3baa946b35ae8ed794d1680e2c09c4e1cddebe4517b426c8989a84f372fcfa2d",
+  "seed": 20261130,
+  "renderer": "Microsoft Edge 158.0.4370.45 headless canvas, playwright-core 1.65.1",
+  "fonts": [
+    {
+      "filename": "ibm-plex-sans-thai-thai-400-normal.woff2",
+      "sha256": "2d66381c26d32bf2a95bfe559d1a5ed5475fcdac3fa128e45a33301010d42056"
+    },
+    {
+      "filename": "ibm-plex-sans-thai-latin-400-normal.woff2",
+      "sha256": "82ddd36544e4776857cce6ab26d0e509d10c1eeddf872c1b16f421489b0096a7"
+    }
+  ],
+  "images": 120,
+  "templates": 20,
+  "splitImages": {
+    "development": 72,
+    "validation": 24,
+    "holdout": 24
+  },
+  "variants": {
+    "clear": 20,
+    "small": 20,
+    "skew": 20,
+    "faint": 20,
+    "blur": 20,
+    "compressed": 20
+  },
+  "checks": {
+    "images": 120,
+    "uniqueImageHashes": 120,
+    "imageHashesMatch": 120,
+    "imageSizesMatch": 120,
+    "boxesInBoundsAndBound": 120,
+    "validTaxChecksum": 120,
+    "distinctGivenNames": 20,
+    "distinctSurnames": 20,
+    "sharedGivenNamesWithLegacy": 0,
+    "sharedSurnamesWithLegacy": 0,
+    "sharedAddressesWithLegacy": 0,
+    "sharedTaxIdsWithLegacy": 0,
+    "textFixturesIdenticalToLegacy": true
+  },
+  "nameMarkCoverage": {
+    "development": {
+      "templates": 12,
+      "tone": 7,
+      "upperVowel": 12,
+      "lowerVowel": 6,
+      "saraAm": 4,
+      "thanthakhat": 6
+    },
+    "validation": {
+      "templates": 4,
+      "tone": 3,
+      "upperVowel": 4,
+      "lowerVowel": 1,
+      "saraAm": 1,
+      "thanthakhat": 3
+    },
+    "holdout": {
+      "templates": 4,
+      "tone": 2,
+      "upperVowel": 4,
+      "lowerVowel": 2,
+      "saraAm": 1,
+      "thanthakhat": 2
+    },
+    "all": {
+      "templates": 20,
+      "tone": 12,
+      "upperVowel": 20,
+      "lowerVowel": 9,
+      "saraAm": 6,
+      "thanthakhat": 11
+    }
+  },
+  "sharedWithFreshV2": {
+    "given": 12,
+    "surname": 17,
+    "imageIds": 0
+  },
+  "sha256": {
+    "boxes.json": "11a983ee99d971a2242563f585d66074350c945ce1fd273d4a5d8d4235e66950",
+    "dataset.json": "0cd027ad285974cfc8d2d3152b202ecb74410509db34893209a27a0e203834ac",
+    "text-cases.json": "685c2987a0aa2c51437f0dc2c6bd85245cc7f9736e31d9cc81ce968529d3c430",
+    "casesWithoutDirectories": "2e3f0787541065e93f1905e79666935c2e7d2874c00b4a7142b0ba983cac1db5",
+    "allImagesInIdOrder": "080e911c434e0cae4a08f807447d97e81b989f553a38f0a1d3a81f6a5ce0245c"
+  },
+  "sourceSha256LfNormalized": {
+    "desktop/generate-ocr-synthetic.mjs": "e99ad8869f35888b7bc92c43a86a19fc27c62735a5af6dacbc4d9be4167209dc",
+    "desktop/ocr-synthetic-corpus-balanced.mjs": "a636fab435dce6ea957b65684e6cdfe55af7de7d4c3a611f4fa231102748eaf4",
+    "desktop/ocr-synthetic-corpus-fresh.mjs": "70fae8bd257c247e869ab462dfcd0dbd50a0b8a48d97aa2bbce8a2ffcdea075e"
+  },
+  "textFixtures": "unchanged legacy parser regression; not a new-word test"
+}

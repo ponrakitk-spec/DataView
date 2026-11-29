@@ -1,5 +1,5 @@
 // Generate an invented OCR dataset. Takes no images, PDFs or personal data.
-// node desktop/generate-ocr-synthetic.mjs OUTPUT --seed 20261129 [--corpus fresh-v2]
+// node desktop/generate-ocr-synthetic.mjs OUTPUT --seed 20261129 [--corpus fresh-v2|fresh-v3]
 // Without --corpus the original vocabulary is used and the output is unchanged.
 // Needs Node 24, web/node_modules (playwright-core), desktop/node_modules (font) and Microsoft Edge.
 import { createHash } from "node:crypto";
@@ -8,6 +8,7 @@ import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { FRESH_V2 } from "./ocr-synthetic-corpus-fresh.mjs";
+import { FRESH_V3 } from "./ocr-synthetic-corpus-balanced.mjs";
 
 const VARIANTS = {
   clear: { type: "image/png" },
@@ -33,7 +34,7 @@ const TITLES = ["นาย", "นาย", "นางสาว", "นาง"];
 const PLACES = ["ร่มเย็น", "บัวหลวง", "ทุ่งกว้าง", "น้ำใส", "ป่าสัก"];
 
 // Built-in vocabularies only; no external files are accepted.
-const CORPORA = new Map([[FRESH_V2.id, FRESH_V2]]);
+const CORPORA = new Map([FRESH_V2, FRESH_V3].map(corpus => [corpus.id, corpus]));
 
 function freshTemplate(corpus, index) {
   const place = corpus.places[index % corpus.places.length];
@@ -185,6 +186,30 @@ function assignSplits(seed, count) {
   return splits;
 }
 
+// For a corpus with a split policy: the first seeded shuffle that meets its text coverage.
+function assignCoveredSplits(seed, names, policy) {
+  const next = random(seed);
+  const order = names.map((_, index) => index);
+  const tone = new RegExp(policy.tone);
+  for (let attempt = 0; attempt < policy.maximumShuffles; attempt++) {
+    for (let index = order.length - 1; index > 0; index--) {
+      const other = Math.floor(next() * (index + 1));
+      [order[index], order[other]] = [order[other], order[index]];
+    }
+    const groups = { development: order.slice(0, 12), validation: order.slice(12, 16), holdout: order.slice(16) };
+    const covered = Object.entries(groups).every(([split, members]) => {
+      const texts = members.map(member => names[member].normalize("NFC"));
+      return texts.filter(text => tone.test(text)).length >= policy.toneTemplates[split] &&
+        Object.values(policy.everySplit).every(pattern => texts.some(text => new RegExp(pattern).test(text)));
+    });
+    if (!covered) continue;
+    const splits = [];
+    for (const [split, members] of Object.entries(groups)) for (const member of members) splits[member] = split;
+    return splits;
+  }
+  throw new Error("No split meets the corpus coverage policy");
+}
+
 // Runs in the browser page.
 async function draw({ card, layout, variants, degrees }) {
   const [width, height] = layout.canvas;
@@ -283,7 +308,10 @@ async function generate(output, seed, corpus) {
   }
 
   const templates = GIVEN.map((_, index) => corpus ? freshTemplate(corpus, index) : template(index));
-  const splits = assignSplits(seed, templates.length);
+  // Decided before the browser opens, so an impossible policy produces nothing.
+  const splits = corpus?.splitPolicy
+    ? assignCoveredSplits(seed, templates.map(card => card.name), corpus.splitPolicy)
+    : assignSplits(seed, templates.length);
   const cases = [];
   const boxes = [];
   const images = [];
@@ -338,8 +366,12 @@ async function generate(output, seed, corpus) {
   };
   if (corpus) {
     // Binds the words and numbers actually drawn: SHA-256 of the 20 templates as compact JSON.
-    Object.assign(metadata, { generatorVersion: 2, corpusId: corpus.id,
+    Object.assign(metadata, { generatorVersion: corpus.version ?? 2, corpusId: corpus.id,
       corpusSha256: createHash("sha256").update(JSON.stringify(templates)).digest("hex") });
+  }
+  if (corpus?.splitPolicy) {
+    Object.assign(metadata, { splitPolicy: corpus.splitPolicy,
+      splitPolicySha256: createHash("sha256").update(JSON.stringify(corpus.splitPolicy)).digest("hex") });
   }
   await mkdir(path.dirname(output), { recursive: true });
   await mkdir(output); // Fails instead of reusing a directory created meanwhile.
@@ -355,7 +387,7 @@ async function generate(output, seed, corpus) {
 const [target, flag, value, corpusFlag, corpusId, ...extra] = process.argv.slice(2);
 if (!target || target.startsWith("-") || flag !== "--seed" || !/^\d{1,9}$/.test(value ?? "") || extra.length ||
     (corpusFlag !== undefined && (corpusFlag !== "--corpus" || !CORPORA.has(corpusId)))) {
-  console.error("Expected OUTPUT --seed NUMBER [--corpus fresh-v2]");
+  console.error("Expected OUTPUT --seed NUMBER [--corpus fresh-v2|fresh-v3]");
   process.exitCode = 1;
 } else {
   await generate(path.resolve(target), Number(value), CORPORA.get(corpusId)).catch(error => {
