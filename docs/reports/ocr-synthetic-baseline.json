@@ -1,0 +1,136 @@
+{
+  "synthetic": true,
+  "stage": "baseline before any OCR change",
+  "seed": 20261129,
+  "generatorVersion": 1,
+  "renderer": "Microsoft Edge 158.0.4370.45 headless canvas, playwright-core 1.65.1",
+  "fonts": [
+    {
+      "filename": "ibm-plex-sans-thai-thai-400-normal.woff2",
+      "sha256": "2d66381c26d32bf2a95bfe559d1a5ed5475fcdac3fa128e45a33301010d42056"
+    },
+    {
+      "filename": "ibm-plex-sans-thai-latin-400-normal.woff2",
+      "sha256": "82ddd36544e4776857cce6ab26d0e509d10c1eeddf872c1b16f421489b0096a7"
+    }
+  ],
+  "node": "24.11.0",
+  "ocrSourceCommit": "a77bfc1",
+  "executable": {
+    "path": "release/DataView.exe",
+    "sha256": "b0086cc2fd97e16ab82245eb8a69046878c1bbe2c331dce73518751204fe4e05"
+  },
+  "images": {
+    "method": "readCard through the EXE (benchmark-ocr.mjs), scored by ocr_benchmark report, source=card",
+    "holdout": "generated but not measured",
+    "averageMsPerImage": 2198,
+    "development": {
+      "measured": 72,
+      "total": 72,
+      "taxId": {
+        "exact": 72,
+        "characterSimilarityPercent": 100.0,
+        "blank": 0,
+        "wrongWithoutReview": 0
+      },
+      "name": {
+        "exact": 54,
+        "characterSimilarityPercent": 98.4,
+        "blank": 0,
+        "wrongWithoutReview": 0
+      },
+      "address": {
+        "exact": 24,
+        "characterSimilarityPercent": 89.6,
+        "blank": 0,
+        "wrongWithoutReview": 0
+      }
+    },
+    "validation": {
+      "measured": 24,
+      "total": 24,
+      "taxId": {
+        "exact": 24,
+        "characterSimilarityPercent": 100.0,
+        "blank": 0,
+        "wrongWithoutReview": 0
+      },
+      "name": {
+        "exact": 20,
+        "characterSimilarityPercent": 98.8,
+        "blank": 0,
+        "wrongWithoutReview": 0
+      },
+      "address": {
+        "exact": 8,
+        "characterSimilarityPercent": 77.2,
+        "blank": 0,
+        "wrongWithoutReview": 0
+      }
+    }
+  },
+  "text": {
+    "method": "field extractor per case, NFKC without whitespace; review from combineCardAttempts and the readCard rule",
+    "total": {
+      "total": 48,
+      "value": 41,
+      "review": 48,
+      "both": 41
+    },
+    "categories": {
+      "title": {
+        "total": 6,
+        "value": 6,
+        "review": 6,
+        "both": 6
+      },
+      "tone": {
+        "total": 6,
+        "value": 6,
+        "review": 6,
+        "both": 6
+      },
+      "noise": {
+        "total": 6,
+        "value": 0,
+        "review": 6,
+        "both": 0
+      },
+      "multiline_address": {
+        "total": 6,
+        "value": 6,
+        "review": 6,
+        "both": 6
+      },
+      "abbreviation": {
+        "total": 6,
+        "value": 6,
+        "review": 6,
+        "both": 6
+      },
+      "thai_digits": {
+        "total": 6,
+        "value": 6,
+        "review": 6,
+        "both": 6
+      },
+      "stop_date": {
+        "total": 6,
+        "value": 5,
+        "review": 6,
+        "both": 5
+      },
+      "rejection": {
+        "total": 6,
+        "value": 6,
+        "review": 6,
+        "both": 6
+      }
+    }
+  },
+  "targets": {
+    "textExact": "48/48",
+    "nameImages": "20/24",
+    "addressImages": "17/24"
+  }
+}
