@@ -1,0 +1,79 @@
+{
+  "synthetic": true,
+  "split": "development",
+  "corpusId": "fresh-v3",
+  "stage": "experiment only; the application is unchanged",
+  "images": 72,
+  "names": {
+    "app": {
+      "exact": 58,
+      "blank": 0,
+      "similarity": 98.6,
+      "needsReview": 72,
+      "addressAndTaxIdUnchanged": 72
+    },
+    "profileVote": {
+      "exact": 62,
+      "blank": 0,
+      "similarity": 99.1,
+      "needsReview": 72,
+      "addressAndTaxIdUnchanged": 72
+    },
+    "engineVote": {
+      "exact": 60,
+      "blank": 0,
+      "similarity": 98.9,
+      "needsReview": 72,
+      "addressAndTaxIdUnchanged": 72
+    }
+  },
+  "engineVoteAgainstApp": {
+    "gained": 7,
+    "previouslyExactLost": 5,
+    "keptExact": 53
+  },
+  "engineVoteAgainstProfileVote": {
+    "gained": 2,
+    "previouslyExactLost": 4,
+    "keptExact": 58
+  },
+  "profileVoteAgainstApp": {
+    "gained": 5,
+    "previouslyExactLost": 1,
+    "keptExact": 57
+  },
+  "fallbackReasons": {
+    "noAcceptedLine": 19
+  },
+  "criteria": {
+    "exactNamesAboveProfileVote": false,
+    "noPreviouslyExactNameLost": false,
+    "similarityNotBelowBoth": false,
+    "blankNotAboveBoth": true,
+    "addressAndTaxIdUnchanged": true,
+    "everyNameNeedsReview": true
+  },
+  "criteriaMet": false,
+  "msPerImage": {
+    "appBaseline": {
+      "mean": 2332,
+      "median": 2300,
+      "p95": 2965
+    },
+    "paddleDetectAndRead": {
+      "mean": 416,
+      "median": 414,
+      "p95": 625
+    }
+  },
+  "coldInitMs": 1833,
+  "peakWorkingSetBytesPaddle": 462151680,
+  "executionLockSha256": "68ef954e8b3d542e295d9f5c24cfa8c66b36ecb6195af01706d5005e502ff6ee",
+  "parentLockSha256": "35ef072f4eda103296d173655e074f91ea2e4f1be64ed4a4934cea9dc208f063",
+  "runtime": {
+    "edge": "158.0.4370.45",
+    "node": "v24.11.0",
+    "pythonDesktop": "3.12.0",
+    "pythonPaddle": "Python 3.12.0"
+  }
+}
