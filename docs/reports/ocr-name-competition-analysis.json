@@ -1,0 +1,320 @@
+{
+  "synthetic": true,
+  "split": "development",
+  "images": 72,
+  "stage": "offline analysis of saved results; no rule was changed or tried",
+  "control": {
+    "productionReplayEqualsSaved": 72,
+    "total": 72,
+    "imageBytesRevalidated": false,
+    "configIsFromBeforeTheLaterGuardFix": true
+  },
+  "formula": "confidence + 10 * distinct agreeing profiles + 30 * profileScore({}, profile, name); equal scores keep attempt order, the added candidate last",
+  "all72": {
+    "outcomes": {
+      "lostCompetition": 12,
+      "noAcceptedLine": 15,
+      "replacedBaseline": 6,
+      "sameAsBaseline": 39
+    },
+    "gained": 5,
+    "previouslyExactLost": 1,
+    "baselineExact": 54,
+    "finalExact": 58
+  },
+  "correctCandidateWhereBaselineWrong": {
+    "images": 14,
+    "becameExact": 5,
+    "byOutcome": {
+      "lostCompetition": 9,
+      "replacedBaseline": 5
+    },
+    "notChosen": {
+      "images": 9,
+      "candidateClass": {
+        "exact": 9
+      },
+      "baselineExact": 0,
+      "winnerSource": {
+        "contrast": 2,
+        "original": 4,
+        "tesseractNameLine": 3
+      },
+      "winnerConfidence": {
+        "min": 92,
+        "median": 93,
+        "max": 93
+      },
+      "winnerAgreeingProfiles": {
+        "2": 6,
+        "3": 3
+      },
+      "winnerScore": {
+        "min": 127,
+        "median": 128,
+        "max": 138
+      },
+      "candidateMinSegmentConfidence": {
+        "min": 95.67,
+        "median": 98.41,
+        "max": 99.1
+      },
+      "candidateAgreeingProfiles": {
+        "1": 9
+      },
+      "candidateScore": {
+        "min": 120.67,
+        "median": 123.41,
+        "max": 124.1
+      },
+      "winningMargin": {
+        "min": 3.4,
+        "median": 6.33,
+        "max": 14.65
+      },
+      "imagesWithNoOtherText": 0,
+      "opponentAgreeingProfiles": {
+        "1": 9
+      },
+      "opponentConfidence": {
+        "min": 95.67,
+        "median": 98.41,
+        "max": 99.1
+      },
+      "candidateHadHigherRawConfidenceButLost": 9,
+      "imagesWithTiedTopScore": 0,
+      "imagesWhereAppendingChangedAgreement": 0,
+      "baselineTextErrors": {
+        "missing above or below vowel mark": 2,
+        "missing tone mark": 4,
+        "replaced above or below vowel mark": 3,
+        "replaced consonant": 1
+      },
+      "candidateTextErrors": {}
+    },
+    "chosen": {
+      "images": 5,
+      "candidateClass": {
+        "exact": 5
+      },
+      "baselineExact": 0,
+      "winnerSource": {
+        "paddleNameLine": 5
+      },
+      "winnerConfidence": {
+        "min": 95.49,
+        "median": 98.27,
+        "max": 98.98
+      },
+      "winnerAgreeingProfiles": {
+        "1": 4,
+        "2": 1
+      },
+      "winnerScore": {
+        "min": 120.49,
+        "median": 123.64,
+        "max": 133.05
+      },
+      "candidateMinSegmentConfidence": {
+        "min": 95.49,
+        "median": 98.27,
+        "max": 98.98
+      },
+      "candidateAgreeingProfiles": {
+        "1": 4,
+        "2": 1
+      },
+      "candidateScore": {
+        "min": 120.49,
+        "median": 123.64,
+        "max": 133.05
+      },
+      "winningMargin": {
+        "min": 5.05,
+        "median": 6.62,
+        "max": 7.64
+      },
+      "imagesWithNoOtherText": 1,
+      "opponentAgreeingProfiles": {
+        "1": 3,
+        "2": 1
+      },
+      "opponentConfidence": {
+        "min": 91,
+        "median": 92.0,
+        "max": 93
+      },
+      "candidateHadHigherRawConfidenceButLost": 0,
+      "imagesWithTiedTopScore": 0,
+      "imagesWhereAppendingChangedAgreement": 1,
+      "baselineTextErrors": {
+        "missing above or below vowel mark": 5,
+        "missing consonant": 10,
+        "missing other combining mark": 1,
+        "missing spacing vowel or sign": 3,
+        "missing tone mark": 1,
+        "replaced above or below vowel mark": 1,
+        "replaced consonant": 1
+      },
+      "candidateTextErrors": {}
+    }
+  },
+  "previouslyExactLost": {
+    "images": 1,
+    "candidateClass": {
+      "near": 1
+    },
+    "baselineExact": 1,
+    "winnerSource": {
+      "paddleNameLine": 1
+    },
+    "winnerConfidence": {
+      "min": 94.18,
+      "median": 94.18,
+      "max": 94.18
+    },
+    "winnerAgreeingProfiles": {
+      "1": 1
+    },
+    "winnerScore": {
+      "min": 119.18,
+      "median": 119.18,
+      "max": 119.18
+    },
+    "candidateMinSegmentConfidence": {
+      "min": 94.18,
+      "median": 94.18,
+      "max": 94.18
+    },
+    "candidateAgreeingProfiles": {
+      "1": 1
+    },
+    "candidateScore": {
+      "min": 119.18,
+      "median": 119.18,
+      "max": 119.18
+    },
+    "winningMargin": {
+      "min": 1.18,
+      "median": 1.18,
+      "max": 1.18
+    },
+    "imagesWithNoOtherText": 0,
+    "opponentAgreeingProfiles": {
+      "1": 1
+    },
+    "opponentConfidence": {
+      "min": 93,
+      "median": 93,
+      "max": 93
+    },
+    "candidateHadHigherRawConfidenceButLost": 0,
+    "imagesWithTiedTopScore": 0,
+    "imagesWhereAppendingChangedAgreement": 0,
+    "baselineTextErrors": {},
+    "candidateTextErrors": {
+      "missing above or below vowel mark": 1
+    }
+  },
+  "lostCompetition": {
+    "all": {
+      "images": 12,
+      "candidateClass": {
+        "exact": 9,
+        "near": 3
+      },
+      "baselineExact": 3,
+      "winnerSource": {
+        "contrast": 2,
+        "original": 5,
+        "tesseractNameLine": 5
+      },
+      "winnerConfidence": {
+        "min": 92,
+        "median": 93.0,
+        "max": 94
+      },
+      "winnerAgreeingProfiles": {
+        "2": 7,
+        "3": 5
+      },
+      "winnerScore": {
+        "min": 127,
+        "median": 128.0,
+        "max": 139
+      },
+      "candidateMinSegmentConfidence": {
+        "min": 77.48,
+        "median": 98.28,
+        "max": 99.1
+      },
+      "candidateAgreeingProfiles": {
+        "1": 12
+      },
+      "candidateScore": {
+        "min": 102.48,
+        "median": 123.28,
+        "max": 124.1
+      },
+      "winningMargin": {
+        "min": 3.4,
+        "median": 10.93,
+        "max": 25.52
+      },
+      "imagesWithNoOtherText": 0,
+      "opponentAgreeingProfiles": {
+        "1": 12
+      },
+      "opponentConfidence": {
+        "min": 77.48,
+        "median": 98.28,
+        "max": 99.1
+      },
+      "candidateHadHigherRawConfidenceButLost": 9,
+      "imagesWithTiedTopScore": 0,
+      "imagesWhereAppendingChangedAgreement": 0,
+      "baselineTextErrors": {
+        "missing above or below vowel mark": 2,
+        "missing tone mark": 4,
+        "replaced above or below vowel mark": 3,
+        "replaced consonant": 1
+      },
+      "candidateTextErrors": {
+        "extra above or below vowel mark": 1,
+        "extra consonant": 1,
+        "replaced consonant": 1
+      }
+    },
+    "byCandidateAndBaseline": {
+      "candidate exact, baseline wrong": 9,
+      "candidate near, baseline exact": 3
+    }
+  },
+  "rawConfidenceOfNameAttempts": {
+    "tesseract": {
+      "min": 90,
+      "median": 93.0,
+      "max": 94
+    },
+    "paddle": {
+      "min": 0,
+      "median": 97.81,
+      "max": 99.71
+    },
+    "note": "the two engines' confidences are not calibrated to each other"
+  },
+  "inputSha256": {
+    "plan.json": "6ee4b148d6604ba9504351b4b7ac8edc7b2bcdac39042cf2ea1f0698081ec8c6",
+    "capture.json": "b174742ad7e430cc2a5cd60e963388ab39c68f38cdb00888e1646481ac2469b2",
+    "crops.json": "86bc86070577609348eabd8bfd023df60beca33fcf03ecbd3404c0da575d5e39",
+    "config.json": "b42f518931824ff4ad7e4ded9cf2488613cc90a4a31c6e476f2f77d520cf74c6",
+    "segments.json": "5b20130426e059c499aa15da8b2f653da065c7db18dc3b4fc7b87adb3f90e628",
+    "decisions.json": "c3a587e814e4d802a2cea60eec64e12c65a3a79378ee521b40e705a707ed09eb",
+    "cases.json": "67e072c843dde450de3301a1fc328086a521e91aaef55431a919727e88041d05",
+    "dataset.json": "0e4d88d307fb15bcccd6fe1ddeb80df86c49b6f2683cb08b1a87bb2500bf2704"
+  },
+  "sourceSha256": {
+    "web/src/lib/withholding-ocr.ts": "dcee29e040fc070fcfa179abfa560530df3c29e0758e02bbf23d8633cf0bc2e5",
+    "desktop/ocr-name-value-trial.mjs": "348e525e2ac13c0382ec5558bccc3deac19fd2a5ceaff751a5946b647107efda"
+  }
+}
