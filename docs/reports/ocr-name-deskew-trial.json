@@ -1,0 +1,278 @@
+{
+  "synthetic": true,
+  "split": "development",
+  "seed": 20261129,
+  "images": 72,
+  "stage": "experiment only; the application is unchanged",
+  "baselineControl": {
+    "total": 72,
+    "equalToEarlierCapture": {
+      "name": 72,
+      "address": 72,
+      "taxId": 72,
+      "regionRectangle": 72,
+      "cropBytes": 72
+    }
+  },
+  "results": {
+    "all": {
+      "images": 72,
+      "before": {
+        "exact": 54,
+        "blank": 1,
+        "similarity": 97.2,
+        "needsReview": 72,
+        "coverageFull": 60,
+        "coverage": {
+          "min": 0.0,
+          "median": 1.0,
+          "max": 1.0
+        }
+      },
+      "after": {
+        "exact": 52,
+        "blank": 1,
+        "similarity": 96.7,
+        "needsReview": 72,
+        "coverageFull": 72,
+        "coverage": {
+          "min": 1.0,
+          "median": 1.0,
+          "max": 1.0
+        }
+      },
+      "gained": 1,
+      "previouslyExactLost": 3,
+      "unchanged": {
+        "name": 67,
+        "address": 72,
+        "taxId": 72
+      },
+      "exactAddressAndTaxId": {
+        "address": 24,
+        "taxId": 72
+      }
+    },
+    "skew": {
+      "images": 12,
+      "before": {
+        "exact": 9,
+        "blank": 0,
+        "similarity": 98.2,
+        "needsReview": 12,
+        "coverageFull": 0,
+        "coverage": {
+          "min": 0.0,
+          "median": 0.012,
+          "max": 0.174
+        }
+      },
+      "after": {
+        "exact": 7,
+        "blank": 0,
+        "similarity": 95.3,
+        "needsReview": 12,
+        "coverageFull": 12,
+        "coverage": {
+          "min": 1.0,
+          "median": 1.0,
+          "max": 1.0
+        }
+      },
+      "gained": 1,
+      "previouslyExactLost": 3,
+      "unchanged": {
+        "name": 7,
+        "address": 12,
+        "taxId": 12
+      },
+      "exactAddressAndTaxId": {
+        "address": 6,
+        "taxId": 12
+      }
+    },
+    "other": {
+      "images": 60,
+      "before": {
+        "exact": 45,
+        "blank": 1,
+        "similarity": 96.9,
+        "needsReview": 60,
+        "coverageFull": 60,
+        "coverage": {
+          "min": 1.0,
+          "median": 1.0,
+          "max": 1.0
+        }
+      },
+      "after": {
+        "exact": 45,
+        "blank": 1,
+        "similarity": 96.9,
+        "needsReview": 60,
+        "coverageFull": 60,
+        "coverage": {
+          "min": 1.0,
+          "median": 1.0,
+          "max": 1.0
+        }
+      },
+      "gained": 0,
+      "previouslyExactLost": 0,
+      "unchanged": {
+        "name": 60,
+        "address": 60,
+        "taxId": 60
+      },
+      "exactAddressAndTaxId": {
+        "address": 18,
+        "taxId": 60
+      }
+    }
+  },
+  "criteria": {
+    "skewReferenceFullyCovered": true,
+    "noPreviouslyExactNameLost": false,
+    "nameExactAbove54": false,
+    "similarityNotBelow97_2": false,
+    "blankAtMost1": true,
+    "otherImagesUnchanged": true,
+    "addressAndTaxIdUnchanged": true
+  },
+  "criteriaMet": false,
+  "counts": {
+    "triggered": 12,
+    "rotations": 12,
+    "extraReadingPasses": 12,
+    "candidateUsed": 12,
+    "fallback": {
+      "error": 0,
+      "stillSkewed": 0,
+      "emptyName": 0
+    },
+    "rotatedPassKind": {
+      "row": 12,
+      "band": 0
+    }
+  },
+  "rotatedPassAddressNotUsed": {
+    "images": 12,
+    "exact": 2,
+    "baselineExactOnSameImages": 6
+  },
+  "msPerImage": {
+    "baseline": {
+      "mean": 2215,
+      "median": 2182,
+      "p95": 2806
+    },
+    "proposed": {
+      "mean": 2395,
+      "median": 2194,
+      "p95": 3565
+    },
+    "extraOnTriggered": {
+      "mean": 1078,
+      "median": 1044,
+      "p95": 1357
+    }
+  },
+  "checks": {
+    "rotatedMatrixPixelCorrelation": {
+      "min": 1.0,
+      "median": 1.0,
+      "max": 1.0
+    }
+  },
+  "config": {
+    "limitRadians": 0.035,
+    "rotationsPerImage": 1,
+    "sign": 1,
+    "angleSource": "thai, else bilingual",
+    "result": "name candidate of readCardText on the rotated canvas; baseline when empty, failed or still skewed",
+    "harnessSha256": "357ff7a83cf6439304914bb80169f75d00bc43c8928ea1c3d6503f075bbe666e",
+    "instrumented": {
+      "instrumented card-ocr.ts": "5e9e11d68eefb27794cd8407c6b62255accbd2f138409834540f6bcc1a7f927a",
+      "instrumented card-text.ts": "2e34a23abd43949e875516f42db01d4c8bcd090d6c17c482ec5913af130dd3d6"
+    },
+    "calibration": [
+      {
+        "degrees": -4,
+        "worker": "thai",
+        "reported": 0.07056798785924911,
+        "sign": 1,
+        "after": 0,
+        "levelErrorPixels": 0.6038541662397847
+      },
+      {
+        "degrees": -4,
+        "worker": "bilingual",
+        "reported": 0.07056798785924911,
+        "sign": 1,
+        "after": 0,
+        "levelErrorPixels": 0.6038541662397847
+      },
+      {
+        "degrees": -3,
+        "worker": "thai",
+        "reported": 0.05181347206234932,
+        "sign": 1,
+        "after": 0,
+        "levelErrorPixels": 0.4371243762332142
+      },
+      {
+        "degrees": -3,
+        "worker": "bilingual",
+        "reported": 0.05181347206234932,
+        "sign": 1,
+        "after": 0,
+        "levelErrorPixels": 0.4371243762332142
+      },
+      {
+        "degrees": 3,
+        "worker": "thai",
+        "reported": -0.05166051536798477,
+        "sign": 1,
+        "after": 0,
+        "levelErrorPixels": 0.5594897078676695
+      },
+      {
+        "degrees": 3,
+        "worker": "bilingual",
+        "reported": -0.05166051536798477,
+        "sign": 1,
+        "after": 0,
+        "levelErrorPixels": 0.5594897078676695
+      },
+      {
+        "degrees": 4,
+        "worker": "thai",
+        "reported": -0.06902086734771729,
+        "sign": 1,
+        "after": 0,
+        "levelErrorPixels": 0.6338421193296995
+      },
+      {
+        "degrees": 4,
+        "worker": "bilingual",
+        "reported": -0.06902086734771729,
+        "sign": 1,
+        "after": 0,
+        "levelErrorPixels": 0.6338421193296995
+      }
+    ]
+  },
+  "sourceSha256": {
+    "instrumented card-ocr.ts": "768af3d0339887cf5d11bf553a8080f0c733562be7a995f908dd276886fc7ebc",
+    "instrumented card-frame.ts": "038b689a1c6c71b7d7f44794ee3627a3b61d0e1d7e96408a66cafd84178139bb",
+    "instrumented card-text.ts": "7830e1702d95393d9071bacd9d6d9f607ef90c09a961d51acdafdb78cdc8c2b1",
+    "desktop/src/card-text.ts": "7864af3f490dc9f237392f2d67ae6fbd09e02a71071a43a58de6688b805f0cb7",
+    "desktop/src/card-ocr.ts": "ca0247c51d06deb7911562a5cb382d510b2319b46a2b4fb5a2d6c9638b7674d8",
+    "desktop/src/card-frame.ts": "76f02e3648232653c4a61321c76dae21b95509b31b3ef774d311acf25937a256",
+    "web/src/lib/withholding-ocr.ts": "dcee29e040fc070fcfa179abfa560530df3c29e0758e02bbf23d8633cf0bc2e5",
+    "desktop/ui-dist/ocr/tha.traineddata.gz": "4550a5505184d1b79cf10416d5b19e643001d95411d5e717954dd26feef3ae74",
+    "desktop/ui-dist/ocr/eng.traineddata.gz": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+    "desktop/ui-dist/ocr/opencv.js": "b873c8211421da7b9bf41ae157a923f05a46a0b8d3e5904c44c6f3ad6d39a1bd"
+  },
+  "edge": "158.0.4370.45"
+}
