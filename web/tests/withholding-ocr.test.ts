@@ -2,6 +2,20 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { cardFeedback, combineCardAttempts, extractAddressBlock, extractNameLine, parseCard, readTaxIdLine, type CardAttempt } from "../src/lib/withholding-ocr";
 
+for (const title of ["นาย", "นางสาว", "นาง"]) {
+  test(`name extraction and final selection omit the leading title ${title}`, () => {
+    const expected = "สมมติ ทดสอบดี";
+    assert.equal(extractNameLine(`ชื่อตัวและชื่อสกุล ${title} ${expected}`, false), expected);
+    assert.equal(extractNameLine(`${title}${expected}`, true), expected);
+    const fields = { name: `${title} ${expected}`, address: "", taxId: "" };
+    assert.equal(combineCardAttempts([{ profile: "original", confidence: 90, fields }], {}).fields.name, expected);
+  });
+}
+
+test("title removal preserves a title-like word inside the name", () => {
+  assert.equal(extractNameLine("สมมติ นายทดสอบ", true), "สมมติ นายทดสอบ");
+});
+
 test("OCR favors the card-number label and a matching check digit", () => {
   const parsed = parseCard([
     "1123456789010", "เลขประจำตัวประชาชน", "O O123 45678 90 9",

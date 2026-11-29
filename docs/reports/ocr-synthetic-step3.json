@@ -1,0 +1,124 @@
+{
+  "synthetic": true,
+  "step": "3: name crop and text size",
+  "seed": 20261129,
+  "result": "no exact-match improvement; targets not met; stopped for review",
+  "change": "name crop vertical padding .25 to .75 line height, bounded by the English name row; name lines under 24px enlarged toward 48px (max 6x, width cap 1550)",
+  "toolchain": {
+    "node": "24.11.0",
+    "vite": "8.4.0",
+    "python": "3.12.0",
+    "pyinstaller": "6.22.3",
+    "dependenciesAndOcrAssetsChanged": false
+  },
+  "build": "npm run build in desktop, then desktop.build.package(output=build/ocr-synthetic/step3/<name>)",
+  "sourceSha256LfNormalized": {
+    "before": "805f041490470ab00c86e00f3b1032d66d7deca3be9f98c8590957b86b899a08",
+    "after": "7864af3f490dc9f237392f2d67ae6fbd09e02a71071a43a58de6688b805f0cb7"
+  },
+  "executableSha256": {
+    "before": "e27450f0b2af078bade656cf83ec044884ba9402e3984a036355120261b43522",
+    "after": "856b2577c0febc03b894c20a5230c38093165edbce8ca86c7057ed3ec17fbbc9"
+  },
+  "before": {
+    "development": {
+      "total": 72,
+      "taxIdExact": 72,
+      "nameExact": 54,
+      "nameSimilarityPercent": 98.4,
+      "nameBlank": 0,
+      "addressExact": 24,
+      "addressSimilarityPercent": 89.6,
+      "wrongWithoutReview": 0
+    },
+    "validation": {
+      "total": 24,
+      "taxIdExact": 24,
+      "nameExact": 20,
+      "nameSimilarityPercent": 98.8,
+      "nameBlank": 0,
+      "addressExact": 8,
+      "addressSimilarityPercent": 77.2,
+      "wrongWithoutReview": 0
+    }
+  },
+  "after": {
+    "development": {
+      "total": 72,
+      "taxIdExact": 72,
+      "nameExact": 54,
+      "nameSimilarityPercent": 97.2,
+      "nameBlank": 1,
+      "addressExact": 24,
+      "addressSimilarityPercent": 89.6,
+      "wrongWithoutReview": 0
+    },
+    "validation": {
+      "total": 24,
+      "taxIdExact": 24,
+      "nameExact": 20,
+      "nameSimilarityPercent": 98.8,
+      "nameBlank": 0,
+      "addressExact": 8,
+      "addressSimilarityPercent": 77.2,
+      "wrongWithoutReview": 0
+    },
+    "holdoutMeasuredOnce": {
+      "total": 24,
+      "taxIdExact": 24,
+      "nameExact": 19,
+      "nameSimilarityPercent": 98.6,
+      "nameBlank": 0,
+      "addressExact": 8,
+      "addressSimilarityPercent": 87.3,
+      "wrongWithoutReview": 0
+    }
+  },
+  "regression": {
+    "development": {
+      "previouslyExactLost": 0,
+      "gained": 0
+    },
+    "validation": {
+      "previouslyExactLost": 0,
+      "gained": 0
+    }
+  },
+  "developmentVariantsRejected": [
+    {
+      "nameZoom": "clamp(48/lineHeight, 1, 6)",
+      "nameExact": 54,
+      "previouslyExactLost": 1,
+      "gained": 1
+    },
+    {
+      "nameZoom": "clamp(32/lineHeight, 1, 6)",
+      "nameExact": 54,
+      "previouslyExactLost": 1,
+      "gained": 1
+    }
+  ],
+  "text": {
+    "before": 41,
+    "after": 41,
+    "total": 48,
+    "identicalToBefore": true
+  },
+  "targets": {
+    "nameHoldout": {
+      "target": "20/24",
+      "result": "19/24",
+      "met": false
+    },
+    "textExact": {
+      "target": "48/48",
+      "result": "41/48",
+      "met": false
+    }
+  },
+  "limits": [
+    "holdout has no before measurement, by plan",
+    "synthetic cards are much easier than real cards",
+    "real-card scores, including tax ID 23/30, are not verified"
+  ]
+}

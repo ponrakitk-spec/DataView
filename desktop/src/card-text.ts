@@ -44,9 +44,18 @@ function expanded(box: Box, xRatio: number, yRatio: number): Box {
   return { x0: box.x0 - height * xRatio, x1: box.x1 + height * xRatio, y0: box.y0 - height * yRatio, y1: box.y1 + height * yRatio };
 }
 
+const englishNameLabel = /(?:^|\s)(?:name|last\s*name)\b/i;
+
+// OCR line boxes can leave out Thai marks above and below, so pad them but stop before the English name row.
+function nameBox(row: Box, englishRows: (TextRow | undefined)[]): Box {
+  const box = expanded(row, 1.1, .75);
+  const below = englishRows.flatMap(english => english && english.box.y0 >= row.y1 ? [english.box.y0] : []);
+  return { ...box, y1: Math.min(box.y1, ...below) };
+}
+
 function nameCandidate(rows: TextRow[], frame: HTMLCanvasElement) {
   const idRow = rows.find(row => asciiDigits(row.text).replace(/\D/g, "").length >= 10 && row.box.y0 < frame.height * .32);
-  const englishName = rows.find(row => /(?:^|\s)(?:name|last\s*name)\b/i.test(row.text) && row.box.y0 > frame.height * .18);
+  const englishName = rows.find(row => englishNameLabel.test(row.text) && row.box.y0 > frame.height * .18);
   const top = idRow ? idRow.box.y0 + frame.height * .022 : frame.height * .16;
   const bottom = Math.min(englishName?.box.y0 ?? frame.height, frame.height * .42);
   const hints = rows.filter(row => row.box.y0 >= frame.height * .13 && row.box.y0 < frame.height * .47)
@@ -76,9 +85,11 @@ function addressRows(rows: TextRow[], frameHeight: number) {
   return selected;
 }
 
-async function readRegion(canvas: HTMLCanvasElement, rectangle: Rectangle, mode: PSM, worker: Worker) {
+async function readRegion(canvas: HTMLCanvasElement, rectangle: Rectangle, mode: PSM, worker: Worker, lineHeight?: number) {
   const sample = document.createElement("canvas");
-  const scale = Math.min(2, 1550 / rectangle.width);
+  // A known small line is enlarged toward 48px (at most 6x); other regions stay at 2x or less.
+  const zoom = lineHeight ? Math.min(6, Math.max(2, 48 / lineHeight)) : 2;
+  const scale = Math.min(zoom, 1550 / rectangle.width);
   sample.width = Math.round(rectangle.width * scale) + 16;
   sample.height = Math.round(rectangle.height * scale) + 16;
   const context = sample.getContext("2d")!;
@@ -100,8 +111,11 @@ export async function readCardText(canvas: HTMLCanvasElement, layout: Page, work
     const band = {
       x0: canvas.width * .16, y0: canvas.height * .17, x1: canvas.width * .87, y1: canvas.height * .39,
     };
-    const box = name ? expanded(name.row.box, 1.1, .25) : band;
-    const { text, confidence } = await readRegion(canvas, bounds(canvas, box), name ? PSM.SINGLE_LINE : PSM.SPARSE_TEXT, worker);
+    // The bilingual layout also locates the English row when the Thai-only pass misses it.
+    const box = name ? nameBox(name.row.box,
+      [englishName, rowsOf(layout, canvas).find(row => englishNameLabel.test(row.text) && row.box.y0 >= name.row.box.y1)]) : band;
+    const lineHeight = name ? name.row.box.y1 - name.row.box.y0 : undefined;
+    const { text, confidence } = await readRegion(canvas, bounds(canvas, box), name ? PSM.SINGLE_LINE : PSM.SPARSE_TEXT, worker, lineHeight);
     const lines = text.split("\n");
     let anchored = lines.map(value => extractNameLine(value, false)).find(Boolean);
     let anchoredConfidence = confidence;
@@ -121,7 +135,7 @@ export async function readCardText(canvas: HTMLCanvasElement, layout: Page, work
     if (!anchored && name && (name.positioned || name.possibleLabel || name.anchor)) {
       const focus = { ...box, x0: Math.max(box.x0, englishName ? englishName.box.x0 - canvas.width * .028 : canvas.width * .32) };
       if (focus.x1 - focus.x0 > canvas.width * .15) {
-        const second = await readRegion(canvas, bounds(canvas, focus), PSM.SINGLE_LINE, worker);
+        const second = await readRegion(canvas, bounds(canvas, focus), PSM.SINGLE_LINE, worker, lineHeight);
         focused = extractNameLine(second.text, true);
         focusedConfidence = second.confidence;
       }
