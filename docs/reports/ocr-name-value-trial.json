@@ -1,0 +1,294 @@
+{
+  "synthetic": true,
+  "split": "development",
+  "images": 72,
+  "stage": "experiment only; the application is unchanged",
+  "baselineReplayEqualsSaved": 72,
+  "results": {
+    "all": {
+      "images": 72,
+      "baseline": {
+        "exact": 54,
+        "blank": 1,
+        "similarity": 97.2
+      },
+      "candidateOnly": {
+        "exact": 53,
+        "blank": 15,
+        "similarity": 78.9
+      },
+      "competed": {
+        "exact": 58,
+        "blank": 0,
+        "similarity": 98.8
+      },
+      "gained": 5,
+      "previouslyExactLost": 1,
+      "kept": 53,
+      "candidateExactWhereBaselineWrong": 14,
+      "outcomes": {
+        "lostCompetition": 12,
+        "noAcceptedLine": 15,
+        "replacedBaseline": 6,
+        "sameAsBaseline": 39
+      },
+      "needsReview": 72,
+      "detector": {
+        "boxesPerCrop": {
+          "1": 23,
+          "2": 21,
+          "3": 14,
+          "4": 14
+        },
+        "cropsWithMergedLabelAndValue": 31,
+        "cropsWithLabelOnlyBox": 29
+      },
+      "addressAndTaxIdUnchanged": {
+        "address": 72,
+        "taxId": 72
+      },
+      "addressAndTaxIdExact": {
+        "address": 24,
+        "taxId": 72
+      }
+    },
+    "skew": {
+      "images": 12,
+      "baseline": {
+        "exact": 9,
+        "blank": 0,
+        "similarity": 98.2
+      },
+      "candidateOnly": {
+        "exact": 0,
+        "blank": 12,
+        "similarity": 0.0
+      },
+      "competed": {
+        "exact": 9,
+        "blank": 0,
+        "similarity": 98.2
+      },
+      "gained": 0,
+      "previouslyExactLost": 0,
+      "kept": 9,
+      "candidateExactWhereBaselineWrong": 0,
+      "outcomes": {
+        "noAcceptedLine": 12
+      },
+      "needsReview": 12,
+      "detector": {
+        "boxesPerCrop": {
+          "2": 9,
+          "3": 3
+        },
+        "cropsWithMergedLabelAndValue": 0,
+        "cropsWithLabelOnlyBox": 0
+      },
+      "addressAndTaxIdUnchanged": {
+        "address": 12,
+        "taxId": 12
+      },
+      "addressAndTaxIdExact": {
+        "address": 6,
+        "taxId": 12
+      }
+    },
+    "other": {
+      "images": 60,
+      "baseline": {
+        "exact": 45,
+        "blank": 1,
+        "similarity": 96.9
+      },
+      "candidateOnly": {
+        "exact": 53,
+        "blank": 3,
+        "similarity": 94.6
+      },
+      "competed": {
+        "exact": 49,
+        "blank": 0,
+        "similarity": 98.9
+      },
+      "gained": 5,
+      "previouslyExactLost": 1,
+      "kept": 44,
+      "candidateExactWhereBaselineWrong": 14,
+      "outcomes": {
+        "lostCompetition": 12,
+        "noAcceptedLine": 3,
+        "replacedBaseline": 6,
+        "sameAsBaseline": 39
+      },
+      "needsReview": 60,
+      "detector": {
+        "boxesPerCrop": {
+          "1": 23,
+          "2": 12,
+          "3": 11,
+          "4": 14
+        },
+        "cropsWithMergedLabelAndValue": 31,
+        "cropsWithLabelOnlyBox": 29
+      },
+      "addressAndTaxIdUnchanged": {
+        "address": 60,
+        "taxId": 60
+      },
+      "addressAndTaxIdExact": {
+        "address": 18,
+        "taxId": 60
+      }
+    },
+    "rowCrop": {
+      "images": 60,
+      "baseline": {
+        "exact": 45,
+        "blank": 1,
+        "similarity": 96.9
+      },
+      "candidateOnly": {
+        "exact": 53,
+        "blank": 3,
+        "similarity": 94.6
+      },
+      "competed": {
+        "exact": 49,
+        "blank": 0,
+        "similarity": 98.9
+      },
+      "gained": 5,
+      "previouslyExactLost": 1,
+      "kept": 44,
+      "candidateExactWhereBaselineWrong": 14,
+      "outcomes": {
+        "lostCompetition": 12,
+        "noAcceptedLine": 3,
+        "replacedBaseline": 6,
+        "sameAsBaseline": 39
+      },
+      "needsReview": 60,
+      "detector": {
+        "boxesPerCrop": {
+          "1": 23,
+          "2": 12,
+          "3": 11,
+          "4": 14
+        },
+        "cropsWithMergedLabelAndValue": 31,
+        "cropsWithLabelOnlyBox": 29
+      },
+      "addressAndTaxIdUnchanged": {
+        "address": 60,
+        "taxId": 60
+      },
+      "addressAndTaxIdExact": {
+        "address": 18,
+        "taxId": 60
+      }
+    },
+    "bandCrop": {
+      "images": 12,
+      "baseline": {
+        "exact": 9,
+        "blank": 0,
+        "similarity": 98.2
+      },
+      "candidateOnly": {
+        "exact": 0,
+        "blank": 12,
+        "similarity": 0.0
+      },
+      "competed": {
+        "exact": 9,
+        "blank": 0,
+        "similarity": 98.2
+      },
+      "gained": 0,
+      "previouslyExactLost": 0,
+      "kept": 9,
+      "candidateExactWhereBaselineWrong": 0,
+      "outcomes": {
+        "noAcceptedLine": 12
+      },
+      "needsReview": 12,
+      "detector": {
+        "boxesPerCrop": {
+          "2": 9,
+          "3": 3
+        },
+        "cropsWithMergedLabelAndValue": 0,
+        "cropsWithLabelOnlyBox": 0
+      },
+      "addressAndTaxIdUnchanged": {
+        "address": 12,
+        "taxId": 12
+      },
+      "addressAndTaxIdExact": {
+        "address": 6,
+        "taxId": 12
+      }
+    }
+  },
+  "criteria": {
+    "nameExactAbove54": true,
+    "noPreviouslyExactNameLost": false,
+    "similarityNotBelow97_2": true,
+    "blankAtMost1": true,
+    "addressAndTaxIdUnchanged": true,
+    "everyNameNeedsReview": true
+  },
+  "criteriaMet": false,
+  "msPerImage": {
+    "baseline": {
+      "mean": 2200,
+      "median": 2164,
+      "p95": 2805
+    },
+    "paddleDetectAndRead": {
+      "mean": 354,
+      "median": 348,
+      "p95": 460
+    },
+    "proposed": {
+      "mean": 2554,
+      "median": 2512,
+      "p95": 3125
+    }
+  },
+  "coldInitMs": 1824,
+  "peakWorkingSetBytesPaddle": 469262336,
+  "config": {
+    "detector": "PP-OCRv5_mobile_det",
+    "recognizer": "th_PP-OCRv5_mobile_rec",
+    "settings": {
+      "device": "cpu",
+      "cpu_threads": 4,
+      "enable_mkldnn": false
+    },
+    "detectorParameters": "defaults",
+    "crops": "the earlier automatic name crops; no deskew",
+    "candidateRules": "as written at the top of desktop/ocr-name-value-trial.mjs",
+    "modelSha256": {
+      "PP-OCRv5_mobile_det/config.json": "7ac1c33f377ba58561f4b89d3180b6add2b7c5c60a4edac90fa4e0ceccdc6665",
+      "PP-OCRv5_mobile_det/inference.json": "05feef1acb00aa4cd7362b15f7f501fc4f99d7b1fa73c1c871e0c7b1504b0f5c",
+      "PP-OCRv5_mobile_det/inference.pdiparams": "afa1820cb16c1fd0dad589d0f8b389139061c1ef6d68019685fd07be997dda5b",
+      "PP-OCRv5_mobile_det/inference.yml": "98069072e1b6b37d727fd9d9f11725faa46d6ea0de012f2ed26caea011c37699",
+      "th_PP-OCRv5_mobile_rec/config.json": "4a23fb6c20225c198d8d9130534475e578da5d0a1d5c93852ae8857dbd7ac120",
+      "th_PP-OCRv5_mobile_rec/inference.json": "b92a9442af5ac6da3c6ba30ce1672d00a2d7a0fbd8068ed543ac6dcb9d5c7764",
+      "th_PP-OCRv5_mobile_rec/inference.pdiparams": "45ec91f2322b58b8d30ba27d18fcfdbb8bf388b918dd978162d2af91e0c66d4b",
+      "th_PP-OCRv5_mobile_rec/inference.yml": "f6ba7fefc38ca1ff398ddafa75d67d16e0b3757c4e6c833adffee98a981766c9"
+    },
+    "codeSha256": {
+      "desktop/ocr_name_value_trial.py": "cd552d93f54196d7f18f2bcbc4b10098d85798daa2d147b114379ecbf6817638",
+      "desktop/ocr-name-value-trial.mjs": "348e525e2ac13c0382ec5558bccc3deac19fd2a5ceaff751a5946b647107efda",
+      "web/src/lib/withholding-ocr.ts": "dcee29e040fc070fcfa179abfa560530df3c29e0758e02bbf23d8633cf0bc2e5"
+    },
+    "inputSha256": {
+      "plan.json": "6ee4b148d6604ba9504351b4b7ac8edc7b2bcdac39042cf2ea1f0698081ec8c6",
+      "capture.json": "b174742ad7e430cc2a5cd60e963388ab39c68f38cdb00888e1646481ac2469b2",
+      "crops.json": "86bc86070577609348eabd8bfd023df60beca33fcf03ecbd3404c0da575d5e39"
+    }
+  }
+}
