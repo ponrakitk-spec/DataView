@@ -1,0 +1,121 @@
+{
+  "synthetic": true,
+  "split": "development",
+  "seed": 20261129,
+  "stage": "experiment only; the application is unchanged",
+  "conclusion": "worse than the current pipeline; not to be integrated",
+  "config": {
+    "crop": "first name crop readCardText gives Tesseract",
+    "recognizer": "th_PP-OCRv5_mobile_rec",
+    "device": "cpu",
+    "threads": 4,
+    "oneDnn": false,
+    "filter": "extractNameLine then withoutCardTitle; empty keeps the baseline name"
+  },
+  "baselineEqualsExe": {
+    "commit": "f2e3604",
+    "name": 72,
+    "address": 72,
+    "taxId": 72,
+    "total": 72
+  },
+  "results": {
+    "total": 72,
+    "name": {
+      "baseline": {
+        "exact": 54,
+        "similarity": 97.2,
+        "blank": 1
+      },
+      "paddleOnly": {
+        "exact": 0,
+        "similarity": 6.7,
+        "blank": 59
+      },
+      "proposed": {
+        "exact": 46,
+        "similarity": 86.2,
+        "blank": 1
+      }
+    },
+    "matchedNames": {
+      "gained": 0,
+      "previouslyExactLost": 8,
+      "keptExact": 46
+    },
+    "otherFields": {
+      "address": {
+        "baseline": 24,
+        "proposed": 24,
+        "previouslyExactLost": 0,
+        "unchangedImages": 72
+      },
+      "taxId": {
+        "baseline": 72,
+        "proposed": 72,
+        "previouslyExactLost": 0,
+        "unchangedImages": 72
+      }
+    },
+    "counts": {
+      "frameFound": 72,
+      "cropFound": 72,
+      "rowCrop": 60,
+      "bandCrop": 12,
+      "attempted": 72,
+      "readSucceeded": 72,
+      "candidateUsed": 13,
+      "missingCrop": 0,
+      "engineError": 0,
+      "emptyRead": 0,
+      "parseRejected": 59,
+      "fallbackToBaseline": 59
+    },
+    "msPerImage": {
+      "baseline": {
+        "mean": 2200,
+        "median": 2164,
+        "p95": 2805
+      },
+      "paddleNameRead": {
+        "mean": 100,
+        "median": 100,
+        "p95": 119
+      },
+      "proposed": {
+        "mean": 2300,
+        "median": 2263,
+        "p95": 2907
+      }
+    },
+    "coldInitMs": 1740,
+    "peakWorkingSetBytesPaddle": 413323264,
+    "threads": 4,
+    "edge": "158.0.4370.45",
+    "sourceSha256": {
+      "instrumentedCardText": "e725719b9e21940c3b64c5219c0f90c02c6270ab47bf152c3f54617a68d9979d",
+      "desktop/src/card-text.ts": "7864af3f490dc9f237392f2d67ae6fbd09e02a71071a43a58de6688b805f0cb7",
+      "desktop/src/card-ocr.ts": "ca0247c51d06deb7911562a5cb382d510b2319b46a2b4fb5a2d6c9638b7674d8",
+      "desktop/src/card-frame.ts": "76f02e3648232653c4a61321c76dae21b95509b31b3ef774d311acf25937a256",
+      "web/src/lib/withholding-ocr.ts": "dcee29e040fc070fcfa179abfa560530df3c29e0758e02bbf23d8633cf0bc2e5",
+      "desktop/ui-dist/ocr/tha.traineddata.gz": "4550a5505184d1b79cf10416d5b19e643001d95411d5e717954dd26feef3ae74",
+      "desktop/ui-dist/ocr/eng.traineddata.gz": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+      "desktop/ui-dist/ocr/opencv.js": "b873c8211421da7b9bf41ae157a923f05a46a0b8d3e5904c44c6f3ad6d39a1bd"
+    }
+  },
+  "versions": {
+    "node": "24.11.0",
+    "paddleocr": "3.7.0",
+    "paddlepaddle": "3.3.1"
+  },
+  "modelSha256": {
+    "th_PP-OCRv5_mobile_rec/config.json": "4a23fb6c20225c198d8d9130534475e578da5d0a1d5c93852ae8857dbd7ac120",
+    "th_PP-OCRv5_mobile_rec/inference.json": "b92a9442af5ac6da3c6ba30ce1672d00a2d7a0fbd8068ed543ac6dcb9d5c7764",
+    "th_PP-OCRv5_mobile_rec/inference.pdiparams": "45ec91f2322b58b8d30ba27d18fcfdbb8bf388b918dd978162d2af91e0c66d4b",
+    "th_PP-OCRv5_mobile_rec/inference.yml": "f6ba7fefc38ca1ff398ddafa75d67d16e0b3757c4e6c833adffee98a981766c9"
+  },
+  "harnessSha256LfNormalized": {
+    "desktop/ocr-name-auto-trial.mjs": "a2eb8e28a9391e8a9e515c4f6fa39c604e7e6c1a6aba187c83e3ba250185b15d",
+    "desktop/ocr_name_auto_trial.py": "afbf4d266fd19c54142b2704b6bc58cace3d2bfdca574cdc9416c8b099cf836a"
+  }
+}
