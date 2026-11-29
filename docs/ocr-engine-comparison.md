@@ -28,7 +28,8 @@
 
 - `plan` สร้าง `plan.json` (schema 2) ที่อ้างชุดต้นทางพร้อม hash ของ `dataset.json`, `cases.json`, `boxes.json` และเฉพาะภาพ development
 - `run` (รวม `--download`) และตัวอ่าน Tesseract สร้าง plan ซ้ำจากชุดต้นทางแล้วต้องตรงกันทุกค่า ก่อนโหลดโมเดล เปิด browser หรือสร้างผล `plan.json` แบบเก่าถูกปฏิเสธ ต้องสร้างใหม่
-- Tesseract บันทึก hash ของภาพตัดใน `crops.json` และ `run` ตรวจเทียบ ถ้าไม่มี `crops.json` จะตรวจได้แค่ว่ามีไฟล์ครบ จึงต้องรัน Tesseract ก่อนเสมอ
+- Tesseract บันทึก hash ของ plan และภาพตัดใน `crops.json` ส่วน `run` ที่อ่านภาพตัดบังคับให้มีบันทึกนี้และตรงทุกไฟล์ จึงต้องรัน Tesseract ก่อนเสมอ (`--download` ไม่อ่านภาพตัด จึงตรวจเฉพาะ plan)
+- เทสต์ตัวกัน: `desktop.test_ocr_engine_compare` 18 ข้อ และ `node --test desktop/test-ocr-engine-tesseract.mjs` 4 ข้อ
 - คำว่า synthetic มาจากค่าที่ระบุในชุดข้อมูลเอง ตัวกันจึงป้องกันการใช้ผิดชุดโดยไม่ตั้งใจ ไม่ได้พิสูจน์ที่มาของชุดที่มีคนปลอมขึ้น
 
 ## ทำซ้ำ

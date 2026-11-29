@@ -133,32 +133,80 @@ class EngineComparisonTests(unittest.TestCase):
             self.assertEqual(self.model_calls, [])
             self.assertFalse((work / "models").exists())
 
-    def test_plan_created_from_reviewed_synthetic_development_can_be_run(self):
+    def prepared_work(self, root):
         from desktop import ocr_engine_compare as comparison
+        dataset, work = root / "dataset", root / "work"
+        dataset.mkdir()
+        # An invented transparent pixel, never a document or personal image.
+        pixels = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j0X8AAAAASUVORK5CYII=")
+        image = dataset / "synthetic.png"
+        image.write_bytes(pixels)
+        fingerprint = hashlib.sha256(pixels).hexdigest()
+        item = {**case(), "name": str(image), "imageSha256": fingerprint, "width": 1, "height": 1}
+        annotation = {"id": item["id"], "reviewed": True, "imageSha256": fingerprint,
+                      "boxes": {field: [0, 0, 1, 1] for field in FIELDS}}
+        for filename, content in (("dataset.json", {"synthetic": True}), ("cases.json", [item]), ("boxes.json", [annotation])):
+            (dataset / filename).write_text(json.dumps(content, ensure_ascii=False), encoding="utf-8")
+        with redirect_stdout(StringIO()):
+            comparison.plan(dataset, work)
+        crops = work / "crops"
+        crops.mkdir(exist_ok=True)
+        for field in FIELDS:
+            (crops / f"{item['id']}-{field}.png").write_bytes(pixels)
+        # The producer's ledger binds these exact crop bytes to this exact plan.
+        recorded = {"planSha256": hashlib.sha256((work / "plan.json").read_bytes()).hexdigest(),
+                    "files": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in crops.iterdir()}}
+        (work / "crops.json").write_text(json.dumps(recorded), encoding="utf-8")
+        return work
+
+    def assert_rejected_before_model(self, work):
+        output = work / "result.json"
+        self.reject(self.run_without_models, work, output)
+        self.assertEqual(self.model_calls, [])
+        self.assertFalse((work / "models").exists())
+        self.assertFalse(output.exists())
+
+    def test_plan_created_from_reviewed_synthetic_development_can_be_run(self):
         with TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            dataset, work = root / "dataset", root / "work"
-            dataset.mkdir()
-            # An invented transparent pixel, never a document or personal image.
-            pixels = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j0X8AAAAASUVORK5CYII=")
-            image = dataset / "synthetic.png"
-            image.write_bytes(pixels)
-            fingerprint = hashlib.sha256(pixels).hexdigest()
-            item = {**case(), "name": str(image), "imageSha256": fingerprint, "width": 1, "height": 1}
-            annotation = {"id": item["id"], "reviewed": True, "imageSha256": fingerprint,
-                          "boxes": {field: [0, 0, 1, 1] for field in FIELDS}}
-            for filename, content in (("dataset.json", {"synthetic": True}), ("cases.json", [item]), ("boxes.json", [annotation])):
-                (dataset / filename).write_text(json.dumps(content, ensure_ascii=False), encoding="utf-8")
-            with redirect_stdout(StringIO()):
-                comparison.plan(dataset, work)
-            crops = work / "crops"
-            crops.mkdir(exist_ok=True)
-            for field in FIELDS:
-                (crops / f"{item['id']}-{field}.png").write_bytes(pixels)
+            work = self.prepared_work(Path(temporary))
             output = work / "result.json"
             calls = self.run_without_models(work, output)
             self.assertEqual(calls, ["model initialized", "name", "address"])
             self.assertEqual(len(json.loads(output.read_text(encoding="utf-8"))["rows"]), 1)
+
+    def test_missing_crop_ledger_is_rejected_before_model(self):
+        with TemporaryDirectory() as temporary:
+            work = self.prepared_work(Path(temporary))
+            (work / "crops.json").unlink()  # Only a file created by this test.
+            self.assert_rejected_before_model(work)
+
+    def test_crop_ledger_for_a_different_plan_is_rejected_before_model(self):
+        with TemporaryDirectory() as temporary:
+            work = self.prepared_work(Path(temporary))
+            filename = work / "crops.json"
+            recorded = json.loads(filename.read_text(encoding="utf-8"))
+            recorded["planSha256"] = "0" * 64
+            filename.write_text(json.dumps(recorded), encoding="utf-8")
+            self.assert_rejected_before_model(work)
+
+    def test_changed_crop_bytes_are_rejected_before_model(self):
+        with TemporaryDirectory() as temporary:
+            work = self.prepared_work(Path(temporary))
+            (work / "crops" / "SYN-A-name.png").write_bytes(b"invented replacement crop")
+            self.assert_rejected_before_model(work)
+
+    def test_crop_ledger_must_list_exactly_the_required_files(self):
+        for change in ("missing", "extra"):
+            with self.subTest(change=change), TemporaryDirectory() as temporary:
+                work = self.prepared_work(Path(temporary))
+                filename = work / "crops.json"
+                recorded = json.loads(filename.read_text(encoding="utf-8"))
+                if change == "missing":
+                    del recorded["files"]["SYN-A-name.png"]
+                else:
+                    recorded["files"]["unexpected.png"] = "0" * 64
+                filename.write_text(json.dumps(recorded), encoding="utf-8")
+                self.assert_rejected_before_model(work)
 
 
 if __name__ == "__main__":

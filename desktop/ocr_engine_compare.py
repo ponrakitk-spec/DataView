@@ -158,18 +158,16 @@ def load_plan(work):
 
 
 def verify_crops(work, entries):
-    """Require both crops per image, and their recorded hashes when the crop step recorded them."""
+    """Require the crop step's ledger to match this plan and both crop files of every image."""
     try:
         folder = work.resolve() / "crops"
         paths = [folder / f"{entry['id']}-{field}.png" for entry in entries for field in FIELDS]
         if any(path.resolve() != path or not path.is_file() for path in paths):
             raise ValueError
-        record = work / "crops.json"
-        if record.exists():
-            recorded = json.loads(record.read_text(encoding="utf-8"))
-            if (recorded["planSha256"] != digest((work / "plan.json").read_bytes())
-                    or recorded["files"] != {path.name: digest(path.read_bytes()) for path in paths}):
-                raise ValueError
+        recorded = json.loads((work / "crops.json").read_text(encoding="utf-8"))
+        if recorded != {"planSha256": digest((work / "plan.json").read_bytes()),
+                        "files": {path.name: digest(path.read_bytes()) for path in paths}}:
+            raise ValueError
     except Exception:
         raise ValueError("The crops do not match the verified plan") from None
 
