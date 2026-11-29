@@ -1,0 +1,287 @@
+{
+  "synthetic": true,
+  "split": "development",
+  "images": 72,
+  "seed": 20261129,
+  "stage": "reader comparison on known crops; no change to the application",
+  "machine": {
+    "cpu": "AMD Ryzen 7 7700 (16 logical)",
+    "ramGb": 31,
+    "gpuUsed": false,
+    "python": "3.12.0",
+    "node": "24.11.0",
+    "os": "Windows 10"
+  },
+  "method": {
+    "crops": "gold boxes from the generator, resized up to 2x (width 1550), 8px white padding, identical PNG files for every engine",
+    "scoring": "NFKC, whitespace ignored, leading title removed from names; no other correction",
+    "timing": "per image, two fields; PNG read and recognition, cropping excluded; one run; cold init is library import and model load (Tesseract: worker creation, browser start excluded)",
+    "network": "Python socket connections refused during Paddle/EasyOCR runs; browser requests limited to the local server"
+  },
+  "engines": {
+    "tesseract": {
+      "total": 72,
+      "errors": 0,
+      "fields": {
+        "name": {
+          "exact": 55,
+          "blank": 0,
+          "similarity": 98.2
+        },
+        "address": {
+          "exact": 12,
+          "blank": 0,
+          "similarity": 96.9
+        }
+      },
+      "msPerImage": {
+        "mean": 144,
+        "median": 146,
+        "p95": 185
+      },
+      "threads": 1,
+      "coldInitMs": 104,
+      "peakWorkingSetBytes": null,
+      "edge": "158.0.4370.45",
+      "versions": {
+        "tesseract.js": "7.0.0"
+      },
+      "license": "Apache-2.0",
+      "modelBytes": 896631,
+      "runtimeBytes": 11813030,
+      "modelSha256": {
+        "tha.traineddata.gz": "4550a5505184d1b79cf10416d5b19e643001d95411d5e717954dd26feef3ae74"
+      },
+      "configuration": "name: single line; address: single block; tha only, the app's local assets"
+    },
+    "paddle": {
+      "total": 72,
+      "errors": 0,
+      "fields": {
+        "name": {
+          "exact": 63,
+          "blank": 0,
+          "similarity": 99.4
+        },
+        "address": {
+          "exact": 21,
+          "blank": 1,
+          "similarity": 94.0
+        }
+      },
+      "msPerImage": {
+        "mean": 589,
+        "median": 604,
+        "p95": 720
+      },
+      "threads": 4,
+      "coldInitMs": 1788,
+      "peakWorkingSetBytes": 460455936,
+      "configuration": "name: th_PP-OCRv5_mobile_rec on the whole crop; address: PP-OCRv5_mobile_det then the Thai recognizer; oneDNN off",
+      "modelBytes": 13005712,
+      "venvBytes": 888527205,
+      "packages": {
+        "numpy": {
+          "version": "2.3.5",
+          "license": "Copyright (c) 2005-2025, NumPy Developers."
+        },
+        "paddleocr": {
+          "version": "3.7.0",
+          "license": "Apache License 2.0"
+        },
+        "paddlepaddle": {
+          "version": "3.3.1",
+          "license": "Apache Software License"
+        },
+        "paddlex": {
+          "version": "3.7.2",
+          "license": "Apache-2.0"
+        },
+        "pillow": {
+          "version": "13.0.0",
+          "license": "MIT-CMU"
+        },
+        "psutil": {
+          "version": "7.2.2",
+          "license": "BSD-3-Clause"
+        }
+      },
+      "pipFreeze": [
+        "aiohappyeyeballs==2.7.1",
+        "aiohttp==3.14.5",
+        "aiosignal==1.4.0",
+        "aistudio_sdk==0.3.9",
+        "annotated-types==0.8.0",
+        "anyio==4.16.0",
+        "attrs==26.1.0",
+        "bce-python-sdk==0.9.79",
+        "certifi==2026.11.20",
+        "cffi==2.1.1",
+        "chardet==7.7.0",
+        "charset-normalizer==3.5.3",
+        "click==8.5.1",
+        "colorama==0.4.6",
+        "colorlog==6.12.0",
+        "crc32c==2.9.post0",
+        "cryptography==50.0.2",
+        "filelock==4.3.2",
+        "frozenlist==1.8.0",
+        "fsspec==2026.9.0",
+        "future==1.0.0",
+        "h11==0.16.0",
+        "hf-xet==1.8.0",
+        "httpcore==1.0.9",
+        "httpcore2==2.16.2",
+        "httpx==0.29.0",
+        "httpx2==2.16.2",
+        "huggingface_hub==2.5.0",
+        "idna==3.20",
+        "imagesize==2.0.1",
+        "modelscope==1.40.3",
+        "modelscope-hub==0.7.2",
+        "multidict==7.2.1",
+        "networkx==3.7",
+        "numpy==2.3.5",
+        "opencv-contrib-python==4.10.0.84",
+        "opt-einsum==3.3.0",
+        "packaging==26.4",
+        "paddleocr==3.7.0",
+        "paddlepaddle==3.3.1",
+        "paddlex==3.7.2",
+        "pandas==3.1.1",
+        "pillow==13.0.0",
+        "prettytable==3.19.0",
+        "propcache==0.5.4",
+        "protobuf==7.36.2",
+        "psutil==7.2.2",
+        "py-cpuinfo==9.0.0",
+        "pyclipper==1.4.0",
+        "pycparser==3.12",
+        "pycryptodome==4.6.0",
+        "pydantic==2.14.4",
+        "pydantic_core==2.50.5",
+        "pypdfium2==5.15.2",
+        "python-bidi==0.6.12",
+        "python-dateutil==4.0.0",
+        "PyYAML==6.0.2",
+        "requests==2.34.2",
+        "ruamel.yaml==0.19.1",
+        "safetensors==0.8.0",
+        "setuptools==84.2.1",
+        "shapely==2.2.0",
+        "six==1.17.0",
+        "tqdm==4.70.1",
+        "truststore==0.10.5",
+        "typing-inspection==0.4.5",
+        "typing_extensions==4.16.0",
+        "tzdata==2026.6",
+        "ujson==6.1.0",
+        "urllib3==2.8.0",
+        "wcwidth==0.9.5",
+        "yarl==1.25.1"
+      ],
+      "modelSha256": {
+        "PP-OCRv5_mobile_det/config.json": "7ac1c33f377ba58561f4b89d3180b6add2b7c5c60a4edac90fa4e0ceccdc6665",
+        "PP-OCRv5_mobile_det/inference.json": "05feef1acb00aa4cd7362b15f7f501fc4f99d7b1fa73c1c871e0c7b1504b0f5c",
+        "PP-OCRv5_mobile_det/inference.pdiparams": "afa1820cb16c1fd0dad589d0f8b389139061c1ef6d68019685fd07be997dda5b",
+        "PP-OCRv5_mobile_det/inference.yml": "98069072e1b6b37d727fd9d9f11725faa46d6ea0de012f2ed26caea011c37699",
+        "th_PP-OCRv5_mobile_rec/config.json": "4a23fb6c20225c198d8d9130534475e578da5d0a1d5c93852ae8857dbd7ac120",
+        "th_PP-OCRv5_mobile_rec/inference.json": "b92a9442af5ac6da3c6ba30ce1672d00a2d7a0fbd8068ed543ac6dcb9d5c7764",
+        "th_PP-OCRv5_mobile_rec/inference.pdiparams": "45ec91f2322b58b8d30ba27d18fcfdbb8bf388b918dd978162d2af91e0c66d4b",
+        "th_PP-OCRv5_mobile_rec/inference.yml": "f6ba7fefc38ca1ff398ddafa75d67d16e0b3757c4e6c833adffee98a981766c9"
+      },
+      "modelLicense": "apache-2.0 per model card README"
+    },
+    "easyocr": {
+      "total": 72,
+      "errors": 0,
+      "fields": {
+        "name": {
+          "exact": 38,
+          "blank": 0,
+          "similarity": 96.9
+        },
+        "address": {
+          "exact": 22,
+          "blank": 0,
+          "similarity": 94.4
+        }
+      },
+      "msPerImage": {
+        "mean": 2282,
+        "median": 2375,
+        "p95": 2708
+      },
+      "threads": 4,
+      "coldInitMs": 4365,
+      "peakWorkingSetBytes": 1327558656,
+      "configuration": "name: recognize() on the whole crop; address: CRAFT detector and thai_g1; languages th,en; gpu=False",
+      "modelBytes": 298536628,
+      "venvBytes": 1064842171,
+      "packages": {
+        "easyocr": {
+          "version": "1.7.2",
+          "license": "Apache License 2.0"
+        },
+        "numpy": {
+          "version": "2.5.4",
+          "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+        },
+        "opencv-python-headless": {
+          "version": "5.1.0.95",
+          "license": "Apache 2.0"
+        },
+        "pillow": {
+          "version": "13.0.0",
+          "license": "MIT-CMU"
+        },
+        "psutil": {
+          "version": "7.2.2",
+          "license": "BSD-3-Clause"
+        },
+        "torch": {
+          "version": "2.15.0+cpu",
+          "license": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clau"
+        },
+        "torchvision": {
+          "version": "0.29.2+cpu",
+          "license": "BSD"
+        }
+      },
+      "pipFreeze": [
+        "easyocr==1.7.2",
+        "filelock==4.2.4",
+        "fsspec==2026.9.0",
+        "ImageIO==2.38.2",
+        "Jinja2==3.1.6",
+        "lazy-loader==0.6",
+        "MarkupSafe==3.0.3",
+        "mpmath==1.3.0",
+        "networkx==3.7",
+        "ninja==1.13.2",
+        "numpy==2.5.4",
+        "opencv-python-headless==5.1.0.95",
+        "packaging==26.4",
+        "pillow==13.0.0",
+        "psutil==7.2.2",
+        "pyclipper==1.4.0",
+        "python-bidi==0.6.12",
+        "PyYAML==6.0.4",
+        "scikit-image==0.26.0",
+        "scipy==1.18.1",
+        "setuptools==78.1.0",
+        "shapely==2.2.0",
+        "sympy==1.14.0",
+        "tifffile==2026.11.26",
+        "torch==2.15.0+cpu",
+        "torchvision==0.29.2+cpu",
+        "typing_extensions==4.16.0"
+      ],
+      "modelSha256": {
+        "craft_mlt_25k.pth": "4a5efbfb48b4081100544e75e1e2b57f8de3d84f213004b14b85fd4b3748db17",
+        "thai.pth": "3ebbb9321b9c7c694e169cd23cc37f3c0bd2a160f5b539602bbef80e663e0a17"
+      },
+      "modelLicense": "weight licence not separately verified"
+    }
+  }
+}
