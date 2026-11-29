@@ -1,0 +1,125 @@
+{
+  "samples": 20,
+  "split": "development",
+  "validationUsed": false,
+  "comparison": "Corrected certificate answers. NFKC normalization and whitespace removal. Address wording and abbreviations are literal.",
+  "method": "Manual boxes were visually reviewed before OCR. Region uses up to 2x source crop resizing. Wide uses up to 6x resizing toward 1200px width. Automatic includes its normal frame detection and retries.",
+  "limitations": [
+    "This experiment jointly assesses localization, resizing, segmentation and field acceptance. It does not isolate perspective rectification.",
+    "The PDF address may use abbreviations, omit words or contain details absent from the printed card. Literal exact-address accuracy includes these differences.",
+    "Manual boxes may include nearby text when the card is tilted or annotated."
+  ],
+  "annotationSha256": "661e754d2a60ac232814844620ab0ef6e59d5e19ba850dc793305197b1008f2f",
+  "experiments": {
+    "automatic_current": {
+      "accepted": {
+        "name": {
+          "exact": 1,
+          "total": 20,
+          "blank": 11,
+          "characterSimilarityPercent": 29.4
+        },
+        "address": {
+          "exact": 0,
+          "total": 20,
+          "blank": 13,
+          "characterSimilarityPercent": 12.7
+        }
+      }
+    },
+    "manual_region_block": {
+      "accepted": {
+        "name": {
+          "exact": 1,
+          "total": 20,
+          "blank": 6,
+          "characterSimilarityPercent": 59.3
+        },
+        "address": {
+          "exact": 0,
+          "total": 20,
+          "blank": 18,
+          "characterSimilarityPercent": 6.5
+        }
+      },
+      "raw": {
+        "name": {
+          "exact": 1,
+          "total": 20,
+          "blank": 0,
+          "characterSimilarityPercent": 80.7
+        },
+        "address": {
+          "exact": 0,
+          "total": 20,
+          "blank": 2,
+          "characterSimilarityPercent": 14.7
+        }
+      }
+    },
+    "manual_wide_block": {
+      "accepted": {
+        "name": {
+          "exact": 5,
+          "total": 20,
+          "blank": 4,
+          "characterSimilarityPercent": 66.0
+        },
+        "address": {
+          "exact": 0,
+          "total": 20,
+          "blank": 17,
+          "characterSimilarityPercent": 10.7
+        }
+      },
+      "raw": {
+        "name": {
+          "exact": 5,
+          "total": 20,
+          "blank": 0,
+          "characterSimilarityPercent": 79.9
+        },
+        "address": {
+          "exact": 0,
+          "total": 20,
+          "blank": 3,
+          "characterSimilarityPercent": 18.5
+        }
+      }
+    },
+    "manual_wide_sparse": {
+      "accepted": {
+        "name": {
+          "exact": 5,
+          "total": 20,
+          "blank": 4,
+          "characterSimilarityPercent": 66.0
+        },
+        "address": {
+          "exact": 0,
+          "total": 20,
+          "blank": 15,
+          "characterSimilarityPercent": 15.5
+        }
+      },
+      "raw": {
+        "name": {
+          "exact": 5,
+          "total": 20,
+          "blank": 0,
+          "characterSimilarityPercent": 79.9
+        },
+        "address": {
+          "exact": 0,
+          "total": 20,
+          "blank": 3,
+          "characterSimilarityPercent": 22.7
+        }
+      }
+    }
+  },
+  "confirmedAnswerDifferences": {
+    "N07": "The certificate includes a village name absent from the printed address in the card photo.",
+    "N28": "The certificate uses a shortened village-number label while the card prints the full label."
+  }
+}

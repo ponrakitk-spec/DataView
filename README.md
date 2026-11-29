@@ -2,6 +2,24 @@
 
 **DataView by Cheese Ponrakit**
 
+สถานะงานทั้งหมด ผลทดสอบ ข้อจำกัด OCR และงานลำดับถัดไปอยู่ใน [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md) แนวทางทำงานร่วมกับ Openbot, Codex และ Claude Code อยู่ใน [AGENTS.md](AGENTS.md) และ [CLAUDE.md](CLAUDE.md)
+
+Codex รับหน้าที่ Planner / Reviewer / Tester ส่วน Claude Code รับหน้าที่ Builder ตามที่เจ้าของงานกำหนด
+
+## โปรแกรม Windows .exe พร้อม UI แบบเว็บ
+
+ไฟล์สำหรับใช้งานอยู่ที่ `release/DataView.exe` หรือแจกเป็น `release/DataView-Windows-x64.zip`
+
+เปิด `.exe` แล้วเลือกแพลตฟอร์ม ใส่ลิงก์ และกดวิเคราะห์ได้เลย โปรแกรมใช้ UI เดียวกับหน้าเว็บ และเปิดตัวดึง Python/Chrome บนเครื่องผู้ใช้อัตโนมัติ ไม่ต้องเปิด `Start-DataView.ps1` หรือกรอกข้อมูลเชื่อมต่อ และไม่ต้องมี VPS หรือบริการ cloud ของ DataView
+
+ผู้ใช้ไม่ต้องติดตั้ง Python หรือ Node.js ต้องมี Windows 10/11 แบบ 64-bit, Google Chrome, Microsoft Edge WebView2 Runtime และอินเทอร์เน็ต การเข้าสู่ระบบหรือยืนยันตัวตนทำใน Chrome ของ DataView บนเครื่องนั้น ข้อมูลล็อกอินแยกเก็บใน `%LOCALAPPDATA%\DataView\chrome-profile` และไม่ได้รวมอยู่ในไฟล์แจก
+
+วิธี build และรายละเอียดอยู่ใน [desktop/README.md](desktop/README.md)
+
+มีโหมด **โพสต์กลุ่ม Facebook** ในแถบด้านข้างของโปรแกรม Windows ใช้การล็อกอินเดียวกับโหมดวิเคราะห์ รองรับการอ่านทุกกลุ่มใน Your groups เตรียมตัวอย่างข้อความพร้อมรูปโดยไม่ส่ง และส่งแบบ Anonymous post พร้อมบันทึกผลป้องกันส่งซ้ำ รายละเอียดและขั้นตอนอยู่ใน [คู่มือโหมดโพสต์](desktop/README.md#โหมดโพสต์กลุ่ม-facebook)
+
+มีโหมด **ออกใบหัก ณ ที่จ่าย** รองรับอัปโหลดหลายรูป กรอกข้อมูลเอง ตรวจยืนยัน และใช้ Microsoft Excel ส่งออก PDF หน้าเดียวแยกรายคน ชื่อและที่อยู่จาก OCR ยังต้องตรวจตามรูป ผลทดสอบล่าสุดอยู่ใน [รายงาน 30 ใบ](docs/reports/ocr-30-summary.json) และ [การทดลองกรอบด้วยมือ 20 ใบ](docs/reports/ocr-crop-diagnostic.json)
+
 ## Web app — Next.js + TypeScript
 
 เว็บไซต์: https://dataview-one.vercel.app

@@ -1,0 +1,39 @@
+.withholding { margin-bottom: 32px; }
+.tax-panel { background: white; border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; margin-bottom: 16px; }
+.tax-panel fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.tax-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-top: 15px; align-items: end; }
+.tax-panel label { display: grid; gap: 5px; min-width: 0; font-size: 14px; color: var(--ink); font-weight: 600; }
+.tax-panel input:not([type=checkbox], [type=file]), .tax-panel select, .tax-panel textarea { display: block; width: 100%; min-height: 42px; padding: 8px 10px; color: var(--ink); border: 1px solid #cedbdc; border-radius: 8px; background: white; font: inherit; font-weight: 400; }
+.tax-panel .tax-checkbox { display: flex; align-items: center; gap: 8px; min-height: 42px; }
+.tax-checkbox input { accent-color: var(--teal); width: 17px; height: 17px; flex: 0 0 auto; }
+.tax-paths { display: grid; gap: 9px; border-top: 1px solid var(--line); margin-top: 17px; padding-top: 15px; }
+.tax-paths > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.tax-paths > label { max-width: 400px; }
+.tax-paths span { color: #526873; font-size: 13px; overflow-wrap: anywhere; }
+.tax-button, .tax-panel .tax-upload { min-height: 40px; border-radius: 8px; padding: 7px 12px; border: 1px solid #ccdbd9; background: #f8fbfa; color: var(--teal-dark); font-size: 14px; font-weight: 600; }
+.tax-button.tax-primary { background: var(--teal-dark); color: white; border-color: var(--teal-dark); }
+.tax-button:disabled, .tax-upload:has(input:disabled) { opacity: .58; cursor: default; }
+.tax-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.tax-heading p, .tax-state { font-size: 14px; color: #526873; }
+.tax-panel .tax-upload { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
+.tax-upload input { position: absolute; width: 100%; height: 100%; inset: 0; opacity: 0; cursor: inherit; }
+.tax-upload:focus-within { outline: 3px solid #46bdaa; outline-offset: 3px; }
+.tax-review { display: grid; grid-template-columns: minmax(135px, 235px) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+.tax-queue { max-height: 640px; overflow-y: auto; align-self: start; display: grid; gap: 5px; padding: 2px 5px 2px 2px; }
+.tax-queue button { min-width: 0; background: white; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; text-align: left; color: var(--ink); }
+.tax-queue button[aria-pressed=true] { background: var(--pale); border-color: #70b4a7; }
+.tax-queue span, .tax-queue small { display: block; overflow-wrap: anywhere; }
+.tax-queue small { color: #526873; }
+.tax-editor img { display: block; width: 100%; max-height: 250px; object-fit: contain; background: var(--canvas); border: 1px solid var(--line); border-radius: 9px; margin-bottom: 12px; }
+.tax-editor fieldset { display: grid; gap: 8px; }
+.tax-editor textarea { resize: vertical; }
+.tax-person-amount { margin-top: 0; }
+.tax-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tax-table { overflow: auto; margin-top: 14px; }
+.tax-table table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tax-table th, .tax-table td { padding: 8px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.tax-table th { background: var(--pale); }
+.tax-table th:nth-last-child(-n+2), .tax-table td:nth-last-child(-n+2) { text-align: right; font-variant-numeric: tabular-nums; }
+.tax-feedback { position: sticky; bottom: 10px; z-index: 2; margin: 8px 0; border: 1px solid #a4d0c7; border-radius: 8px; background: #edf9f5; padding: 8px 13px; }
+.tax-feedback.tax-error { color: #8b382a; border-color: #e8c9c3; background: #fff4f1; }
+@media(max-width: 800px) { .tax-review { grid-template-columns: 1fr; } .tax-queue { max-height: 175px; } }

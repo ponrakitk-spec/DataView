@@ -1,5 +1,6 @@
 __pycache__/
 *.py[cod]
+*.tsbuildinfo
 .venv/
 venv/
 build/
@@ -8,3 +9,12 @@ fb_cookies.pkl
 .env
 .env.*
 .dataview/
+.venv-desktop/
+release/*
+!release/DataView.exe
+!release/DataView-Windows-x64.zip
+!release/อ่านก่อนใช้งาน.txt
+desktop/node_modules/
+desktop/ui-dist/
+desktop/test-results/
+desktop/assets/*.ico

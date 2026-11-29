@@ -1,0 +1,134 @@
+{
+  "samples": 30,
+  "development": 20,
+  "validation": 10,
+  "metrics": {
+    "before": {
+      "all": {
+        "taxId": {
+          "exact": 23,
+          "total": 30,
+          "characterSimilarityPercent": 79.5,
+          "wrongWithoutReview": 0
+        },
+        "name": {
+          "exact": 1,
+          "total": 30,
+          "characterSimilarityPercent": 10.2,
+          "wrongWithoutReview": 0
+        },
+        "address": {
+          "exact": 0,
+          "total": 30,
+          "characterSimilarityPercent": 14.8,
+          "wrongWithoutReview": 0
+        }
+      },
+      "development": {
+        "taxId": {
+          "exact": 15,
+          "total": 20,
+          "characterSimilarityPercent": 79.2,
+          "wrongWithoutReview": 0
+        },
+        "name": {
+          "exact": 1,
+          "total": 20,
+          "characterSimilarityPercent": 10.6,
+          "wrongWithoutReview": 0
+        },
+        "address": {
+          "exact": 0,
+          "total": 20,
+          "characterSimilarityPercent": 11.8,
+          "wrongWithoutReview": 0
+        }
+      },
+      "validation": {
+        "taxId": {
+          "exact": 8,
+          "total": 10,
+          "characterSimilarityPercent": 80.0,
+          "wrongWithoutReview": 0
+        },
+        "name": {
+          "exact": 0,
+          "total": 10,
+          "characterSimilarityPercent": 9.5,
+          "wrongWithoutReview": 0
+        },
+        "address": {
+          "exact": 0,
+          "total": 10,
+          "characterSimilarityPercent": 20.9,
+          "wrongWithoutReview": 0
+        }
+      },
+      "meanSeconds": 5.25
+    },
+    "after": {
+      "all": {
+        "taxId": {
+          "exact": 23,
+          "total": 30,
+          "characterSimilarityPercent": 79.5,
+          "wrongWithoutReview": 0
+        },
+        "name": {
+          "exact": 1,
+          "total": 30,
+          "characterSimilarityPercent": 23.4,
+          "wrongWithoutReview": 0
+        },
+        "address": {
+          "exact": 0,
+          "total": 30,
+          "characterSimilarityPercent": 15.1,
+          "wrongWithoutReview": 0
+        }
+      },
+      "development": {
+        "taxId": {
+          "exact": 15,
+          "total": 20,
+          "characterSimilarityPercent": 79.2,
+          "wrongWithoutReview": 0
+        },
+        "name": {
+          "exact": 1,
+          "total": 20,
+          "characterSimilarityPercent": 29.4,
+          "wrongWithoutReview": 0
+        },
+        "address": {
+          "exact": 0,
+          "total": 20,
+          "characterSimilarityPercent": 12.7,
+          "wrongWithoutReview": 0
+        }
+      },
+      "validation": {
+        "taxId": {
+          "exact": 8,
+          "total": 10,
+          "characterSimilarityPercent": 80.0,
+          "wrongWithoutReview": 0
+        },
+        "name": {
+          "exact": 0,
+          "total": 10,
+          "characterSimilarityPercent": 11.2,
+          "wrongWithoutReview": 0
+        },
+        "address": {
+          "exact": 0,
+          "total": 10,
+          "characterSimilarityPercent": 20.1,
+          "wrongWithoutReview": 0
+        }
+      },
+      "meanSeconds": 5.92
+    }
+  },
+  "normalization": "NFKC; ignore whitespace; retain spelling and address abbreviations"
+}

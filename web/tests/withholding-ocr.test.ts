@@ -1,0 +1,87 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { cardFeedback, combineCardAttempts, extractAddressBlock, extractNameLine, parseCard, readTaxIdLine, type CardAttempt } from "../src/lib/withholding-ocr";
+
+test("OCR favors the card-number label and a matching check digit", () => {
+  const parsed = parseCard([
+    "1123456789010", "เลขประจำตัวประชาชน", "O O123 45678 90 9",
+    "ชื่อตัวและชื่อสกุล นาย สมมติ ทดสอบ", "ที่อยู่ 99 ถนนทดสอบ",
+    "เขตทดสอบ กรุงเทพมหานคร 10200 วันออกบัตร",
+  ].join("\n"));
+  assert.deepEqual(parsed, {
+    name: "นาย สมมติ ทดสอบ", taxId: "0012345678909",
+    address: "99 ถนนทดสอบ เขตทดสอบ กรุงเทพมหานคร 10200",
+  });
+});
+
+test("review feedback contains only technique, field and match, and changes later selection", () => {
+  const confirmed = { name: "สมมติ ทดสอบ", taxId: "0012345678909", address: "ที่อยู่สมมติ" };
+  const attempts: CardAttempt[] = [
+    { profile: "original", confidence: 82, fields: { ...confirmed, name: "นาย ชื่อสะกดผิด" } },
+    { profile: "contrast", confidence: 80, fields: confirmed },
+  ];
+  assert.equal(combineCardAttempts(attempts, {}).fields.name, "ชื่อสะกดผิด");
+  const learned = combineCardAttempts(attempts, { original: { name: [0, 9] }, contrast: { name: [9, 9] } });
+  assert.equal(learned.fields.name, confirmed.name);
+  const records = cardFeedback(learned, confirmed);
+  assert.ok(records.some(([mode, field, match]) => mode === "contrast" && field === "name" && match));
+  assert.ok(records.every(record => typeof record[2] === "boolean"));
+});
+
+test("OCR recovers the address when the label is read as stray letters", () => {
+  assert.equal(parseCard("at 99 ถนนทดสอบ เขตทดสอบ\nกรุงเทพมหานคร 10200\nวันออกบัตร").address,
+    "99 ถนนทดสอบ เขตทดสอบ กรุงเทพมหานคร 10200");
+});
+
+test("number-line recognition accepts only one checksum-valid 13-digit result", () => {
+  assert.equal(readTaxIdLine("๐ ๐๑๒๓ ๔๕๖๗๘ ๙๐ ๙"), "0012345678909");
+  assert.equal(readTaxIdLine("0012345\n678909"), "");
+  assert.equal(readTaxIdLine("0012345678909\n0012345678917"), "");
+  assert.equal(readTaxIdLine("70012345678909"), "");
+});
+
+test("a framed number conflicting with a valid whole-photo number always needs review", () => {
+  const attempts: CardAttempt[] = [
+    { profile: "original", confidence: 99, fields: { name: "ชื่อสมมติ", address: "ที่อยู่สมมติ", taxId: "0012345678909" } },
+    { profile: "numberLine", confidence: 65, field: "taxId", fields: { name: "", address: "", taxId: "0012345678917" } },
+  ];
+  const scan = combineCardAttempts(attempts, {});
+  assert.ok(scan.review.includes("taxId"));
+  assert.ok(!scan.review.includes("name"));
+  const feedback = cardFeedback(scan, attempts[0].fields);
+  assert.deepEqual(feedback.filter(([profile]) => profile === "numberLine"), [["numberLine", "taxId", false]]);
+});
+
+test("a lone cropped number remains a suggestion until independently read", () => {
+  const photo = { profile: "original", confidence: 90, fields: { name: "", address: "", taxId: "" } } as const;
+  const crop = { profile: "card", confidence: 92, field: "taxId", fields: { name: "", address: "", taxId: "0012345678909" } } as const;
+  const number = { ...crop, profile: "numberLine" } as const;
+  assert.ok(combineCardAttempts([photo, crop], {}).review.includes("taxId"));
+  assert.ok(!combineCardAttempts([photo, crop, number], {}).review.includes("taxId"));
+});
+
+test("recover printed Thai name only from a supplied name region or label", () => {
+  assert.equal(extractNameLine("ชื่อตัวและชื่อสกุล นางสาว สมมติ ทดสอบ", false), "สมมติ ทดสอบ");
+  assert.equal(extractNameLine("สมมติ ทดสอบ", true), "สมมติ ทดสอบ");
+  assert.equal(extractNameLine("สมมติ ทดสอบ", false), "");
+  assert.equal(extractNameLine("วันออกบัตร มิถุนายน", true), "");
+});
+
+test("read the address across lines and stop at the issue date", () => {
+  assert.equal(extractAddressBlock("ที่อยู่ ๙๙/๑ ถนนทดสอบ\nแขวงตัวอย่าง เขตทดสอบ กรุงเทพมหานคร วันออกบัตร\nมิถุนายน"),
+    "99/1 ถนนทดสอบ แขวงตัวอย่าง เขตทดสอบ กรุงเทพมหานคร");
+  assert.equal(extractAddressBlock("วันที่ออกบัตร ๑๒ มิถุนายน\nภาพไม่ชัด"), "");
+});
+
+test("prefer a similarly confident card-region address and still request review", () => {
+  const photo: CardAttempt = {
+    profile: "original", confidence: 84, fields: { name: "", taxId: "", address: "99 แขวงทดสอบ เขตสมมติ กรุงเทพ" },
+  };
+  const crop: CardAttempt = {
+    profile: "addressBlock", field: "address", confidence: 78,
+    fields: { ...photo.fields, address: "99 แขวงสมมติ เขตทดสอบ กรุงเทพ" },
+  };
+  const scan = combineCardAttempts([photo, crop], {});
+  assert.equal(scan.fields.address, crop.fields.address);
+  assert.ok(scan.review.includes("address"));
+});
