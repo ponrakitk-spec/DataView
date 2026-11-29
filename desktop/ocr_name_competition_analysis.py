@@ -9,9 +9,11 @@ against the saved results, not relocked. Needs Node on PATH for the production r
 from collections import Counter
 import json
 from pathlib import Path
+import re
 import statistics
 import subprocess
 import sys
+import unicodedata
 
 from desktop.ocr_benchmark import canonical
 from desktop.ocr_engine_compare import digest
@@ -20,6 +22,8 @@ from desktop.ocr_name_error_analysis import NEAR, edits, kind_of
 REPOSITORY = Path(__file__).resolve().parents[1]
 PARSER = "web/src/lib/withholding-ocr.ts"
 RULES = "desktop/ocr-name-value-trial.mjs"
+# The whitespace JavaScript's \s removes, as in the application's agreement comparison.
+JS_SPACE = re.compile(r"[\t\n\v\f\r \u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]+")
 
 # Uses the trial's own candidate and competition functions and the application's parser.
 REPLAY = r"""
@@ -95,6 +99,8 @@ def analyse(dataset, work, trial):
     results = replay([{"attempts": row["scan"]["attempts"], "segments": read.get("segments", []),
                        "error": read.get("error"), "located": (row["nameRow"] or {}).get("located") is True}
                       for row, read in zip(capture, segments)])
+    if len(results) != len(capture):  # zip would silently drop records.
+        raise ValueError("The replay does not reproduce the saved results")
     records = []
     for row, decision, result in zip(capture, decisions, results):
         saved = row["scan"]["fields"]
@@ -134,18 +140,24 @@ def spread(values):
     return {"min": round(min(values), 2), "median": round(statistics.median(values), 2), "max": round(max(values), 2)}
 
 
+def compact(value):
+    """Production's agreement key: NFC without whitespace. Not NFKC."""
+    return JS_SPACE.sub("", unicodedata.normalize("NFC", value))
+
+
 def contest(item):
     """The winning text against the candidate's text, or against the best other text if the candidate won."""
     after = item["after"]
     winner = after[0]
     added = next(option for option in after if option["index"] == item["appendedIndex"])
-    if added["value"] == winner["value"]:
-        loser = next((option for option in after if option["value"] != winner["value"]), None)
+    differs = lambda option: compact(option["value"]) != compact(winner["value"])
+    if not differs(added):
+        loser = next((option for option in after if differs(option)), None)
     else:
         loser = added
     before = {option["index"]: option["agreeing"] for option in item["before"]}
     return {"winner": winner, "candidate": added, "opponent": loser, "margin": loser and winner["score"] - loser["score"],
-            "ties": sum(option["value"] != winner["value"] and abs(option["score"] - winner["score"]) < 1e-9 for option in after),
+            "ties": sum(differs(option) and abs(option["score"] - winner["score"]) < 1e-9 for option in after),
             "agreementChanged": any(before[o["index"]] != o["agreeing"] for o in after if o["index"] in before)}
 
 
@@ -180,7 +192,7 @@ def describe(group):
         "opponentAgreeingProfiles": tally(d["opponent"]["agreeing"] for d in duels if d["opponent"]),
         "opponentConfidence": spread(d["opponent"] and d["opponent"]["confidence"] for d in duels),
         "candidateHadHigherRawConfidenceButLost": sum(
-            d["winner"]["value"] != d["candidate"]["value"] and d["candidate"]["confidence"] > d["winner"]["confidence"]
+            compact(d["winner"]["value"]) != compact(d["candidate"]["value"]) and d["candidate"]["confidence"] > d["winner"]["confidence"]
             for d in duels),
         "imagesWithTiedTopScore": sum(d["ties"] > 0 for d in duels),
         "imagesWhereAppendingChangedAgreement": sum(d["agreementChanged"] for d in duels),
