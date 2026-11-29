@@ -1,0 +1,800 @@
+{
+  "synthetic": true,
+  "split": "development",
+  "seed": 20261129,
+  "images": 72,
+  "stage": "diagnosis only; the application is unchanged",
+  "coverageMeaning": "share of the generator's padded name rectangle inside the region; not a reading score",
+  "classes": {
+    "full": ">= 0.99",
+    "none": "<= 0.001"
+  },
+  "control": {
+    "total": 72,
+    "equalToEarlierCapture": {
+      "name": 72,
+      "address": 72,
+      "taxId": 72,
+      "regionRectangle": 72,
+      "cropBytes": 72
+    }
+  },
+  "checks": {
+    "referenceVsGeneratorBoxMaxPixels": 0.98,
+    "matrixPixelCorrelation": {
+      "min": 1.0,
+      "median": 1.0,
+      "max": 1.0
+    },
+    "sameWithMatrixShifted10Pixels": {
+      "min": 0.767,
+      "median": 0.832,
+      "max": 0.898
+    }
+  },
+  "skewDegreesAbsolute": {
+    "min": 2.597,
+    "median": 3.513,
+    "max": 4.384
+  },
+  "cohorts": {
+    "skew": {
+      "images": 12,
+      "coverage": {
+        "locateCrop": {
+          "full": 12,
+          "partial": 0,
+          "none": 0,
+          "unknown": 0,
+          "coverage": {
+            "min": 1.0,
+            "median": 1.0,
+            "max": 1.0
+          }
+        },
+        "layoutCanvas": {
+          "full": 12,
+          "partial": 0,
+          "none": 0,
+          "unknown": 0,
+          "coverage": {
+            "min": 1.0,
+            "median": 1.0,
+            "max": 1.0
+          }
+        },
+        "nameRegion": {
+          "full": 0,
+          "partial": 9,
+          "none": 3,
+          "unknown": 0,
+          "coverage": {
+            "min": 0.0,
+            "median": 0.012,
+            "max": 0.174
+          }
+        }
+      },
+      "firstStageBelowFull": {
+        "nameRegion": 12
+      },
+      "locate": {
+        "cornersFound": 10,
+        "rectifiedFrameMade": 0,
+        "layoutFrom": {
+          "crop": 12
+        },
+        "chosenByNumberSearch": 0
+      },
+      "tesseractRotationRadians": {
+        "thaiRotate": {
+          "min": 0.045,
+          "median": 0.061,
+          "max": 0.076
+        },
+        "bilingualRotate": {
+          "min": 0.045,
+          "median": 0.061,
+          "max": 0.076
+        }
+      },
+      "overRowGate": {
+        "thaiRotate": 12,
+        "bilingualRotate": 12
+      },
+      "lines": {
+        "thaiLines": {
+          "min": 8,
+          "median": 8.0,
+          "max": 9
+        },
+        "thaiRows": {
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        },
+        "bilingualLines": {
+          "min": 8,
+          "median": 8.0,
+          "max": 9
+        },
+        "bilingualRows": {
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        }
+      },
+      "candidateRows": {
+        "idRow": 0,
+        "englishRow": 0,
+        "hint": 0
+      },
+      "regionKind": {
+        "band": 12
+      },
+      "referenceInLayout": {
+        "top": {
+          "min": 0.359,
+          "median": 0.383,
+          "max": 0.396
+        },
+        "bottom": {
+          "min": 0.46,
+          "median": 0.492,
+          "max": 0.51
+        },
+        "right": {
+          "min": 0.617,
+          "median": 0.706,
+          "max": 0.845
+        }
+      },
+      "nameRegionInLayout": {
+        "top": {
+          "min": 0.169,
+          "median": 0.169,
+          "max": 0.169
+        },
+        "bottom": {
+          "min": 0.39,
+          "median": 0.391,
+          "max": 0.391
+        }
+      }
+    },
+    "other": {
+      "images": 60,
+      "coverage": {
+        "locateCrop": {
+          "full": 60,
+          "partial": 0,
+          "none": 0,
+          "unknown": 0,
+          "coverage": {
+            "min": 1.0,
+            "median": 1.0,
+            "max": 1.0
+          }
+        },
+        "layoutCanvas": {
+          "full": 60,
+          "partial": 0,
+          "none": 0,
+          "unknown": 0,
+          "coverage": {
+            "min": 1.0,
+            "median": 1.0,
+            "max": 1.0
+          }
+        },
+        "nameRegion": {
+          "full": 60,
+          "partial": 0,
+          "none": 0,
+          "unknown": 0,
+          "coverage": {
+            "min": 1.0,
+            "median": 1.0,
+            "max": 1.0
+          }
+        }
+      },
+      "firstStageBelowFull": {
+        "none": 60
+      },
+      "locate": {
+        "cornersFound": 0,
+        "rectifiedFrameMade": 0,
+        "layoutFrom": {
+          "crop": 60
+        },
+        "chosenByNumberSearch": 0
+      },
+      "tesseractRotationRadians": {
+        "thaiRotate": {
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        },
+        "bilingualRotate": {
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        }
+      },
+      "overRowGate": {
+        "thaiRotate": 0,
+        "bilingualRotate": 0
+      },
+      "lines": {
+        "thaiLines": {
+          "min": 7,
+          "median": 7.0,
+          "max": 7
+        },
+        "thaiRows": {
+          "min": 7,
+          "median": 7.0,
+          "max": 7
+        },
+        "bilingualLines": {
+          "min": 7,
+          "median": 7.0,
+          "max": 7
+        },
+        "bilingualRows": {
+          "min": 7,
+          "median": 7.0,
+          "max": 7
+        }
+      },
+      "candidateRows": {
+        "idRow": 60,
+        "englishRow": 0,
+        "hint": 60
+      },
+      "regionKind": {
+        "row": 60
+      },
+      "referenceInLayout": {
+        "top": {
+          "min": 0.412,
+          "median": 0.432,
+          "max": 0.433
+        },
+        "bottom": {
+          "min": 0.501,
+          "median": 0.517,
+          "max": 0.521
+        },
+        "right": {
+          "min": 0.688,
+          "median": 0.766,
+          "max": 0.854
+        }
+      },
+      "nameRegionInLayout": {
+        "top": {
+          "min": 0.362,
+          "median": 0.39,
+          "max": 0.395
+        },
+        "bottom": {
+          "min": 0.553,
+          "median": 0.561,
+          "max": 0.562
+        }
+      }
+    },
+    "skew positive angle": {
+      "images": 8,
+      "coverage": {
+        "locateCrop": {
+          "full": 8,
+          "partial": 0,
+          "none": 0,
+          "unknown": 0,
+          "coverage": {
+            "min": 1.0,
+            "median": 1.0,
+            "max": 1.0
+          }
+        },
+        "layoutCanvas": {
+          "full": 8,
+          "partial": 0,
+          "none": 0,
+          "unknown": 0,
+          "coverage": {
+            "min": 1.0,
+            "median": 1.0,
+            "max": 1.0
+          }
+        },
+        "nameRegion": {
+          "full": 0,
+          "partial": 5,
+          "none": 3,
+          "unknown": 0,
+          "coverage": {
+            "min": 0.0,
+            "median": 0.003,
+            "max": 0.059
+          }
+        }
+      },
+      "firstStageBelowFull": {
+        "nameRegion": 8
+      },
+      "locate": {
+        "cornersFound": 8,
+        "rectifiedFrameMade": 0,
+        "layoutFrom": {
+          "crop": 8
+        },
+        "chosenByNumberSearch": 0
+      },
+      "tesseractRotationRadians": {
+        "thaiRotate": {
+          "min": 0.045,
+          "median": 0.058,
+          "max": 0.069
+        },
+        "bilingualRotate": {
+          "min": 0.045,
+          "median": 0.058,
+          "max": 0.069
+        }
+      },
+      "overRowGate": {
+        "thaiRotate": 8,
+        "bilingualRotate": 8
+      },
+      "lines": {
+        "thaiLines": {
+          "min": 8,
+          "median": 8.0,
+          "max": 8
+        },
+        "thaiRows": {
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        },
+        "bilingualLines": {
+          "min": 8,
+          "median": 8.0,
+          "max": 8
+        },
+        "bilingualRows": {
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        }
+      },
+      "candidateRows": {
+        "idRow": 0,
+        "englishRow": 0,
+        "hint": 0
+      },
+      "regionKind": {
+        "band": 8
+      },
+      "referenceInLayout": {
+        "top": {
+          "min": 0.375,
+          "median": 0.387,
+          "max": 0.396
+        },
+        "bottom": {
+          "min": 0.478,
+          "median": 0.492,
+          "max": 0.495
+        },
+        "right": {
+          "min": 0.617,
+          "median": 0.693,
+          "max": 0.729
+        }
+      },
+      "nameRegionInLayout": {
+        "top": {
+          "min": 0.169,
+          "median": 0.169,
+          "max": 0.169
+        },
+        "bottom": {
+          "min": 0.391,
+          "median": 0.391,
+          "max": 0.391
+        }
+      }
+    },
+    "skew negative angle": {
+      "images": 4,
+      "coverage": {
+        "locateCrop": {
+          "full": 4,
+          "partial": 0,
+          "none": 0,
+          "unknown": 0,
+          "coverage": {
+            "min": 1.0,
+            "median": 1.0,
+            "max": 1.0
+          }
+        },
+        "layoutCanvas": {
+          "full": 4,
+          "partial": 0,
+          "none": 0,
+          "unknown": 0,
+          "coverage": {
+            "min": 1.0,
+            "median": 1.0,
+            "max": 1.0
+          }
+        },
+        "nameRegion": {
+          "full": 0,
+          "partial": 4,
+          "none": 0,
+          "unknown": 0,
+          "coverage": {
+            "min": 0.062,
+            "median": 0.118,
+            "max": 0.174
+          }
+        }
+      },
+      "firstStageBelowFull": {
+        "nameRegion": 4
+      },
+      "locate": {
+        "cornersFound": 2,
+        "rectifiedFrameMade": 0,
+        "layoutFrom": {
+          "crop": 4
+        },
+        "chosenByNumberSearch": 0
+      },
+      "tesseractRotationRadians": {
+        "thaiRotate": {
+          "min": 0.051,
+          "median": 0.066,
+          "max": 0.076
+        },
+        "bilingualRotate": {
+          "min": 0.051,
+          "median": 0.066,
+          "max": 0.076
+        }
+      },
+      "overRowGate": {
+        "thaiRotate": 4,
+        "bilingualRotate": 4
+      },
+      "lines": {
+        "thaiLines": {
+          "min": 8,
+          "median": 8.5,
+          "max": 9
+        },
+        "thaiRows": {
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        },
+        "bilingualLines": {
+          "min": 8,
+          "median": 8.5,
+          "max": 9
+        },
+        "bilingualRows": {
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        }
+      },
+      "candidateRows": {
+        "idRow": 0,
+        "englishRow": 0,
+        "hint": 0
+      },
+      "regionKind": {
+        "band": 4
+      },
+      "referenceInLayout": {
+        "top": {
+          "min": 0.359,
+          "median": 0.364,
+          "max": 0.37
+        },
+        "bottom": {
+          "min": 0.46,
+          "median": 0.483,
+          "max": 0.51
+        },
+        "right": {
+          "min": 0.716,
+          "median": 0.731,
+          "max": 0.845
+        }
+      },
+      "nameRegionInLayout": {
+        "top": {
+          "min": 0.169,
+          "median": 0.169,
+          "max": 0.169
+        },
+        "bottom": {
+          "min": 0.39,
+          "median": 0.391,
+          "max": 0.391
+        }
+      }
+    },
+    "skew under 3.5 degrees": {
+      "images": 6,
+      "coverage": {
+        "locateCrop": {
+          "full": 6,
+          "partial": 0,
+          "none": 0,
+          "unknown": 0,
+          "coverage": {
+            "min": 1.0,
+            "median": 1.0,
+            "max": 1.0
+          }
+        },
+        "layoutCanvas": {
+          "full": 6,
+          "partial": 0,
+          "none": 0,
+          "unknown": 0,
+          "coverage": {
+            "min": 1.0,
+            "median": 1.0,
+            "max": 1.0
+          }
+        },
+        "nameRegion": {
+          "full": 0,
+          "partial": 3,
+          "none": 3,
+          "unknown": 0,
+          "coverage": {
+            "min": 0.0,
+            "median": 0.007,
+            "max": 0.148
+          }
+        }
+      },
+      "firstStageBelowFull": {
+        "nameRegion": 6
+      },
+      "locate": {
+        "cornersFound": 6,
+        "rectifiedFrameMade": 0,
+        "layoutFrom": {
+          "crop": 6
+        },
+        "chosenByNumberSearch": 0
+      },
+      "tesseractRotationRadians": {
+        "thaiRotate": {
+          "min": 0.045,
+          "median": 0.051,
+          "max": 0.059
+        },
+        "bilingualRotate": {
+          "min": 0.045,
+          "median": 0.051,
+          "max": 0.059
+        }
+      },
+      "overRowGate": {
+        "thaiRotate": 6,
+        "bilingualRotate": 6
+      },
+      "lines": {
+        "thaiLines": {
+          "min": 8,
+          "median": 8.0,
+          "max": 8
+        },
+        "thaiRows": {
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        },
+        "bilingualLines": {
+          "min": 8,
+          "median": 8.0,
+          "max": 8
+        },
+        "bilingualRows": {
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        }
+      },
+      "candidateRows": {
+        "idRow": 0,
+        "englishRow": 0,
+        "hint": 0
+      },
+      "regionKind": {
+        "band": 6
+      },
+      "referenceInLayout": {
+        "top": {
+          "min": 0.365,
+          "median": 0.387,
+          "max": 0.396
+        },
+        "bottom": {
+          "min": 0.469,
+          "median": 0.49,
+          "max": 0.495
+        },
+        "right": {
+          "min": 0.617,
+          "median": 0.675,
+          "max": 0.725
+        }
+      },
+      "nameRegionInLayout": {
+        "top": {
+          "min": 0.169,
+          "median": 0.169,
+          "max": 0.169
+        },
+        "bottom": {
+          "min": 0.391,
+          "median": 0.391,
+          "max": 0.391
+        }
+      }
+    },
+    "skew 3.5 degrees or more": {
+      "images": 6,
+      "coverage": {
+        "locateCrop": {
+          "full": 6,
+          "partial": 0,
+          "none": 0,
+          "unknown": 0,
+          "coverage": {
+            "min": 1.0,
+            "median": 1.0,
+            "max": 1.0
+          }
+        },
+        "layoutCanvas": {
+          "full": 6,
+          "partial": 0,
+          "none": 0,
+          "unknown": 0,
+          "coverage": {
+            "min": 1.0,
+            "median": 1.0,
+            "max": 1.0
+          }
+        },
+        "nameRegion": {
+          "full": 0,
+          "partial": 6,
+          "none": 0,
+          "unknown": 0,
+          "coverage": {
+            "min": 0.002,
+            "median": 0.036,
+            "max": 0.174
+          }
+        }
+      },
+      "firstStageBelowFull": {
+        "nameRegion": 6
+      },
+      "locate": {
+        "cornersFound": 4,
+        "rectifiedFrameMade": 0,
+        "layoutFrom": {
+          "crop": 6
+        },
+        "chosenByNumberSearch": 0
+      },
+      "tesseractRotationRadians": {
+        "thaiRotate": {
+          "min": 0.063,
+          "median": 0.068,
+          "max": 0.076
+        },
+        "bilingualRotate": {
+          "min": 0.063,
+          "median": 0.068,
+          "max": 0.076
+        }
+      },
+      "overRowGate": {
+        "thaiRotate": 6,
+        "bilingualRotate": 6
+      },
+      "lines": {
+        "thaiLines": {
+          "min": 8,
+          "median": 8.0,
+          "max": 9
+        },
+        "thaiRows": {
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        },
+        "bilingualLines": {
+          "min": 8,
+          "median": 8.0,
+          "max": 9
+        },
+        "bilingualRows": {
+          "min": 0,
+          "median": 0.0,
+          "max": 0
+        }
+      },
+      "candidateRows": {
+        "idRow": 0,
+        "englishRow": 0,
+        "hint": 0
+      },
+      "regionKind": {
+        "band": 6
+      },
+      "referenceInLayout": {
+        "top": {
+          "min": 0.359,
+          "median": 0.377,
+          "max": 0.387
+        },
+        "bottom": {
+          "min": 0.46,
+          "median": 0.492,
+          "max": 0.51
+        },
+        "right": {
+          "min": 0.702,
+          "median": 0.722,
+          "max": 0.845
+        }
+      },
+      "nameRegionInLayout": {
+        "top": {
+          "min": 0.169,
+          "median": 0.169,
+          "max": 0.169
+        },
+        "bottom": {
+          "min": 0.39,
+          "median": 0.391,
+          "max": 0.391
+        }
+      }
+    }
+  },
+  "edge": "158.0.4370.45",
+  "previousEdge": "158.0.4370.45",
+  "sourceSha256": {
+    "instrumented card-ocr.ts": "768af3d0339887cf5d11bf553a8080f0c733562be7a995f908dd276886fc7ebc",
+    "instrumented card-text.ts": "7830e1702d95393d9071bacd9d6d9f607ef90c09a961d51acdafdb78cdc8c2b1",
+    "instrumented card-frame.ts": "038b689a1c6c71b7d7f44794ee3627a3b61d0e1d7e96408a66cafd84178139bb",
+    "desktop/src/card-text.ts": "7864af3f490dc9f237392f2d67ae6fbd09e02a71071a43a58de6688b805f0cb7",
+    "desktop/src/card-ocr.ts": "ca0247c51d06deb7911562a5cb382d510b2319b46a2b4fb5a2d6c9638b7674d8",
+    "desktop/src/card-frame.ts": "76f02e3648232653c4a61321c76dae21b95509b31b3ef774d311acf25937a256",
+    "web/src/lib/withholding-ocr.ts": "dcee29e040fc070fcfa179abfa560530df3c29e0758e02bbf23d8633cf0bc2e5",
+    "desktop/ui-dist/ocr/tha.traineddata.gz": "4550a5505184d1b79cf10416d5b19e643001d95411d5e717954dd26feef3ae74",
+    "desktop/ui-dist/ocr/eng.traineddata.gz": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+    "desktop/ui-dist/ocr/opencv.js": "b873c8211421da7b9bf41ae157a923f05a46a0b8d3e5904c44c6f3ad6d39a1bd"
+  }
+}
