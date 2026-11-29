@@ -1,0 +1,242 @@
+{
+  "synthetic": true,
+  "split": "development",
+  "images": 72,
+  "stage": "offline analysis of saved results; nothing was read again and the application is unchanged",
+  "control": {
+    "productionReplayEqualsSaved": 72,
+    "winnerAttributionEqualsSaved": 72,
+    "total": 72,
+    "imageBytesRevalidated": false
+  },
+  "wrong": {
+    "total": 18,
+    "blank": 1,
+    "nonBlank": 17,
+    "byVariant": {
+      "clear": 5,
+      "faint": 5,
+      "compressed": 3,
+      "skew": 3,
+      "blur": 1,
+      "small": 1
+    },
+    "countsPerTemplate": [
+      6,
+      4,
+      3,
+      3,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "winnerPass": {
+      "original": 8,
+      "nameLine": 5,
+      "contrast": 4,
+      "None": 1
+    },
+    "winnerSupportedBy": {
+      "contrast+nameLine": 6,
+      "contrast+nameLine+original": 4,
+      "original": 3,
+      "contrast": 2,
+      "contrast+original": 1,
+      "nameLine": 1,
+      "none": 1
+    }
+  },
+  "selection": {
+    "correctCandidateExistsButNotChosen": 4,
+    "noCandidateCorrect": 14,
+    "profilesHoldingTheCorrectCandidate": {
+      "nameLine": 2,
+      "contrast": 1,
+      "original": 1
+    }
+  },
+  "candidates": {
+    "all72": {
+      "original": {
+        "attempts": 72,
+        "empty": 13,
+        "exact": 46,
+        "near": 13,
+        "otherWrong": 0
+      },
+      "contrast": {
+        "attempts": 72,
+        "empty": 6,
+        "exact": 48,
+        "near": 18,
+        "otherWrong": 0
+      },
+      "right": {
+        "attempts": 2,
+        "empty": 2,
+        "exact": 0,
+        "near": 0,
+        "otherWrong": 0
+      },
+      "left": {
+        "attempts": 2,
+        "empty": 2,
+        "exact": 0,
+        "near": 0,
+        "otherWrong": 0
+      },
+      "upsideDown": {
+        "attempts": 2,
+        "empty": 2,
+        "exact": 0,
+        "near": 0,
+        "otherWrong": 0
+      },
+      "nameLine": {
+        "attempts": 72,
+        "empty": 13,
+        "exact": 38,
+        "near": 21,
+        "otherWrong": 0
+      }
+    },
+    "wrong18": {
+      "original": {
+        "attempts": 18,
+        "empty": 8,
+        "exact": 1,
+        "near": 9,
+        "otherWrong": 0
+      },
+      "contrast": {
+        "attempts": 18,
+        "empty": 3,
+        "exact": 1,
+        "near": 14,
+        "otherWrong": 0
+      },
+      "right": {
+        "attempts": 2,
+        "empty": 2,
+        "exact": 0,
+        "near": 0,
+        "otherWrong": 0
+      },
+      "left": {
+        "attempts": 2,
+        "empty": 2,
+        "exact": 0,
+        "near": 0,
+        "otherWrong": 0
+      },
+      "upsideDown": {
+        "attempts": 2,
+        "empty": 2,
+        "exact": 0,
+        "near": 0,
+        "otherWrong": 0
+      },
+      "nameLine": {
+        "attempts": 18,
+        "empty": 4,
+        "exact": 2,
+        "near": 12,
+        "otherWrong": 0
+      }
+    }
+  },
+  "correctSources": {
+    "all72": {
+      "wholePhotoAndNameLine": 36,
+      "wholePhotoOnly": 20,
+      "nameLineOnly": 2,
+      "neither": 14
+    },
+    "wrong18": {
+      "wholePhotoAndNameLine": 0,
+      "wholePhotoOnly": 2,
+      "nameLineOnly": 2,
+      "neither": 14
+    }
+  },
+  "characters": {
+    "scope": "non-blank wrong names, NFKC without whitespace (sara am splits into U+0E4D U+0E32)",
+    "names": 17,
+    "codePointEditsPerName": {
+      "1": 15,
+      "2": 2
+    },
+    "operations": {
+      "missing": 10,
+      "replaced": 8,
+      "extra": 1
+    },
+    "operationByCharacterKind": {
+      "missing tone mark": 6,
+      "replaced above or below vowel mark": 6,
+      "missing above or below vowel mark": 4,
+      "replaced consonant": 2,
+      "extra consonant": 1
+    },
+    "pairsExpectedToRead": {
+      "U+0E49 -> none": 6,
+      "U+0E34 -> none": 3,
+      "U+0E35 -> U+0E34": 3,
+      "U+0E1E -> U+0E1C": 2,
+      "U+0E4D -> U+0E48": 2,
+      "U+0E34 -> U+0E35": 1,
+      "U+0E35 -> none": 1,
+      "none -> U+0E1C": 1
+    },
+    "namesWithOnlyCombiningMarkErrors": 14,
+    "graphemeClusterErrors": {
+      "same base, marks differ": 14,
+      "replaced cluster": 2,
+      "extra cluster": 1
+    }
+  },
+  "deskewFromSavedResults": {
+    "lost": {
+      "images": 3,
+      "baselineWinnerPass": {
+        "original": 2,
+        "contrast": 1
+      },
+      "baselineWinnerSupportedBy": {
+        "contrast": 1,
+        "contrast+original": 1,
+        "original": 1
+      },
+      "replacedBy": "name candidate of the rotated pass, which overrode the baseline"
+    },
+    "gained": {
+      "images": 1,
+      "baselineHadACorrectCandidate": 0,
+      "baselineWinnerPass": {
+        "original": 1
+      }
+    }
+  },
+  "unknown": {
+    "rawTextSaved": false,
+    "emptyCandidates": 38,
+    "meaning": "whether an empty candidate was not read, or read and then rejected by a filter"
+  },
+  "inputSha256": {
+    "plan.json": "6ee4b148d6604ba9504351b4b7ac8edc7b2bcdac39042cf2ea1f0698081ec8c6",
+    "capture.json": "b174742ad7e430cc2a5cd60e963388ab39c68f38cdb00888e1646481ac2469b2",
+    "crops.json": "86bc86070577609348eabd8bfd023df60beca33fcf03ecbd3404c0da575d5e39",
+    "cases.json": "67e072c843dde450de3301a1fc328086a521e91aaef55431a919727e88041d05",
+    "dataset.json": "0e4d88d307fb15bcccd6fe1ddeb80df86c49b6f2683cb08b1a87bb2500bf2704",
+    "deskew trial.json": "bf97d78843e837f99350d4f72963ce9c6b675cdca1ddde42a0f804e188516b22",
+    "deskew config.json": "9c20c8da77cfd51747bb2cb6e9ec7232bd6f38e2aabc66d64a5cc30d1f35a306"
+  },
+  "sourceSha256": {
+    "web/src/lib/withholding-ocr.ts": "dcee29e040fc070fcfa179abfa560530df3c29e0758e02bbf23d8633cf0bc2e5"
+  }
+}
