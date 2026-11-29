@@ -72,11 +72,10 @@ def paddle_reader(models):
 
 
 def read_crops(work, models, config, output):
-    verified_entries((work / "plan.json").read_bytes())  # Separate process: no answers loaded here.
+    entries = verified_entries((work / "plan.json").read_bytes())  # Separate process: no answers loaded here.
     if output.exists():
         raise ValueError("Results already exist. Choose a new output path")
-    entries = [{"id": row["id"]} for row in json.loads((work / "capture.json").read_text(encoding="utf-8"))["rows"]]
-    capture = load_capture(work, entries)
+    capture = load_capture(work, entries)  # The capture must cover exactly the verified records.
     models = models.resolve()
     locked(work, models, config)
     block_network()
@@ -106,7 +105,10 @@ def read_crops(work, models, config, output):
 def score(dataset, work, config, segments, decisions):
     from desktop.ocr_benchmark import canonical, similarity
 
-    entries = verify_plan((work / "plan.json").read_text(encoding="utf-8"))
+    plan = (work / "plan.json").read_text(encoding="utf-8")
+    entries = verify_plan(plan)
+    if Path(dataset).resolve() != Path(json.loads(plan)["dataset"]).resolve():
+        raise ValueError("The answers must come from the plan's dataset")
     capture = load_capture(work, entries)
     read = json.loads(segments.read_text(encoding="utf-8"))
     decided = json.loads(decisions.read_text(encoding="utf-8"))
