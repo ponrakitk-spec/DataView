@@ -1,0 +1,350 @@
+{
+  "synthetic": true,
+  "corpusId": "fresh-v3",
+  "split": "development",
+  "images": 72,
+  "templates": 12,
+  "stage": "offline analysis of saved EXE results; no image, OCR or new scoring rule",
+  "controls": {
+    "resultSha256": "5a919ac0530b3db30400dede090db7bbd84c09ca6710d2967d453f3a606f71ba",
+    "matchesReviewedReport": true,
+    "replayEqualsAllFields": 72,
+    "listedWinnerEqualsSavedAddress": 72
+  },
+  "formula": "confidence + 10 * distinct agreeing profiles + 15 + 5 * address levels found + 8 if the attempt has field=address; equal scores keep attempt order",
+  "groups": {
+    "exact": 25,
+    "correct attempt not chosen": 15,
+    "no attempt correct": 32
+  },
+  "byVariant": {
+    "exact": {
+      "clear": 8,
+      "faint": 8,
+      "skew": 6,
+      "compressed": 3
+    },
+    "correct attempt not chosen": {
+      "blur": 5,
+      "compressed": 4,
+      "skew": 3,
+      "small": 2,
+      "clear": 1
+    },
+    "no attempt correct": {
+      "small": 10,
+      "blur": 7,
+      "compressed": 5,
+      "faint": 4,
+      "clear": 3,
+      "skew": 3
+    }
+  },
+  "imagesPerTemplate": {
+    "exact": [
+      4,
+      4,
+      3,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    "correct attempt not chosen": [
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "no attempt correct": [
+      6,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      1,
+      1,
+      1
+    ]
+  },
+  "templatesAffected": {
+    "exact": 10,
+    "correct attempt not chosen": 8,
+    "no attempt correct": 12
+  },
+  "passes": {
+    "original": {
+      "imagesWithValue": 72,
+      "exact": 28,
+      "chosen": 55,
+      "confidence": {
+        "min": 90,
+        "median": 93.0,
+        "max": 94
+      },
+      "levels": {
+        "5": 36,
+        "15": 34,
+        "10": 2
+      }
+    },
+    "contrast": {
+      "imagesWithValue": 72,
+      "exact": 27,
+      "chosen": 13,
+      "confidence": {
+        "min": 91,
+        "median": 92.0,
+        "max": 94
+      },
+      "levels": {
+        "5": 36,
+        "15": 33,
+        "10": 3
+      }
+    },
+    "addressBlock": {
+      "imagesWithValue": 52,
+      "exact": 0,
+      "chosen": 4,
+      "confidence": {
+        "min": 80,
+        "median": 89.0,
+        "max": 93
+      },
+      "levels": {
+        "0": 50,
+        "10": 1,
+        "15": 1
+      }
+    }
+  },
+  "correctAttemptNotChosen": {
+    "images": 15,
+    "winnerPass": {
+      "original": 10,
+      "addressBlock": 3,
+      "contrast": 2
+    },
+    "winnerIsCroppedField": {
+      "false": 12,
+      "true": 3
+    },
+    "correctPasses": {
+      "contrast": 11,
+      "original": 4
+    },
+    "winnerShape": {
+      "only shorter differences": 13,
+      "only the end is missing": 2
+    },
+    "winnerDifferenceKinds": {
+      "missing consonant": 90,
+      "missing spacing vowel or sign": 22,
+      "missing above or below vowel mark": 12,
+      "replaced above or below vowel mark": 11,
+      "replaced tone mark": 11,
+      "missing tone mark": 6,
+      "extra above or below vowel mark": 2,
+      "extra consonant": 2,
+      "missing other combining mark": 2,
+      "extra other": 1,
+      "extra spacing vowel or sign": 1,
+      "replaced consonant": 1
+    },
+    "winnerAgreeing": {
+      "1": 15
+    },
+    "correctAgreeing": {
+      "1": 15
+    },
+    "winnerLevels": {
+      "15": 9,
+      "5": 4,
+      "0": 2
+    },
+    "correctLevels": {
+      "15": 9,
+      "5": 6
+    },
+    "winnerMinusCorrect": {
+      "margin": {
+        "min": 0,
+        "median": 1,
+        "max": 5
+      },
+      "confidence": {
+        "min": -3,
+        "median": 0,
+        "max": 1
+      },
+      "agreement": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "prior": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "levels": {
+        "min": -5,
+        "median": 0,
+        "max": 0
+      },
+      "cropped": {
+        "min": 0,
+        "median": 0,
+        "max": 8
+      }
+    },
+    "componentSignPatterns": {
+      "tie": 7,
+      "confidence+": 5,
+      "confidence-, levels-, cropped+": 2,
+      "confidence-, cropped+": 1
+    },
+    "tiedScores": 7,
+    "pairs": [
+      {
+        "winner": "addressBlock",
+        "correct": "contrast",
+        "decision": "score",
+        "winnerLevelsVsCorrect": "fewer levels",
+        "order": "winner listed later",
+        "images": 1
+      },
+      {
+        "winner": "addressBlock",
+        "correct": "original",
+        "decision": "score",
+        "winnerLevelsVsCorrect": "equal levels",
+        "order": "winner listed later",
+        "images": 1
+      },
+      {
+        "winner": "addressBlock",
+        "correct": "original",
+        "decision": "score",
+        "winnerLevelsVsCorrect": "fewer levels",
+        "order": "winner listed later",
+        "images": 1
+      },
+      {
+        "winner": "contrast",
+        "correct": "original",
+        "decision": "score",
+        "winnerLevelsVsCorrect": "equal levels",
+        "order": "winner listed later",
+        "images": 2
+      },
+      {
+        "winner": "original",
+        "correct": "contrast",
+        "decision": "score",
+        "winnerLevelsVsCorrect": "equal levels",
+        "order": "winner listed first",
+        "images": 3
+      },
+      {
+        "winner": "original",
+        "correct": "contrast",
+        "decision": "tie",
+        "winnerLevelsVsCorrect": "equal levels",
+        "order": "winner listed first",
+        "images": 7
+      }
+    ]
+  },
+  "noAttemptCorrect": {
+    "images": 32,
+    "winnerPass": {
+      "original": 22,
+      "contrast": 9,
+      "addressBlock": 1
+    },
+    "winnerShape": {
+      "only shorter differences": 31,
+      "only the end is missing": 1
+    },
+    "winnerDifferenceKinds": {
+      "missing consonant": 78,
+      "replaced above or below vowel mark": 33,
+      "replaced consonant": 24,
+      "replaced tone mark": 20,
+      "extra above or below vowel mark": 12,
+      "missing spacing vowel or sign": 9,
+      "missing above or below vowel mark": 8,
+      "extra consonant": 7,
+      "extra other": 1,
+      "extra spacing vowel or sign": 1,
+      "missing other combining mark": 1,
+      "missing tone mark": 1,
+      "replaced spacing vowel or sign": 1
+    },
+    "attemptsPerImage": {
+      "3": 21,
+      "2": 11
+    }
+  },
+  "addressBlockValues": {
+    "values": 52,
+    "shape": {
+      "only the end is missing": 26,
+      "has a missing run of 5 or more characters": 25,
+      "only shorter differences": 1
+    },
+    "differenceKinds": {
+      "missing consonant": 1499,
+      "missing spacing vowel or sign": 383,
+      "missing above or below vowel mark": 261,
+      "missing tone mark": 77,
+      "missing other": 67,
+      "replaced consonant": 55,
+      "missing other combining mark": 51,
+      "replaced spacing vowel or sign": 16,
+      "replaced above or below vowel mark": 14,
+      "replaced other combining mark": 8,
+      "extra consonant": 3,
+      "extra other": 3,
+      "extra above or below vowel mark": 2,
+      "replaced tone mark": 1
+    },
+    "similarityPercent": {
+      "min": 27.5,
+      "median": 36.55,
+      "max": 97.01
+    },
+    "source": "unknown: card-text.ts line 160 takes the cropped re-read, else text from the layout rows"
+  },
+  "scriptSha256": "69985105b6e6b8ac7dcae88a3de0943425cb6e0e8e9dc5298d53f8a74ae603f5",
+  "imagesWhereAddressBlockWon": {
+    "images": 4,
+    "byGroup": {
+      "correct attempt not chosen": 3,
+      "no attempt correct": 1
+    },
+    "winnerLevels": {
+      "15": 1,
+      "0": 3
+    }
+  }
+}
