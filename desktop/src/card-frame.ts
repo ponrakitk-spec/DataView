@@ -1,5 +1,4 @@
 import type * as OpenCv from "@techstark/opencv-js";
-import { planCardCrop } from "./card-crop";
 
 type Cv = typeof OpenCv;
 type Point = { x: number; y: number };
@@ -163,13 +162,21 @@ export async function locateCard(image: ImageBitmap): Promise<HTMLCanvasElement[
   } finally {
     for (const mat of [rgba, gray, edges]) mat.delete();
   }
-  const plan = planCardCrop({
-    image: { width: image.width, height: image.height }, preview: { width: preview.width, height: preview.height },
-    region: region ?? null, corners: corners ?? null,
-  });
-  if (plan.kind === "none") return [];
-  const source = plan.sourceBounds;
-  const crop = canvasFor(plan.canvas.width, plan.canvas.height);
-  crop.getContext("2d")!.drawImage(image, source.x, source.y, source.width, source.height, 0, 0, crop.width, crop.height);
-  return plan.rectifyCorners ? [rectify(cv, crop, plan.rectifyCorners), crop] : [crop];
+  if (!region) return [];
+  const x = Math.max(0, Math.floor(region.x - region.width * .10));
+  const y = Math.max(0, Math.floor(region.y - region.height * .10));
+  const width = Math.min(preview.width, Math.ceil(region.x + region.width * 1.10)) - x;
+  const height = Math.min(preview.height, Math.ceil(region.y + region.height * 1.10)) - y;
+  const xScale = image.width / preview.width;
+  const yScale = image.height / preview.height;
+  const quarterTurn = height > width;
+  const horizontal = 1200;
+  const vertical = Math.round(horizontal * Math.min(width, height) / Math.max(width, height));
+  const crop = canvasFor(quarterTurn ? vertical : horizontal, quarterTurn ? horizontal : vertical);
+  crop.getContext("2d")!.drawImage(image, x * xScale, y * yScale, width * xScale, height * yScale, 0, 0, crop.width, crop.height);
+  if (corners && corners.every(point => point.x > x && point.y > y && point.x < x + width && point.y < y + height)) {
+    const scaled = corners.map(point => ({ x: (point.x - x) * crop.width / width, y: (point.y - y) * crop.height / height }));
+    return [rectify(cv, crop, scaled), crop];
+  }
+  return [crop];
 }

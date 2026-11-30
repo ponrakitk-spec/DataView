@@ -1,4 +1,4 @@
-// Test locateCard's crop-plan wiring with invented detector outputs and mock canvases.
+// Rollback guard: locateCard uses the pre-trial crop path, with invented detector outputs.
 // No image bytes, browser, OpenCV execution, OCR, datasets or reference answers.
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -11,10 +11,10 @@ const compile = source => ts.transpileModule(source, {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 },
 }).outputText;
 const moduleUrl = source => "data:text/javascript;base64," + Buffer.from(source).toString("base64");
-const helper = moduleUrl(compile(await readFile(new URL("./src/card-crop.ts", import.meta.url), "utf8")));
 const frameSource = compile(await readFile(new URL("./src/card-frame.ts", import.meta.url), "utf8"));
-assert.match(frameSource, /from ["']\.\/card-crop["']/);
-const instrumented = frameSource.replace(/from ["']\.\/card-crop["']/g, `from "${helper}"`) + `
+assert.equal(/from ["']\.\/card-crop["']/.test(frameSource), false,
+  "The failed crop-only trial must not be wired into the app");
+const instrumented = frameSource + `
 // Replace external detection and the pixel warp only; keep the real locateCard function.
 openCv = async () => globalThis.__CARD_CROP_WIRING__.cv;
 imageMat = () => new globalThis.__CARD_CROP_WIRING__.cv.Mat();
@@ -60,24 +60,27 @@ async function run(corners, region = box(80, 60, 300, 180)) {
   }
 }
 
-test("locateCard draws the full-source fallback and returns just that crop", async () => {
+test("rollback keeps the pre-trial crop when no corner evidence is available", async () => {
   const { image, frames, made, fixture } = await run(null);
   assert.equal(made.length, 2); // preview and actual crop
   assert.equal(made[0].width, 850);
   assert.equal(made[0].height, 510);
   assert.deepEqual(frames, [made[1]]);
   assert.equal(fixture.rectifiedCalls.length, 0);
-  assert.deepEqual(made[1].draws, [[image, 0, 0, 1000, 600, 0, 0, 1200, 720]]);
+  const [source, x, y, w, h, dx, dy, dw, dh] = made[1].draws[0];
+  assert.equal(source, image);
+  [x, y, w, h].forEach((v, i) => near(v, [1000 / 17, 840 / 17, 7200 / 17, 4320 / 17][i]));
+  assert.deepEqual([dx, dy, dw, dh], [0, 0, 1200, 720]);
 });
 
-test("locateCard draws enlarged corner bounds without activating a new rectified frame", async () => {
+test("rollback keeps outside corners from widening the old crop or enabling rectification", async () => {
   const { image, frames, made, fixture } = await run([p(40, 70), p(699, 70), p(699, 449), p(40, 449)]);
   assert.deepEqual(frames, [made[1]]);
   assert.equal(fixture.rectifiedCalls.length, 0);
   const [source, x, y, w, h, dx, dy, dw, dh] = made[1].draws[0];
   assert.equal(source, image);
-  [x, y, w, h].forEach((v, i) => near(v, [0, 640 / 17, 15300 / 17, 9100 / 17][i]));
-  assert.deepEqual([dx, dy, dw, dh], [0, 0, 1200, 714]);
+  [x, y, w, h].forEach((v, i) => near(v, [1000 / 17, 840 / 17, 7200 / 17, 4320 / 17][i]));
+  assert.deepEqual([dx, dy, dw, dh], [0, 0, 1200, 720]);
 });
 
 test("locateCard preserves the old rectified-first order and passes original scaled corners", async () => {
