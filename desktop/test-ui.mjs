@@ -107,6 +107,15 @@ try {
   const attachImage = page.getByRole("checkbox", { name: "แนบรูปภาพ", exact: true });
   await attachImage.uncheck();
   await page.waitForFunction(() => !document.querySelector('.posting-image img'));
+  await page.getByLabel("ชื่อชุดใหม่", { exact: true }).fill("QA ข้อความอย่างเดียว");
+  await page.getByRole("button", { name: "บันทึกเป็นชุดใหม่", exact: true }).click();
+  await page.waitForFunction(() => document.querySelector('#posting-preset')?.selectedOptions[0]?.textContent === "QA ข้อความอย่างเดียว");
+  const textOnlyPreset = await page.getByLabel("เลือกชุดโพสต์", { exact: true }).inputValue();
+  await attachImage.check();
+  await page.locator('.posting-image img').waitFor();
+  await page.getByLabel("เลือกชุดโพสต์", { exact: true }).selectOption("");
+  await page.getByLabel("เลือกชุดโพสต์", { exact: true }).selectOption(textOnlyPreset);
+  await page.waitForFunction(() => !document.querySelector('.posting-attach input').checked && !document.querySelector('.posting-image img'));
   await attachImage.check();
   await page.locator('.posting-image img').waitFor();
   await page.screenshot({ path: path.join(output, "posting-ready.png"), fullPage: true });

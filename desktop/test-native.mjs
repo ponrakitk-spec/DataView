@@ -81,11 +81,23 @@ try {
     const saved = await window.pywebview.api.request("GET", "/api/posting/content");
     return saved.body.includeImage === false && !document.querySelector('.posting-image img');
   });
+  await page.getByLabel("ชื่อชุดใหม่", { exact: true }).fill("QA ข้อความอย่างเดียว");
+  await page.getByRole("button", { name: "บันทึกเป็นชุดใหม่", exact: true }).click();
+  await page.waitForFunction(() => document.querySelector('#posting-preset')?.selectedOptions[0]?.textContent === "QA ข้อความอย่างเดียว");
+  const textOnlyPreset = await page.getByLabel("เลือกชุดโพสต์", { exact: true }).inputValue();
   await attachImage.check();
   await page.waitForFunction(async () => {
     const saved = await window.pywebview.api.request("GET", "/api/posting/content");
     return saved.body.includeImage === true && Boolean(document.querySelector('.posting-image img'));
   });
+  await page.getByLabel("เลือกชุดโพสต์", { exact: true }).selectOption("");
+  await page.getByLabel("เลือกชุดโพสต์", { exact: true }).selectOption(textOnlyPreset);
+  await page.waitForFunction(async () => {
+    const saved = await window.pywebview.api.request("GET", "/api/posting/content");
+    return saved.body.includeImage === false && !document.querySelector('.posting-attach input').checked && !document.querySelector('.posting-image img');
+  });
+  await attachImage.check();
+  await page.locator('.posting-image img').waitFor();
   await mkdir(output, { recursive: true });
   await page.screenshot({ path: path.join(output, "packaged-posting.png"), fullPage: true });
   await page.getByRole("button", { name: "วิเคราะห์ยอดวิว", exact: true }).click();
