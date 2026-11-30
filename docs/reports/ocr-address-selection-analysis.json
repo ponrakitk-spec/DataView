@@ -152,7 +152,7 @@
       "original": 4
     },
     "winnerShape": {
-      "only shorter differences": 13,
+      "other differences (contiguity not measured)": 13,
       "only the end is missing": 2
     },
     "winnerDifferenceKinds": {
@@ -282,7 +282,7 @@
       "addressBlock": 1
     },
     "winnerShape": {
-      "only shorter differences": 31,
+      "other differences (contiguity not measured)": 31,
       "only the end is missing": 1
     },
     "winnerDifferenceKinds": {
@@ -309,8 +309,7 @@
     "values": 52,
     "shape": {
       "only the end is missing": 26,
-      "has a missing run of 5 or more characters": 25,
-      "only shorter differences": 1
+      "other differences (contiguity not measured)": 26
     },
     "differenceKinds": {
       "missing consonant": 1499,
@@ -335,7 +334,7 @@
     },
     "source": "unknown: card-text.ts line 160 takes the cropped re-read, else text from the layout rows"
   },
-  "scriptSha256": "69985105b6e6b8ac7dcae88a3de0943425cb6e0e8e9dc5298d53f8a74ae603f5",
+  "scriptSha256": "592030f7e4128b4be6a4e2b40a26a978a166f88e20f32fd4a4fe69191cad5ee6",
   "imagesWhereAddressBlockWon": {
     "images": 4,
     "byGroup": {
