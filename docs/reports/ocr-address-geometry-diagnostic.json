@@ -1,0 +1,1391 @@
+{
+  "synthetic": true,
+  "corpusId": "fresh-v3",
+  "split": "development",
+  "images": 72,
+  "templates": 12,
+  "stage": "observation only on a tapped private copy of 2f07114; no OCR change; not a release",
+  "plan": {
+    "declaredAt": "2026-11-30T12:22:33+07:00",
+    "purpose": "observe address geometry; no OCR, frame, ROI, parameter or score change",
+    "sourceCommit": "2f07114",
+    "maximumRuns": 1,
+    "dataset": "build/ocr-synthetic/fresh-v3-seed-20261130",
+    "split": "development",
+    "images": 72,
+    "datasetSha256": {
+      "cases.json": "56b66b7e86c971b7f953bb5359081dc5fa01f18419fbe379158f689549d2a281",
+      "boxes.json": "11a983ee99d971a2242563f585d66074350c945ce1fd273d4a5d8d4235e66950",
+      "dataset.json": "0cd027ad285974cfc8d2d3152b202ecb74410509db34893209a27a0e203834ac"
+    },
+    "readerManifestSha256": "46e92fe8a47c8b6d236dcdaa50a29a66f3b629a22e72250360c4dc32ee786797",
+    "orderedIdsSha256": "8cc754b74cedcdca73a913a82b620c5a697dba5371d280ac696bec247b6138eb",
+    "exeSha256": "0323b3fc75b98cd897bb951dd473f73d5de20c01fe2772a9f6850bd0e44de127",
+    "webView2": "158.0.4370.45",
+    "node": "v24.11.0",
+    "controlFileSha256": "95047479fb55c8965708d383b1cea84b9199907cfb7f3d79a1ee09ffe2e8f472",
+    "rawTraceFileSha256": "6d124470ea455f0b8e3a79008e372774a0fe4fa0a3a590c35aecc30f6380cc7d",
+    "control": "fields, review, attempts equal the paired after for 72; whole, layout, address and lastSample of the raw trace equal the reviewed raw trace for 72; geometry trace complete; no error",
+    "postAnalysisGate": "selector replay equals the selected rows for 72; matrix correlation of the layout canvas and of the address sample >= 0.95 and strictly lower with a 10 px shift, per image; reference quads within 1 px of boxes.json; otherwise unknown or stop, no rerun",
+    "tapDiffSha256": "150f0c448f92b35175d44277782fc46a3cfd715dde80a307534e042d49d11119",
+    "tappedSourceSha256Lf": {
+      "desktop/src/card-frame.ts": "a8610a4c2fba86a0ab260e168737cae517cb514aba7c0ee3b53e50a06592b0b2",
+      "desktop/src/card-ocr.ts": "a5fdda27991aabf742e06b1a4dc589bc582307fb10023466ebd9008743914ba7",
+      "desktop/src/card-text.ts": "11b407518caeaa2fb43a362a546d8c9c23a05fdcae1ade753367f5c6b11df07a"
+    },
+    "observerSha256": "45a35562ee0874e7e355643fca02094cabfac82f75764cba610a43b40645221b",
+    "captureRunnerSha256": "771847e14bcd767b0352e54d4abf9f950b0ec9b2aecfe65c5209d92db154085d",
+    "baseRunnerSha256": "cf5af161c513d1cc156591cda782b89738b57dc7408ff64129db65de9117c395",
+    "output": "build/ocr-address-geometry-diagnostic/results.json",
+    "canvases": "build/ocr-address-geometry-diagnostic/canvases"
+  },
+  "run": {
+    "started": "2026-11-30T12:22:33+07:00",
+    "ended": "2026-11-30T12:25:29+07:00",
+    "exit": 0,
+    "stateUnchanged": true,
+    "leftovers": [
+      0,
+      0
+    ],
+    "resultSha256": "1a1fc85d5bd961c9af84fdee92b8ae1202d66001ef9cfdd8a5e07f4a9d62293b"
+  },
+  "canvasFiles": 144,
+  "canvasListSha256": "28fdec7a671eacea2f99019aa83f6fdf3505eca7e62b74f21ef79f5102e94a57",
+  "control": {
+    "images": 72,
+    "fields": 72,
+    "review": 72,
+    "attempts": 72,
+    "rawTraceEqual": 72,
+    "geometryComplete": 72,
+    "errors": 0
+  },
+  "coverageMeaning": "share of the generator's padded two-line address rectangle (not a glyph mask); full >= 0.99",
+  "analysis": {
+    "gate": {
+      "replayEqualsApp": 72,
+      "referenceVsBoxesMaxPixels": 0.98,
+      "pixelProofAllImages": true,
+      "correlation": {
+        "layout": {
+          "min": 1.0,
+          "median": 1.0,
+          "max": 1.0
+        },
+        "layoutShifted": {
+          "min": 0.767,
+          "median": 0.832,
+          "max": 0.898
+        },
+        "sample": {
+          "min": 0.999,
+          "median": 1.0,
+          "max": 1.0
+        },
+        "sampleShifted": {
+          "min": 0.138,
+          "median": 0.278,
+          "max": 0.842
+        }
+      },
+      "smallestDropWithShift": {
+        "layout": 0.1023,
+        "sample": 0.1575
+      }
+    },
+    "all": {
+      "images": 72,
+      "templates": 12,
+      "coverage": {
+        "locateCrop": {
+          "full": 30,
+          "partial": 42,
+          "none": 0,
+          "fraction": {
+            "min": 0.752,
+            "median": 0.913,
+            "max": 1.0
+          }
+        },
+        "layoutCanvas": {
+          "full": 30,
+          "partial": 42,
+          "none": 0,
+          "fraction": {
+            "min": 0.752,
+            "median": 0.913,
+            "max": 1.0
+          }
+        },
+        "roi": {
+          "full": 0,
+          "partial": 72,
+          "none": 0,
+          "fraction": {
+            "min": 0.161,
+            "median": 0.336,
+            "max": 0.974
+          }
+        }
+      },
+      "card": {
+        "cardInCanvas": {
+          "min": 0.588,
+          "median": 0.588,
+          "max": 0.82
+        },
+        "cardTop": {
+          "min": -0.008,
+          "median": 0.11,
+          "max": 0.113
+        },
+        "cardBottom": {
+          "min": 1.114,
+          "median": 1.276,
+          "max": 1.295
+        },
+        "cardLeft": {
+          "min": 0.016,
+          "median": 0.108,
+          "max": 0.108
+        },
+        "cardRight": {
+          "min": 1.126,
+          "median": 1.265,
+          "max": 1.291
+        }
+      },
+      "positions": {
+        "referenceTop": {
+          "min": 0.619,
+          "median": 0.762,
+          "max": 0.762
+        },
+        "referenceBottom": {
+          "min": 0.822,
+          "median": 0.923,
+          "max": 0.943
+        },
+        "roiTop": {
+          "min": 0.519,
+          "median": 0.744,
+          "max": 0.747
+        },
+        "roiBottom": {
+          "min": 0.8,
+          "median": 0.84,
+          "max": 0.841
+        }
+      },
+      "frame": {
+        "chain": {
+          "crop": 72
+        },
+        "cornersFound": 10,
+        "rectifiedMade": 0,
+        "fromNumberSearch": 0
+      },
+      "stopReason": {
+        "nextTopBelow0.81H": 45,
+        "noRowLooksLikeAddress": 15,
+        "noRows": 12
+      },
+      "rowsSource": {
+        "bilingual": 12,
+        "thai": 60
+      },
+      "rotationAboveGate": 12,
+      "referenceBeyondCanvasSide": {
+        "none": 20,
+        "right": 52
+      },
+      "referenceRight": {
+        "min": 0.869,
+        "median": 1.073,
+        "max": 1.252
+      },
+      "nextRowInsideReference": {
+        "None": 27,
+        "True": 45
+      }
+    },
+    "bySelected": {
+      "0": {
+        "images": 27,
+        "templates": 12,
+        "coverage": {
+          "locateCrop": {
+            "full": 12,
+            "partial": 15,
+            "none": 0,
+            "fraction": {
+              "min": 0.752,
+              "median": 0.951,
+              "max": 1.0
+            }
+          },
+          "layoutCanvas": {
+            "full": 12,
+            "partial": 15,
+            "none": 0,
+            "fraction": {
+              "min": 0.752,
+              "median": 0.951,
+              "max": 1.0
+            }
+          },
+          "roi": {
+            "full": 0,
+            "partial": 27,
+            "none": 0,
+            "fraction": {
+              "min": 0.161,
+              "median": 0.214,
+              "max": 0.974
+            }
+          }
+        },
+        "card": {
+          "cardInCanvas": {
+            "min": 0.588,
+            "median": 0.593,
+            "max": 0.82
+          },
+          "cardTop": {
+            "min": -0.008,
+            "median": 0.11,
+            "max": 0.113
+          },
+          "cardBottom": {
+            "min": 1.114,
+            "median": 1.276,
+            "max": 1.295
+          },
+          "cardLeft": {
+            "min": 0.016,
+            "median": 0.108,
+            "max": 0.108
+          },
+          "cardRight": {
+            "min": 1.126,
+            "median": 1.262,
+            "max": 1.291
+          }
+        },
+        "positions": {
+          "referenceTop": {
+            "min": 0.619,
+            "median": 0.76,
+            "max": 0.762
+          },
+          "referenceBottom": {
+            "min": 0.822,
+            "median": 0.923,
+            "max": 0.943
+          },
+          "roiTop": {
+            "min": 0.519,
+            "median": 0.519,
+            "max": 0.52
+          },
+          "roiBottom": {
+            "min": 0.8,
+            "median": 0.8,
+            "max": 0.801
+          }
+        },
+        "frame": {
+          "chain": {
+            "crop": 27
+          },
+          "cornersFound": 10,
+          "rectifiedMade": 0,
+          "fromNumberSearch": 0
+        },
+        "stopReason": {
+          "noRowLooksLikeAddress": 15,
+          "noRows": 12
+        },
+        "rowsSource": {
+          "bilingual": 12,
+          "thai": 15
+        },
+        "rotationAboveGate": 12,
+        "referenceBeyondCanvasSide": {
+          "none": 10,
+          "right": 17
+        },
+        "referenceRight": {
+          "min": 0.869,
+          "median": 1.044,
+          "max": 1.252
+        },
+        "nextRowInsideReference": {
+          "None": 27
+        }
+      },
+      "1": {
+        "images": 45,
+        "templates": 12,
+        "coverage": {
+          "locateCrop": {
+            "full": 18,
+            "partial": 27,
+            "none": 0,
+            "fraction": {
+              "min": 0.752,
+              "median": 0.83,
+              "max": 1.0
+            }
+          },
+          "layoutCanvas": {
+            "full": 18,
+            "partial": 27,
+            "none": 0,
+            "fraction": {
+              "min": 0.752,
+              "median": 0.83,
+              "max": 1.0
+            }
+          },
+          "roi": {
+            "full": 0,
+            "partial": 45,
+            "none": 0,
+            "fraction": {
+              "min": 0.304,
+              "median": 0.346,
+              "max": 0.42
+            }
+          }
+        },
+        "card": {
+          "cardInCanvas": {
+            "min": 0.588,
+            "median": 0.588,
+            "max": 0.649
+          },
+          "cardTop": {
+            "min": 0.11,
+            "median": 0.11,
+            "max": 0.113
+          },
+          "cardBottom": {
+            "min": 1.27,
+            "median": 1.276,
+            "max": 1.276
+          },
+          "cardLeft": {
+            "min": 0.016,
+            "median": 0.108,
+            "max": 0.108
+          },
+          "cardRight": {
+            "min": 1.173,
+            "median": 1.265,
+            "max": 1.265
+          }
+        },
+        "positions": {
+          "referenceTop": {
+            "min": 0.76,
+            "median": 0.762,
+            "max": 0.762
+          },
+          "referenceBottom": {
+            "min": 0.92,
+            "median": 0.923,
+            "max": 0.943
+          },
+          "roiTop": {
+            "min": 0.74,
+            "median": 0.747,
+            "max": 0.747
+          },
+          "roiBottom": {
+            "min": 0.84,
+            "median": 0.84,
+            "max": 0.841
+          }
+        },
+        "frame": {
+          "chain": {
+            "crop": 45
+          },
+          "cornersFound": 0,
+          "rectifiedMade": 0,
+          "fromNumberSearch": 0
+        },
+        "stopReason": {
+          "nextTopBelow0.81H": 45
+        },
+        "rowsSource": {
+          "thai": 45
+        },
+        "rotationAboveGate": 0,
+        "referenceBeyondCanvasSide": {
+          "none": 10,
+          "right": 35
+        },
+        "referenceRight": {
+          "min": 0.973,
+          "median": 1.157,
+          "max": 1.252
+        },
+        "nextRowInsideReference": {
+          "True": 45
+        }
+      }
+    },
+    "byVariant": {
+      "blur": {
+        "images": 12,
+        "templates": 12,
+        "coverage": {
+          "locateCrop": {
+            "full": 5,
+            "partial": 7,
+            "none": 0,
+            "fraction": {
+              "min": 0.752,
+              "median": 0.87,
+              "max": 1.0
+            }
+          },
+          "layoutCanvas": {
+            "full": 5,
+            "partial": 7,
+            "none": 0,
+            "fraction": {
+              "min": 0.752,
+              "median": 0.87,
+              "max": 1.0
+            }
+          },
+          "roi": {
+            "full": 0,
+            "partial": 12,
+            "none": 0,
+            "fraction": {
+              "min": 0.161,
+              "median": 0.18,
+              "max": 0.214
+            }
+          }
+        },
+        "card": {
+          "cardInCanvas": {
+            "min": 0.588,
+            "median": 0.588,
+            "max": 0.649
+          },
+          "cardTop": {
+            "min": 0.11,
+            "median": 0.11,
+            "max": 0.11
+          },
+          "cardBottom": {
+            "min": 1.276,
+            "median": 1.276,
+            "max": 1.276
+          },
+          "cardLeft": {
+            "min": 0.016,
+            "median": 0.108,
+            "max": 0.108
+          },
+          "cardRight": {
+            "min": 1.173,
+            "median": 1.265,
+            "max": 1.265
+          }
+        },
+        "positions": {
+          "referenceTop": {
+            "min": 0.76,
+            "median": 0.762,
+            "max": 0.762
+          },
+          "referenceBottom": {
+            "min": 0.923,
+            "median": 0.923,
+            "max": 0.943
+          },
+          "roiTop": {
+            "min": 0.519,
+            "median": 0.519,
+            "max": 0.519
+          },
+          "roiBottom": {
+            "min": 0.8,
+            "median": 0.8,
+            "max": 0.8
+          }
+        },
+        "frame": {
+          "chain": {
+            "crop": 12
+          },
+          "cornersFound": 0,
+          "rectifiedMade": 0,
+          "fromNumberSearch": 0
+        },
+        "stopReason": {
+          "noRowLooksLikeAddress": 12
+        },
+        "rowsSource": {
+          "thai": 12
+        },
+        "rotationAboveGate": 0,
+        "referenceBeyondCanvasSide": {
+          "none": 3,
+          "right": 9
+        },
+        "referenceRight": {
+          "min": 0.973,
+          "median": 1.116,
+          "max": 1.252
+        },
+        "nextRowInsideReference": {
+          "None": 12
+        }
+      },
+      "clear": {
+        "images": 12,
+        "templates": 12,
+        "coverage": {
+          "locateCrop": {
+            "full": 5,
+            "partial": 7,
+            "none": 0,
+            "fraction": {
+              "min": 0.752,
+              "median": 0.87,
+              "max": 1.0
+            }
+          },
+          "layoutCanvas": {
+            "full": 5,
+            "partial": 7,
+            "none": 0,
+            "fraction": {
+              "min": 0.752,
+              "median": 0.87,
+              "max": 1.0
+            }
+          },
+          "roi": {
+            "full": 0,
+            "partial": 12,
+            "none": 0,
+            "fraction": {
+              "min": 0.304,
+              "median": 0.34,
+              "max": 0.403
+            }
+          }
+        },
+        "card": {
+          "cardInCanvas": {
+            "min": 0.588,
+            "median": 0.588,
+            "max": 0.649
+          },
+          "cardTop": {
+            "min": 0.11,
+            "median": 0.11,
+            "max": 0.11
+          },
+          "cardBottom": {
+            "min": 1.276,
+            "median": 1.276,
+            "max": 1.276
+          },
+          "cardLeft": {
+            "min": 0.016,
+            "median": 0.108,
+            "max": 0.108
+          },
+          "cardRight": {
+            "min": 1.173,
+            "median": 1.265,
+            "max": 1.265
+          }
+        },
+        "positions": {
+          "referenceTop": {
+            "min": 0.76,
+            "median": 0.762,
+            "max": 0.762
+          },
+          "referenceBottom": {
+            "min": 0.923,
+            "median": 0.923,
+            "max": 0.943
+          },
+          "roiTop": {
+            "min": 0.74,
+            "median": 0.747,
+            "max": 0.747
+          },
+          "roiBottom": {
+            "min": 0.84,
+            "median": 0.84,
+            "max": 0.84
+          }
+        },
+        "frame": {
+          "chain": {
+            "crop": 12
+          },
+          "cornersFound": 0,
+          "rectifiedMade": 0,
+          "fromNumberSearch": 0
+        },
+        "stopReason": {
+          "nextTopBelow0.81H": 12
+        },
+        "rowsSource": {
+          "thai": 12
+        },
+        "rotationAboveGate": 0,
+        "referenceBeyondCanvasSide": {
+          "none": 3,
+          "right": 9
+        },
+        "referenceRight": {
+          "min": 0.973,
+          "median": 1.116,
+          "max": 1.252
+        },
+        "nextRowInsideReference": {
+          "True": 12
+        }
+      },
+      "compressed": {
+        "images": 12,
+        "templates": 12,
+        "coverage": {
+          "locateCrop": {
+            "full": 5,
+            "partial": 7,
+            "none": 0,
+            "fraction": {
+              "min": 0.752,
+              "median": 0.87,
+              "max": 1.0
+            }
+          },
+          "layoutCanvas": {
+            "full": 5,
+            "partial": 7,
+            "none": 0,
+            "fraction": {
+              "min": 0.752,
+              "median": 0.87,
+              "max": 1.0
+            }
+          },
+          "roi": {
+            "full": 0,
+            "partial": 12,
+            "none": 0,
+            "fraction": {
+              "min": 0.304,
+              "median": 0.34,
+              "max": 0.403
+            }
+          }
+        },
+        "card": {
+          "cardInCanvas": {
+            "min": 0.588,
+            "median": 0.588,
+            "max": 0.649
+          },
+          "cardTop": {
+            "min": 0.11,
+            "median": 0.11,
+            "max": 0.11
+          },
+          "cardBottom": {
+            "min": 1.276,
+            "median": 1.276,
+            "max": 1.276
+          },
+          "cardLeft": {
+            "min": 0.016,
+            "median": 0.108,
+            "max": 0.108
+          },
+          "cardRight": {
+            "min": 1.173,
+            "median": 1.265,
+            "max": 1.265
+          }
+        },
+        "positions": {
+          "referenceTop": {
+            "min": 0.76,
+            "median": 0.762,
+            "max": 0.762
+          },
+          "referenceBottom": {
+            "min": 0.923,
+            "median": 0.923,
+            "max": 0.943
+          },
+          "roiTop": {
+            "min": 0.74,
+            "median": 0.747,
+            "max": 0.747
+          },
+          "roiBottom": {
+            "min": 0.84,
+            "median": 0.84,
+            "max": 0.84
+          }
+        },
+        "frame": {
+          "chain": {
+            "crop": 12
+          },
+          "cornersFound": 0,
+          "rectifiedMade": 0,
+          "fromNumberSearch": 0
+        },
+        "stopReason": {
+          "nextTopBelow0.81H": 12
+        },
+        "rowsSource": {
+          "thai": 12
+        },
+        "rotationAboveGate": 0,
+        "referenceBeyondCanvasSide": {
+          "none": 3,
+          "right": 9
+        },
+        "referenceRight": {
+          "min": 0.973,
+          "median": 1.116,
+          "max": 1.252
+        },
+        "nextRowInsideReference": {
+          "True": 12
+        }
+      },
+      "faint": {
+        "images": 12,
+        "templates": 12,
+        "coverage": {
+          "locateCrop": {
+            "full": 5,
+            "partial": 7,
+            "none": 0,
+            "fraction": {
+              "min": 0.752,
+              "median": 0.87,
+              "max": 1.0
+            }
+          },
+          "layoutCanvas": {
+            "full": 5,
+            "partial": 7,
+            "none": 0,
+            "fraction": {
+              "min": 0.752,
+              "median": 0.87,
+              "max": 1.0
+            }
+          },
+          "roi": {
+            "full": 0,
+            "partial": 12,
+            "none": 0,
+            "fraction": {
+              "min": 0.304,
+              "median": 0.34,
+              "max": 0.403
+            }
+          }
+        },
+        "card": {
+          "cardInCanvas": {
+            "min": 0.588,
+            "median": 0.588,
+            "max": 0.649
+          },
+          "cardTop": {
+            "min": 0.11,
+            "median": 0.11,
+            "max": 0.11
+          },
+          "cardBottom": {
+            "min": 1.276,
+            "median": 1.276,
+            "max": 1.276
+          },
+          "cardLeft": {
+            "min": 0.016,
+            "median": 0.108,
+            "max": 0.108
+          },
+          "cardRight": {
+            "min": 1.173,
+            "median": 1.265,
+            "max": 1.265
+          }
+        },
+        "positions": {
+          "referenceTop": {
+            "min": 0.76,
+            "median": 0.762,
+            "max": 0.762
+          },
+          "referenceBottom": {
+            "min": 0.923,
+            "median": 0.923,
+            "max": 0.943
+          },
+          "roiTop": {
+            "min": 0.74,
+            "median": 0.747,
+            "max": 0.747
+          },
+          "roiBottom": {
+            "min": 0.84,
+            "median": 0.84,
+            "max": 0.84
+          }
+        },
+        "frame": {
+          "chain": {
+            "crop": 12
+          },
+          "cornersFound": 0,
+          "rectifiedMade": 0,
+          "fromNumberSearch": 0
+        },
+        "stopReason": {
+          "nextTopBelow0.81H": 12
+        },
+        "rowsSource": {
+          "thai": 12
+        },
+        "rotationAboveGate": 0,
+        "referenceBeyondCanvasSide": {
+          "none": 3,
+          "right": 9
+        },
+        "referenceRight": {
+          "min": 0.973,
+          "median": 1.116,
+          "max": 1.252
+        },
+        "nextRowInsideReference": {
+          "True": 12
+        }
+      },
+      "skew": {
+        "images": 12,
+        "templates": 12,
+        "coverage": {
+          "locateCrop": {
+            "full": 6,
+            "partial": 6,
+            "none": 0,
+            "fraction": {
+              "min": 0.757,
+              "median": 0.992,
+              "max": 1.0
+            }
+          },
+          "layoutCanvas": {
+            "full": 6,
+            "partial": 6,
+            "none": 0,
+            "fraction": {
+              "min": 0.757,
+              "median": 0.992,
+              "max": 1.0
+            }
+          },
+          "roi": {
+            "full": 0,
+            "partial": 12,
+            "none": 0,
+            "fraction": {
+              "min": 0.326,
+              "median": 0.739,
+              "max": 0.974
+            }
+          }
+        },
+        "card": {
+          "cardInCanvas": {
+            "min": 0.615,
+            "median": 0.787,
+            "max": 0.82
+          },
+          "cardTop": {
+            "min": -0.008,
+            "median": 0.08,
+            "max": 0.106
+          },
+          "cardBottom": {
+            "min": 1.114,
+            "median": 1.158,
+            "max": 1.295
+          },
+          "cardLeft": {
+            "min": 0.08,
+            "median": 0.084,
+            "max": 0.086
+          },
+          "cardRight": {
+            "min": 1.126,
+            "median": 1.127,
+            "max": 1.291
+          }
+        },
+        "positions": {
+          "referenceTop": {
+            "min": 0.619,
+            "median": 0.65,
+            "max": 0.676
+          },
+          "referenceBottom": {
+            "min": 0.822,
+            "median": 0.857,
+            "max": 0.94
+          },
+          "roiTop": {
+            "min": 0.519,
+            "median": 0.519,
+            "max": 0.519
+          },
+          "roiBottom": {
+            "min": 0.8,
+            "median": 0.8,
+            "max": 0.801
+          }
+        },
+        "frame": {
+          "chain": {
+            "crop": 12
+          },
+          "cornersFound": 10,
+          "rectifiedMade": 0,
+          "fromNumberSearch": 0
+        },
+        "stopReason": {
+          "noRows": 12
+        },
+        "rowsSource": {
+          "bilingual": 12
+        },
+        "rotationAboveGate": 12,
+        "referenceBeyondCanvasSide": {
+          "none": 6,
+          "right": 6
+        },
+        "referenceRight": {
+          "min": 0.869,
+          "median": 1.004,
+          "max": 1.246
+        },
+        "nextRowInsideReference": {
+          "None": 12
+        }
+      },
+      "small": {
+        "images": 12,
+        "templates": 12,
+        "coverage": {
+          "locateCrop": {
+            "full": 4,
+            "partial": 8,
+            "none": 0,
+            "fraction": {
+              "min": 0.754,
+              "median": 0.873,
+              "max": 1.0
+            }
+          },
+          "layoutCanvas": {
+            "full": 4,
+            "partial": 8,
+            "none": 0,
+            "fraction": {
+              "min": 0.754,
+              "median": 0.873,
+              "max": 1.0
+            }
+          },
+          "roi": {
+            "full": 0,
+            "partial": 12,
+            "none": 0,
+            "fraction": {
+              "min": 0.177,
+              "median": 0.337,
+              "max": 0.42
+            }
+          }
+        },
+        "card": {
+          "cardInCanvas": {
+            "min": 0.593,
+            "median": 0.593,
+            "max": 0.593
+          },
+          "cardTop": {
+            "min": 0.113,
+            "median": 0.113,
+            "max": 0.113
+          },
+          "cardBottom": {
+            "min": 1.27,
+            "median": 1.27,
+            "max": 1.27
+          },
+          "cardLeft": {
+            "min": 0.108,
+            "median": 0.108,
+            "max": 0.108
+          },
+          "cardRight": {
+            "min": 1.262,
+            "median": 1.262,
+            "max": 1.262
+          }
+        },
+        "positions": {
+          "referenceTop": {
+            "min": 0.758,
+            "median": 0.76,
+            "max": 0.76
+          },
+          "referenceBottom": {
+            "min": 0.92,
+            "median": 0.92,
+            "max": 0.94
+          },
+          "roiTop": {
+            "min": 0.52,
+            "median": 0.745,
+            "max": 0.745
+          },
+          "roiBottom": {
+            "min": 0.801,
+            "median": 0.841,
+            "max": 0.841
+          }
+        },
+        "frame": {
+          "chain": {
+            "crop": 12
+          },
+          "cornersFound": 0,
+          "rectifiedMade": 0,
+          "fromNumberSearch": 0
+        },
+        "stopReason": {
+          "nextTopBelow0.81H": 9,
+          "noRowLooksLikeAddress": 3
+        },
+        "rowsSource": {
+          "thai": 12
+        },
+        "rotationAboveGate": 0,
+        "referenceBeyondCanvasSide": {
+          "none": 2,
+          "right": 10
+        },
+        "referenceRight": {
+          "min": 0.979,
+          "median": 1.113,
+          "max": 1.249
+        },
+        "nextRowInsideReference": {
+          "None": 3,
+          "True": 9
+        }
+      }
+    },
+    "byTemplate": {
+      "F3-T04": {
+        "images": 6,
+        "coverage": {
+          "layoutCanvas": {
+            "full": 6,
+            "partial": 0,
+            "none": 0
+          },
+          "roi": {
+            "full": 0,
+            "partial": 6,
+            "none": 0
+          }
+        }
+      },
+      "F3-T05": {
+        "images": 6,
+        "coverage": {
+          "layoutCanvas": {
+            "full": 0,
+            "partial": 6,
+            "none": 0
+          },
+          "roi": {
+            "full": 0,
+            "partial": 6,
+            "none": 0
+          }
+        }
+      },
+      "F3-T06": {
+        "images": 6,
+        "coverage": {
+          "layoutCanvas": {
+            "full": 5,
+            "partial": 1,
+            "none": 0
+          },
+          "roi": {
+            "full": 0,
+            "partial": 6,
+            "none": 0
+          }
+        }
+      },
+      "F3-T08": {
+        "images": 6,
+        "coverage": {
+          "layoutCanvas": {
+            "full": 6,
+            "partial": 0,
+            "none": 0
+          },
+          "roi": {
+            "full": 0,
+            "partial": 6,
+            "none": 0
+          }
+        }
+      },
+      "F3-T09": {
+        "images": 6,
+        "coverage": {
+          "layoutCanvas": {
+            "full": 0,
+            "partial": 6,
+            "none": 0
+          },
+          "roi": {
+            "full": 0,
+            "partial": 6,
+            "none": 0
+          }
+        }
+      },
+      "F3-T10": {
+        "images": 6,
+        "coverage": {
+          "layoutCanvas": {
+            "full": 1,
+            "partial": 5,
+            "none": 0
+          },
+          "roi": {
+            "full": 0,
+            "partial": 6,
+            "none": 0
+          }
+        }
+      },
+      "F3-T13": {
+        "images": 6,
+        "coverage": {
+          "layoutCanvas": {
+            "full": 0,
+            "partial": 6,
+            "none": 0
+          },
+          "roi": {
+            "full": 0,
+            "partial": 6,
+            "none": 0
+          }
+        }
+      },
+      "F3-T14": {
+        "images": 6,
+        "coverage": {
+          "layoutCanvas": {
+            "full": 6,
+            "partial": 0,
+            "none": 0
+          },
+          "roi": {
+            "full": 0,
+            "partial": 6,
+            "none": 0
+          }
+        }
+      },
+      "F3-T15": {
+        "images": 6,
+        "coverage": {
+          "layoutCanvas": {
+            "full": 0,
+            "partial": 6,
+            "none": 0
+          },
+          "roi": {
+            "full": 0,
+            "partial": 6,
+            "none": 0
+          }
+        }
+      },
+      "F3-T17": {
+        "images": 6,
+        "coverage": {
+          "layoutCanvas": {
+            "full": 0,
+            "partial": 6,
+            "none": 0
+          },
+          "roi": {
+            "full": 0,
+            "partial": 6,
+            "none": 0
+          }
+        }
+      },
+      "F3-T18": {
+        "images": 6,
+        "coverage": {
+          "layoutCanvas": {
+            "full": 6,
+            "partial": 0,
+            "none": 0
+          },
+          "roi": {
+            "full": 0,
+            "partial": 6,
+            "none": 0
+          }
+        }
+      },
+      "F3-T19": {
+        "images": 6,
+        "coverage": {
+          "layoutCanvas": {
+            "full": 0,
+            "partial": 6,
+            "none": 0
+          },
+          "roi": {
+            "full": 0,
+            "partial": 6,
+            "none": 0
+          }
+        }
+      }
+    },
+    "stopReasonByVariant": {
+      "0": {
+        "blur": {
+          "noRowLooksLikeAddress": 12
+        },
+        "clear": {},
+        "compressed": {},
+        "faint": {},
+        "skew": {
+          "noRows": 12
+        },
+        "small": {
+          "noRowLooksLikeAddress": 3
+        }
+      },
+      "1": {
+        "blur": {},
+        "clear": {
+          "nextTopBelow0.81H": 12
+        },
+        "compressed": {
+          "nextTopBelow0.81H": 12
+        },
+        "faint": {
+          "nextTopBelow0.81H": 12
+        },
+        "skew": {},
+        "small": {
+          "nextTopBelow0.81H": 9
+        }
+      }
+    },
+    "reportedLinesInsideReference": {
+      "0": {
+        "imagesComparable": 15,
+        "imagesUnknownBecauseOfRotation": 12,
+        "lines": {
+          "2": 15
+        },
+        "linesDroppedBelow0.87H": {
+          "0": 15
+        },
+        "rows": {
+          "2": 15
+        },
+        "rowsLookingLikeAddress": {
+          "0": 15
+        },
+        "rowsTopBelow0.81H": {
+          "1": 15
+        }
+      },
+      "1": {
+        "imagesComparable": 45,
+        "imagesUnknownBecauseOfRotation": 0,
+        "lines": {
+          "2": 45
+        },
+        "linesDroppedBelow0.87H": {
+          "0": 45
+        },
+        "rows": {
+          "2": 45
+        },
+        "rowsLookingLikeAddress": {
+          "1": 45
+        },
+        "rowsTopBelow0.81H": {
+          "1": 45
+        }
+      }
+    }
+  },
+  "temporaryScriptSha256": {
+    "build.py": "539534c35755ac7b31402d9d57cf2a9a823408ae29e46fff94bd55c6bf5d6143",
+    "check_exe.py": "c9a8080a6cff7a755b85dea2ba7981f738eb5a079483a474055dcbb5f908f1ed",
+    "observer.js": "45a35562ee0874e7e355643fca02094cabfac82f75764cba610a43b40645221b",
+    "run.py": "a1b6ef2a70d5a64a281dae7e478f9fc8e7b6e85271428fdbcac7eaa59bdf5701",
+    "capture.mjs": "771847e14bcd767b0352e54d4abf9f950b0ec9b2aecfe65c5209d92db154085d",
+    "analyze.py": "845d083cb00296f577bd258187cee75ea69e91b5d2d490d0bc8c3870beaacbd9",
+    "report.py": "339508aba555d63bba0f400023dd32e2b6f58a0f099057e52b8f0ca1eb6adf7a"
+  },
+  "inspect": {
+    "localModules": true,
+    "noMissingLocalModuleWarning": true,
+    "uiFilesInExeEqualBuilt": true,
+    "onlyTappedFilesDifferFromCommit": true,
+    "tappedFilesOnlyAddTapLines": true,
+    "tapsInBundle": true,
+    "ocrAssetsEqualPairedAfter": true,
+    "parserEqualsPairedAfter": true
+  }
+}
