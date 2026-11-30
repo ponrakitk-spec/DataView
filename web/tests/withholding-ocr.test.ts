@@ -87,6 +87,34 @@ test("read the address across lines and stop at the issue date", () => {
   assert.equal(extractAddressBlock("วันที่ออกบัตร ๑๒ มิถุนายน\nภาพไม่ชัด"), "");
 });
 
+for (const [layout, addressText, expected] of [
+  ["same first line", "ที่อยู่ 15 หมู่ 2 ตำบลสมมติ อำเภอทดสอบ วันบัตรหมดอายุ 3 มี.ค. 2575",
+    "15 หมู่ 2 ตำบลสมมติ อำเภอทดสอบ"],
+  ["same continuation line", "ที่อยู่ 4/4 ม.6 ต.ตัวอย่าง\nอ.ทดสอบ จ.สมมติ วันบัตรหมดอายุ 3 มี.ค. 2575",
+    "4/4 ม.6 ต.ตัวอย่าง อ.ทดสอบ จ.สมมติ"],
+  ["separate line", "ที่อยู่ 4/4 ม.6 ต.ตัวอย่าง\nอ.ทดสอบ จ.สมมติ\nวันบัตรหมดอายุ 3 มี.ค. 2575",
+    "4/4 ม.6 ต.ตัวอย่าง อ.ทดสอบ จ.สมมติ"],
+  ["spaces in the date label", "ที่อยู่ 15 หมู่ 2 ตำบลสมมติ อำเภอทดสอบ วัน บัตร หมดอายุ 3 มี.ค. 2575",
+    "15 หมู่ 2 ตำบลสมมติ อำเภอทดสอบ"],
+] as const) {
+  test(`expiry label leaves no trailing day word in the address: ${layout}`, () => {
+    const raw = ["เลขประจำตัวประชาชน 0012345678909", "ชื่อตัวและชื่อสกุล นาย สมมติ ทดสอบ", addressText].join("\n");
+    assert.equal(extractAddressBlock(raw), expected);
+    assert.deepEqual(parseCard(raw), {
+      name: "นาย สมมติ ทดสอบ", taxId: "0012345678909", address: expected,
+    });
+  });
+}
+
+test("stopping at the expiry label preserves day-like text within an address", () => {
+  const expected = "15 ถนนตะวันใหม่ ตำบลสมมติ อำเภอทดสอบ";
+  for (const suffix of ["", "\nบัตรหมดอายุ 3 มี.ค. 2575", "\nวันออกบัตร 1 ม.ค. 2569"]) {
+    const raw = `ที่อยู่ ${expected}${suffix}`;
+    assert.equal(extractAddressBlock(raw), expected);
+    assert.equal(parseCard(raw).address, expected);
+  }
+});
+
 test("prefer a similarly confident card-region address and still request review", () => {
   const photo: CardAttempt = {
     profile: "original", confidence: 84, fields: { name: "", taxId: "", address: "99 แขวงทดสอบ เขตสมมติ กรุงเทพ" },

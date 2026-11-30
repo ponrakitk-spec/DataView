@@ -16,6 +16,8 @@ const addressLabel = /ท[ิี][\s่้]*อ\s*ย[ูุู่\s]+[:：]?\s*
 const addressTerms = /ถนน|ซอย|หมู่|แขวง|เขต|ตำบล|อำเภอ|จังหวัด|กรุงเทพ|ต\.|อ\.|จ\.|ม\./;
 const addressLevels = [/แขวง|ตำบล|ต\./, /เขต|อำเภอ|อ\./, /จังหวัด|กรุงเทพ|จ\./];
 const otherField = /วัน\s*(?:เดือน|ออก|หมด|เกิด)|บัตร\s*หมด|\b(?:date|expiry|issue|officer|last name)\b/i;
+// Cutting an address must also take the day word of the expiry label, or it is left on the end.
+const addressStop = new RegExp(String.raw`วัน\s*บัตร\s*หมด|` + otherField.source, "i");
 
 const title = /^(?:นาง\s*สาว|นา\s*ย|นาง|น\s*\.\s*ส\s*\.|เด็ก\s*ชาย|เด็ก\s*หญิง)\s*/;
 const thaiNameLabel = /(?:ช[ื่ีอ]+\s*ตั?ว.{0,12}?)?ช[ื่ีอ]+\s*ส\s*[กค]\s*[ุู]?\s*ล\s*[:：]?\s*/;
@@ -51,10 +53,10 @@ export function extractAddressBlock(raw: string) {
   const lines = asciiDigits(raw.normalize("NFC")).split(/\r?\n/).map(tidy).filter(Boolean);
   const start = lines.findIndex(looksLikeAddressLine);
   if (start < 0) return "";
-  const first = lines[start].split(addressHead).at(-1)!.split(otherField)[0].trim();
+  const first = lines[start].split(addressHead).at(-1)!.split(addressStop)[0].trim();
   const parts = first ? [first] : [];
   for (const line of lines.slice(start + 1, start + 4)) {
-    const continuation = line.split(otherField)[0].trim();
+    const continuation = line.split(addressStop)[0].trim();
     if (!/[ก-๙]/.test(continuation) || addressEndsBefore(continuation) || /^\d{7,}/.test(continuation)) break;
     parts.push(continuation);
     if (continuation !== line) break;
@@ -109,11 +111,11 @@ export function parseCard(text: string): CardFields {
   }
   const parts = [];
   if (addressIndex >= 0) {
-    first = first.split(otherField)[0].trim();
+    first = first.split(addressStop)[0].trim();
     if (first) parts.push(first);
     const remaining = /\b\d{5}$/.test(first) ? [] : lines.slice(addressIndex + 1, addressIndex + 4);
     for (const line of remaining) {
-      const continuation = line.split(otherField)[0].trim();
+      const continuation = line.split(addressStop)[0].trim();
       if (!/[ก-๙]/.test(continuation) || /^(?:บัตร|เกิด|บริษัทผู้ผลิต|ชื่อ|เลขประจำตัว|ลงชื่อ)/.test(continuation)) break;
       parts.push(continuation);
       if (/\b\d{5}$/.test(continuation) || continuation !== line) break;
