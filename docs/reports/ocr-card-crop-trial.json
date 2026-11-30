@@ -1,0 +1,1675 @@
+{
+  "synthetic": true,
+  "corpusId": "fresh-v3",
+  "split": "development",
+  "images": 72,
+  "templates": 12,
+  "stage": "paired trial with tapped private builds; locked criteria not met; not a release",
+  "plan": {
+    "declaredAt": "2026-11-30T12:44:42+07:00",
+    "ruleId": "crop-only-v1",
+    "commits": {
+      "before": "2f07114",
+      "after": "5ffb059"
+    },
+    "maximumRuns": 2,
+    "order": [
+      "before",
+      "after (only if control passes)"
+    ],
+    "pythonVersion": "3.12.0",
+    "datasetSha256": {
+      "cases.json": "56b66b7e86c971b7f953bb5359081dc5fa01f18419fbe379158f689549d2a281",
+      "boxes.json": "11a983ee99d971a2242563f585d66074350c945ce1fd273d4a5d8d4235e66950",
+      "dataset.json": "0cd027ad285974cfc8d2d3152b202ecb74410509db34893209a27a0e203834ac"
+    },
+    "readerManifestSha256": "46e92fe8a47c8b6d236dcdaa50a29a66f3b629a22e72250360c4dc32ee786797",
+    "orderedIdsSha256": "8cc754b74cedcdca73a913a82b620c5a697dba5371d280ac696bec247b6138eb",
+    "exeSha256": {
+      "before": "0323b3fc75b98cd897bb951dd473f73d5de20c01fe2772a9f6850bd0e44de127",
+      "after": "136fc5f1cedee9fd5c2b14e82149cc69db89316fba9bd44d4b3001e12b49d9c0"
+    },
+    "webView2": "158.0.4370.45",
+    "node": "v24.11.0",
+    "scriptSha256": {
+      "build.py": "490a85f7541fd0fa5bc8c08bb958922e4eadbd032a5db55c33b23a095e72d627",
+      "check_exe.py": "c610fb92e3f99c5e682ba1cd39370bfc63083f567501eb5a04487c47ed244200",
+      "preflight.mjs": "f5a57d8abf7bfc7c853bb7935d1bd5ffd81c0161ec894af4eb24d5c55fc71f4b",
+      "run.py": "ae634208128de824daf3c6eccf36c4efef39e269fdeec05fa14747183a9ec9e6",
+      "analyze.py": "53874be07876205ebb77aa125edcbc5ee6679e3fe4b3748f2f73a917a18be4e9",
+      "capture-before.mjs": "b37a544507b2b4215304cb02b240f7e6989b1358f48e32b72c4b52de85c424e3",
+      "capture-after.mjs": "559a75222615319e2c7cdb5fae1f659a11def200a9d633ed63c6a098cae0662e"
+    },
+    "observerSha256": {
+      "before": "45a35562ee0874e7e355643fca02094cabfac82f75764cba610a43b40645221b",
+      "after": "610fb3f9ab1a3f157b5fedf50337353861390ec3d9f799395266dfed9c2618be"
+    },
+    "baseRunnerSha256": "cf5af161c513d1cc156591cda782b89738b57dc7408ff64129db65de9117c395",
+    "geometryHelperSha256": "3f98a53f2f1734ab38088d2c14badde7ea93aa21013c10d2314ea2419ecfe8ad",
+    "referenceSha256": {
+      "pairedAfter": "95047479fb55c8965708d383b1cea84b9199907cfb7f3d79a1ee09ffe2e8f472",
+      "geometryResults": "1a1fc85d5bd961c9af84fdee92b8ae1202d66001ef9cfdd8a5e07f4a9d62293b",
+      "geometryCanvasList": "28fdec7a671eacea2f99019aa83f6fdf3505eca7e62b74f21ef79f5102e94a57"
+    },
+    "control": "before: 72 complete, no error; fields, review, attempt sequence, values and confidence equal the paired after; raw trace and recorded geometry equal the geometry run; 144 canvases byte equal",
+    "criteria": [
+      "pixel correlation of layout and address sample >= 0.95 and lower with a 10 px shift, every image, both builds",
+      "reference quads within 1 px of boxes.json; coverage measured on the actually chosen layout; unknown fails",
+      "after: full-* card >= 0.999 and address >= 0.99; corners-union card >= 0.99 and address >= 0.99; every image",
+      "after card and address coverage not lower than before (tolerance 0.001) for every image",
+      "actual crop orientation equals legacy for 72; no rectification in any of 72",
+      "72 unique images in order, no error; previously exact lost 0, new blank 0, review lost 0 for all three fields",
+      "name and address remain flagged for review; address exact +1 or more; mean similarity of each field not lower"
+    ],
+    "stop": "any control failure stops before after; any later failure is reported; no rerun, tuning or criteria change",
+    "builds": {
+      "before": {
+        "commit": "2f07114",
+        "exeSha256": "0323b3fc75b98cd897bb951dd473f73d5de20c01fe2772a9f6850bd0e44de127",
+        "tapDiffSha256": "150f0c448f92b35175d44277782fc46a3cfd715dde80a307534e042d49d11119",
+        "sourceSha256Lf": {
+          "desktop/src/card-frame.ts": "a8610a4c2fba86a0ab260e168737cae517cb514aba7c0ee3b53e50a06592b0b2",
+          "desktop/src/card-ocr.ts": "a5fdda27991aabf742e06b1a4dc589bc582307fb10023466ebd9008743914ba7",
+          "desktop/src/card-text.ts": "11b407518caeaa2fb43a362a546d8c9c23a05fdcae1ade753367f5c6b11df07a",
+          "web/src/lib/withholding-ocr.ts": "f393b0fe7327c00de7059d2dd74bbdbe35871a5670bdfe37224fa1399e1c876f"
+        },
+        "ocrAssetSha256": {
+          "ocr/OpenCV-LICENSE.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "ocr/Tesseract.js-LICENSE.txt": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+          "ocr/Tesseract.js-core-LICENSE.txt": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+          "ocr/eng.traineddata.gz": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+          "ocr/opencv.js": "b873c8211421da7b9bf41ae157a923f05a46a0b8d3e5904c44c6f3ad6d39a1bd",
+          "ocr/tesseract-core-lstm.wasm.js": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680",
+          "ocr/tesseract-core-relaxedsimd-lstm.wasm.js": "861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3",
+          "ocr/tesseract-core-simd-lstm.wasm.js": "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38",
+          "ocr/tha.traineddata.gz": "4550a5505184d1b79cf10416d5b19e643001d95411d5e717954dd26feef3ae74",
+          "ocr/worker.min.js": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d",
+          "ocr/worker.min.js.LICENSE.txt": "45f54171aeaa1d10c0c1a66f374b7bba1f02472b1487fbe892eec04f840002ac"
+        },
+        "uiListSha256": "4b3f334121ffcc338b69aa201d8dbe95618848dfb2cf8642ce2d6e38437eb537"
+      },
+      "after": {
+        "commit": "5ffb059",
+        "exeSha256": "136fc5f1cedee9fd5c2b14e82149cc69db89316fba9bd44d4b3001e12b49d9c0",
+        "tapDiffSha256": "9091b46988706373894e51d5b6611860e29cb1a8d8989ae13a0dc9f34c8681fd",
+        "sourceSha256Lf": {
+          "desktop/src/card-frame.ts": "64be84eb6d3d71ef8505ecd578873f237d332d0a76339eabcd762973437e1077",
+          "desktop/src/card-ocr.ts": "a5fdda27991aabf742e06b1a4dc589bc582307fb10023466ebd9008743914ba7",
+          "desktop/src/card-text.ts": "11b407518caeaa2fb43a362a546d8c9c23a05fdcae1ade753367f5c6b11df07a",
+          "web/src/lib/withholding-ocr.ts": "f393b0fe7327c00de7059d2dd74bbdbe35871a5670bdfe37224fa1399e1c876f",
+          "desktop/src/card-crop.ts": "cddab535e9e9e4f96a147cce5ded4e9ca68cbbe17f420ecfd44da0fdd0c77bc3"
+        },
+        "ocrAssetSha256": {
+          "ocr/OpenCV-LICENSE.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "ocr/Tesseract.js-LICENSE.txt": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+          "ocr/Tesseract.js-core-LICENSE.txt": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+          "ocr/eng.traineddata.gz": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+          "ocr/opencv.js": "b873c8211421da7b9bf41ae157a923f05a46a0b8d3e5904c44c6f3ad6d39a1bd",
+          "ocr/tesseract-core-lstm.wasm.js": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680",
+          "ocr/tesseract-core-relaxedsimd-lstm.wasm.js": "861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3",
+          "ocr/tesseract-core-simd-lstm.wasm.js": "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38",
+          "ocr/tha.traineddata.gz": "4550a5505184d1b79cf10416d5b19e643001d95411d5e717954dd26feef3ae74",
+          "ocr/worker.min.js": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d",
+          "ocr/worker.min.js.LICENSE.txt": "45f54171aeaa1d10c0c1a66f374b7bba1f02472b1487fbe892eec04f840002ac"
+        },
+        "uiListSha256": "0edb3472eb12351adf7d45ec0ef48c7bc61fff3c1a4fddfa2da230881f72148b"
+      }
+    },
+    "preflight": {
+      "source": "earlier detector metadata only; not a new OCR result",
+      "images": 72,
+      "regionOrientationMatch": 72,
+      "cropOrientationMatch": 72,
+      "reasons": {
+        "corners-union": 10,
+        "full-no-corners": 62
+      },
+      "rectifyEligible": 0
+    }
+  },
+  "planSha256": "4231c08e18fb4fb6dc050fb3b89caf0c13cfadc42b4b3f34872c77746d0e639f",
+  "runs": [
+    {
+      "run": "before",
+      "started": "2026-11-30T12:44:42+07:00",
+      "ended": "2026-11-30T12:47:55+07:00",
+      "exit": 0,
+      "stateUnchanged": true,
+      "leftovers": [
+        0,
+        0
+      ],
+      "resultSha256": "084d362ace19cc5ad51fc87a06f194ba67b8279ee22ab0d4e034f7bbc64d6ecc",
+      "canvasFiles": 144,
+      "canvasListSha256": "28fdec7a671eacea2f99019aa83f6fdf3505eca7e62b74f21ef79f5102e94a57"
+    },
+    {
+      "run": "after",
+      "started": "2026-11-30T12:47:55+07:00",
+      "ended": "2026-11-30T12:50:37+07:00",
+      "exit": 0,
+      "stateUnchanged": true,
+      "leftovers": [
+        0,
+        0
+      ],
+      "resultSha256": "5f2ca181840ee5cd11d2c117b38ff175847568bf606eab0fce7f7cb726184441",
+      "canvasFiles": 144,
+      "canvasListSha256": "1e5381a25e8d5bf7de267120856f5abec407b27177c3c7c5c9845e473379e19e"
+    }
+  ],
+  "control": {
+    "images": 72,
+    "errors": 0,
+    "fields": 72,
+    "review": 72,
+    "attempts": 72,
+    "rawTrace": 72,
+    "geometryRecord": 72,
+    "canvasFilesEqual": 144,
+    "canvasFiles": 144,
+    "passed": true
+  },
+  "analysis": {
+    "criteria": {
+      "controlPassed": true,
+      "referenceWithin1px": true,
+      "pixelProofBefore": true,
+      "pixelProofAfter": true,
+      "everyImageMeetsCoverageMinimum": true,
+      "coverageNotLowerThanBefore": true,
+      "cropOrientationEqualsLegacy72": true,
+      "noRectify72": true,
+      "complete72NoError": true,
+      "previouslyExactLost0": false,
+      "newBlank0": true,
+      "reviewLost0": true,
+      "nameAndAddressStillReviewed": true,
+      "addressExactGainAtLeast1": true,
+      "similarityNotLower": true
+    },
+    "criteriaMet": false,
+    "failedCriteria": [
+      "previouslyExactLost0"
+    ],
+    "planAsPredicted": 72,
+    "pixelProof": {
+      "before": {
+        "layout": {
+          "min": 1.0,
+          "median": 1.0,
+          "max": 1.0
+        },
+        "layoutShifted": {
+          "min": 0.767,
+          "median": 0.832,
+          "max": 0.898
+        },
+        "sample": {
+          "min": 0.999,
+          "median": 1.0,
+          "max": 1.0
+        },
+        "sampleShifted": {
+          "min": 0.138,
+          "median": 0.278,
+          "max": 0.842
+        }
+      },
+      "after": {
+        "layout": {
+          "min": 1.0,
+          "median": 1.0,
+          "max": 1.0
+        },
+        "layoutShifted": {
+          "min": 0.921,
+          "median": 0.925,
+          "max": 0.944
+        },
+        "sample": {
+          "min": 1.0,
+          "median": 1.0,
+          "max": 1.0
+        },
+        "sampleShifted": {
+          "min": 0.239,
+          "median": 0.483,
+          "max": 0.655
+        }
+      }
+    },
+    "geometry": {
+      "before": {
+        "images": 72,
+        "unknown": 0,
+        "card": {
+          "full99": 0,
+          "fraction": {
+            "min": 0.588,
+            "median": 0.588,
+            "max": 0.82
+          },
+          "full999": 0
+        },
+        "address": {
+          "full99": 30,
+          "fraction": {
+            "min": 0.752,
+            "median": 0.913,
+            "max": 1.0
+          }
+        },
+        "roi": {
+          "full99": 0,
+          "fraction": {
+            "min": 0.161,
+            "median": 0.336,
+            "max": 0.974
+          }
+        },
+        "chain": {
+          "crop": 72
+        },
+        "source": {
+          "crop": 44,
+          "empty": 20,
+          "layoutRows": 8
+        },
+        "selectedRows": {
+          "0": 27,
+          "1": 45
+        },
+        "fromNumberSearch": {
+          "False": 72
+        },
+        "rectifyCount": {
+          "0": 72
+        },
+        "rotationAbove0.035": 12
+      },
+      "after": {
+        "images": 72,
+        "unknown": 0,
+        "card": {
+          "full99": 72,
+          "fraction": {
+            "min": 1.0,
+            "median": 1.0,
+            "max": 1.0
+          },
+          "full999": 72
+        },
+        "address": {
+          "full99": 72,
+          "fraction": {
+            "min": 1.0,
+            "median": 1.0,
+            "max": 1.0
+          }
+        },
+        "roi": {
+          "full99": 71,
+          "fraction": {
+            "min": 0.707,
+            "median": 1.0,
+            "max": 1.0
+          }
+        },
+        "chain": {
+          "crop": 72
+        },
+        "source": {
+          "crop": 51,
+          "empty": 20,
+          "layoutRows": 1
+        },
+        "selectedRows": {
+          "0": 54,
+          "1": 1,
+          "2": 17
+        },
+        "fromNumberSearch": {
+          "False": 72
+        },
+        "rectifyCount": {
+          "0": 72
+        },
+        "rotationAbove0.035": 12
+      }
+    },
+    "imagesMeetingCoverageMinimum": 72,
+    "imagesCoverageNotLower": 72,
+    "ocr": {
+      "name": {
+        "exactBefore": 58,
+        "exactAfter": 62,
+        "gained": 5,
+        "previouslyExactLost": 1,
+        "valueChanged": 7,
+        "similarityPercentBefore": 98.64520662850124,
+        "similarityPercentAfter": 98.93720253917623,
+        "blankBefore": 0,
+        "blankAfter": 0,
+        "newBlank": 0,
+        "reviewBefore": 72,
+        "reviewAfter": 72,
+        "reviewLost": 0,
+        "wrongWithoutReviewAfter": 0
+      },
+      "taxId": {
+        "exactBefore": 72,
+        "exactAfter": 72,
+        "gained": 0,
+        "previouslyExactLost": 0,
+        "valueChanged": 0,
+        "similarityPercentBefore": 100.0,
+        "similarityPercentAfter": 100.0,
+        "blankBefore": 0,
+        "blankAfter": 0,
+        "newBlank": 0,
+        "reviewBefore": 0,
+        "reviewAfter": 0,
+        "reviewLost": 0,
+        "wrongWithoutReviewAfter": 0
+      },
+      "address": {
+        "exactBefore": 26,
+        "exactAfter": 27,
+        "gained": 5,
+        "previouslyExactLost": 4,
+        "valueChanged": 28,
+        "similarityPercentBefore": 96.3445855138796,
+        "similarityPercentAfter": 97.42964161423289,
+        "blankBefore": 0,
+        "blankAfter": 0,
+        "newBlank": 0,
+        "reviewBefore": 72,
+        "reviewAfter": 72,
+        "reviewLost": 0,
+        "wrongWithoutReviewAfter": 0
+      }
+    },
+    "msPerImage": {
+      "before": {
+        "mean": 2590,
+        "median": 2500,
+        "p95": 3606,
+        "max": 3952
+      },
+      "after": {
+        "mean": 2169,
+        "median": 2118,
+        "p95": 2670,
+        "max": 3284
+      }
+    },
+    "byReason": {
+      "corners-union": {
+        "images": 10,
+        "meetsCoverageMinimum": 10,
+        "geometry": {
+          "before": {
+            "images": 10,
+            "unknown": 0,
+            "card": {
+              "full99": 0,
+              "fraction": {
+                "min": 0.787,
+                "median": 0.788,
+                "max": 0.82
+              },
+              "full999": 0
+            },
+            "address": {
+              "full99": 5,
+              "fraction": {
+                "min": 0.896,
+                "median": 0.992,
+                "max": 1.0
+              }
+            },
+            "roi": {
+              "full99": 0,
+              "fraction": {
+                "min": 0.68,
+                "median": 0.807,
+                "max": 0.974
+              }
+            },
+            "chain": {
+              "crop": 10
+            },
+            "source": {
+              "crop": 7,
+              "empty": 3
+            },
+            "selectedRows": {
+              "0": 10
+            },
+            "fromNumberSearch": {
+              "False": 10
+            },
+            "rectifyCount": {
+              "0": 10
+            },
+            "rotationAbove0.035": 10
+          },
+          "after": {
+            "images": 10,
+            "unknown": 0,
+            "card": {
+              "full99": 10,
+              "fraction": {
+                "min": 1.0,
+                "median": 1.0,
+                "max": 1.0
+              },
+              "full999": 10
+            },
+            "address": {
+              "full99": 10,
+              "fraction": {
+                "min": 1.0,
+                "median": 1.0,
+                "max": 1.0
+              }
+            },
+            "roi": {
+              "full99": 10,
+              "fraction": {
+                "min": 0.996,
+                "median": 1.0,
+                "max": 1.0
+              }
+            },
+            "chain": {
+              "crop": 10
+            },
+            "source": {
+              "crop": 8,
+              "empty": 2
+            },
+            "selectedRows": {
+              "0": 10
+            },
+            "fromNumberSearch": {
+              "False": 10
+            },
+            "rectifyCount": {
+              "0": 10
+            },
+            "rotationAbove0.035": 10
+          }
+        },
+        "ocr": {
+          "name": {
+            "exactBefore": 7,
+            "exactAfter": 7,
+            "gained": 0,
+            "previouslyExactLost": 0,
+            "valueChanged": 0,
+            "similarityPercentBefore": 97.7236842105263,
+            "similarityPercentAfter": 97.7236842105263,
+            "blankBefore": 0,
+            "blankAfter": 0,
+            "newBlank": 0,
+            "reviewBefore": 10,
+            "reviewAfter": 10,
+            "reviewLost": 0,
+            "wrongWithoutReviewAfter": 0
+          },
+          "taxId": {
+            "exactBefore": 10,
+            "exactAfter": 10,
+            "gained": 0,
+            "previouslyExactLost": 0,
+            "valueChanged": 0,
+            "similarityPercentBefore": 100.0,
+            "similarityPercentAfter": 100.0,
+            "blankBefore": 0,
+            "blankAfter": 0,
+            "newBlank": 0,
+            "reviewBefore": 0,
+            "reviewAfter": 0,
+            "reviewLost": 0,
+            "wrongWithoutReviewAfter": 0
+          },
+          "address": {
+            "exactBefore": 4,
+            "exactAfter": 5,
+            "gained": 1,
+            "previouslyExactLost": 0,
+            "valueChanged": 3,
+            "similarityPercentBefore": 96.93459277041366,
+            "similarityPercentAfter": 98.10964344297676,
+            "blankBefore": 0,
+            "blankAfter": 0,
+            "newBlank": 0,
+            "reviewBefore": 10,
+            "reviewAfter": 10,
+            "reviewLost": 0,
+            "wrongWithoutReviewAfter": 0
+          }
+        }
+      },
+      "full-no-corners": {
+        "images": 62,
+        "meetsCoverageMinimum": 62,
+        "geometry": {
+          "before": {
+            "images": 62,
+            "unknown": 0,
+            "card": {
+              "full99": 0,
+              "fraction": {
+                "min": 0.588,
+                "median": 0.588,
+                "max": 0.649
+              },
+              "full999": 0
+            },
+            "address": {
+              "full99": 25,
+              "fraction": {
+                "min": 0.752,
+                "median": 0.871,
+                "max": 1.0
+              }
+            },
+            "roi": {
+              "full99": 0,
+              "fraction": {
+                "min": 0.161,
+                "median": 0.324,
+                "max": 0.42
+              }
+            },
+            "chain": {
+              "crop": 62
+            },
+            "source": {
+              "crop": 37,
+              "empty": 17,
+              "layoutRows": 8
+            },
+            "selectedRows": {
+              "0": 17,
+              "1": 45
+            },
+            "fromNumberSearch": {
+              "False": 62
+            },
+            "rectifyCount": {
+              "0": 62
+            },
+            "rotationAbove0.035": 2
+          },
+          "after": {
+            "images": 62,
+            "unknown": 0,
+            "card": {
+              "full99": 62,
+              "fraction": {
+                "min": 1.0,
+                "median": 1.0,
+                "max": 1.0
+              },
+              "full999": 62
+            },
+            "address": {
+              "full99": 62,
+              "fraction": {
+                "min": 1.0,
+                "median": 1.0,
+                "max": 1.0
+              }
+            },
+            "roi": {
+              "full99": 61,
+              "fraction": {
+                "min": 0.707,
+                "median": 1.0,
+                "max": 1.0
+              }
+            },
+            "chain": {
+              "crop": 62
+            },
+            "source": {
+              "crop": 43,
+              "empty": 18,
+              "layoutRows": 1
+            },
+            "selectedRows": {
+              "0": 44,
+              "1": 1,
+              "2": 17
+            },
+            "fromNumberSearch": {
+              "False": 62
+            },
+            "rectifyCount": {
+              "0": 62
+            },
+            "rotationAbove0.035": 2
+          }
+        },
+        "ocr": {
+          "name": {
+            "exactBefore": 51,
+            "exactAfter": 55,
+            "gained": 5,
+            "previouslyExactLost": 1,
+            "valueChanged": 7,
+            "similarityPercentBefore": 98.79383927656174,
+            "similarityPercentAfter": 99.13293130186169,
+            "blankBefore": 0,
+            "blankAfter": 0,
+            "newBlank": 0,
+            "reviewBefore": 62,
+            "reviewAfter": 62,
+            "reviewLost": 0,
+            "wrongWithoutReviewAfter": 0
+          },
+          "taxId": {
+            "exactBefore": 62,
+            "exactAfter": 62,
+            "gained": 0,
+            "previouslyExactLost": 0,
+            "valueChanged": 0,
+            "similarityPercentBefore": 100.0,
+            "similarityPercentAfter": 100.0,
+            "blankBefore": 0,
+            "blankAfter": 0,
+            "newBlank": 0,
+            "reviewBefore": 0,
+            "reviewAfter": 0,
+            "reviewLost": 0,
+            "wrongWithoutReviewAfter": 0
+          },
+          "address": {
+            "exactBefore": 22,
+            "exactAfter": 22,
+            "gained": 4,
+            "previouslyExactLost": 4,
+            "valueChanged": 25,
+            "similarityPercentBefore": 96.24942305314828,
+            "similarityPercentAfter": 97.31996389991937,
+            "blankBefore": 0,
+            "blankAfter": 0,
+            "newBlank": 0,
+            "reviewBefore": 62,
+            "reviewAfter": 62,
+            "reviewLost": 0,
+            "wrongWithoutReviewAfter": 0
+          }
+        }
+      }
+    },
+    "byVariant": {
+      "blur": {
+        "images": 12,
+        "meetsCoverageMinimum": 12,
+        "geometry": {
+          "before": {
+            "images": 12,
+            "unknown": 0,
+            "card": {
+              "full99": 0,
+              "fraction": {
+                "min": 0.588,
+                "median": 0.588,
+                "max": 0.649
+              },
+              "full999": 0
+            },
+            "address": {
+              "full99": 5,
+              "fraction": {
+                "min": 0.752,
+                "median": 0.87,
+                "max": 1.0
+              }
+            },
+            "roi": {
+              "full99": 0,
+              "fraction": {
+                "min": 0.161,
+                "median": 0.18,
+                "max": 0.214
+              }
+            },
+            "chain": {
+              "crop": 12
+            },
+            "source": {
+              "empty": 12
+            },
+            "selectedRows": {
+              "0": 12
+            },
+            "fromNumberSearch": {
+              "False": 12
+            },
+            "rectifyCount": {
+              "0": 12
+            },
+            "rotationAbove0.035": 0
+          },
+          "after": {
+            "images": 12,
+            "unknown": 0,
+            "card": {
+              "full99": 12,
+              "fraction": {
+                "min": 1.0,
+                "median": 1.0,
+                "max": 1.0
+              },
+              "full999": 12
+            },
+            "address": {
+              "full99": 12,
+              "fraction": {
+                "min": 1.0,
+                "median": 1.0,
+                "max": 1.0
+              }
+            },
+            "roi": {
+              "full99": 12,
+              "fraction": {
+                "min": 1.0,
+                "median": 1.0,
+                "max": 1.0
+              }
+            },
+            "chain": {
+              "crop": 12
+            },
+            "source": {
+              "empty": 12
+            },
+            "selectedRows": {
+              "0": 12
+            },
+            "fromNumberSearch": {
+              "False": 12
+            },
+            "rectifyCount": {
+              "0": 12
+            },
+            "rotationAbove0.035": 0
+          }
+        },
+        "ocr": {
+          "name": {
+            "exactBefore": 11,
+            "exactAfter": 10,
+            "gained": 0,
+            "previouslyExactLost": 1,
+            "valueChanged": 1,
+            "similarityPercentBefore": 99.60317460317461,
+            "similarityPercentAfter": 99.20634920634922,
+            "blankBefore": 0,
+            "blankAfter": 0,
+            "newBlank": 0,
+            "reviewBefore": 12,
+            "reviewAfter": 12,
+            "reviewLost": 0,
+            "wrongWithoutReviewAfter": 0
+          },
+          "taxId": {
+            "exactBefore": 12,
+            "exactAfter": 12,
+            "gained": 0,
+            "previouslyExactLost": 0,
+            "valueChanged": 0,
+            "similarityPercentBefore": 100.0,
+            "similarityPercentAfter": 100.0,
+            "blankBefore": 0,
+            "blankAfter": 0,
+            "newBlank": 0,
+            "reviewBefore": 0,
+            "reviewAfter": 0,
+            "reviewLost": 0,
+            "wrongWithoutReviewAfter": 0
+          },
+          "address": {
+            "exactBefore": 0,
+            "exactAfter": 0,
+            "gained": 0,
+            "previouslyExactLost": 0,
+            "valueChanged": 0,
+            "similarityPercentBefore": 93.18301624406325,
+            "similarityPercentAfter": 93.18301624406325,
+            "blankBefore": 0,
+            "blankAfter": 0,
+            "newBlank": 0,
+            "reviewBefore": 12,
+            "reviewAfter": 12,
+            "reviewLost": 0,
+            "wrongWithoutReviewAfter": 0
+          }
+        }
+      },
+      "clear": {
+        "images": 12,
+        "meetsCoverageMinimum": 12,
+        "geometry": {
+          "before": {
+            "images": 12,
+            "unknown": 0,
+            "card": {
+              "full99": 0,
+              "fraction": {
+                "min": 0.588,
+                "median": 0.588,
+                "max": 0.649
+              },
+              "full999": 0
+            },
+            "address": {
+              "full99": 5,
+              "fraction": {
+                "min": 0.752,
+                "median": 0.87,
+                "max": 1.0
+              }
+            },
+            "roi": {
+              "full99": 0,
+              "fraction": {
+                "min": 0.304,
+                "median": 0.34,
+                "max": 0.403
+              }
+            },
+            "chain": {
+              "crop": 12
+            },
+            "source": {
+              "crop": 12
+            },
+            "selectedRows": {
+              "1": 12
+            },
+            "fromNumberSearch": {
+              "False": 12
+            },
+            "rectifyCount": {
+              "0": 12
+            },
+            "rotationAbove0.035": 0
+          },
+          "after": {
+            "images": 12,
+            "unknown": 0,
+            "card": {
+              "full99": 12,
+              "fraction": {
+                "min": 1.0,
+                "median": 1.0,
+                "max": 1.0
+              },
+              "full999": 12
+            },
+            "address": {
+              "full99": 12,
+              "fraction": {
+                "min": 1.0,
+                "median": 1.0,
+                "max": 1.0
+              }
+            },
+            "roi": {
+              "full99": 12,
+              "fraction": {
+                "min": 1.0,
+                "median": 1.0,
+                "max": 1.0
+              }
+            },
+            "chain": {
+              "crop": 12
+            },
+            "source": {
+              "crop": 11,
+              "empty": 1
+            },
+            "selectedRows": {
+              "0": 9,
+              "2": 3
+            },
+            "fromNumberSearch": {
+              "False": 12
+            },
+            "rectifyCount": {
+              "0": 12
+            },
+            "rotationAbove0.035": 0
+          }
+        },
+        "ocr": {
+          "name": {
+            "exactBefore": 10,
+            "exactAfter": 11,
+            "gained": 1,
+            "previouslyExactLost": 0,
+            "valueChanged": 1,
+            "similarityPercentBefore": 99.07120743034056,
+            "similarityPercentAfter": 99.56140350877193,
+            "blankBefore": 0,
+            "blankAfter": 0,
+            "newBlank": 0,
+            "reviewBefore": 12,
+            "reviewAfter": 12,
+            "reviewLost": 0,
+            "wrongWithoutReviewAfter": 0
+          },
+          "taxId": {
+            "exactBefore": 12,
+            "exactAfter": 12,
+            "gained": 0,
+            "previouslyExactLost": 0,
+            "valueChanged": 0,
+            "similarityPercentBefore": 100.0,
+            "similarityPercentAfter": 100.0,
+            "blankBefore": 0,
+            "blankAfter": 0,
+            "newBlank": 0,
+            "reviewBefore": 0,
+            "reviewAfter": 0,
+            "reviewLost": 0,
+            "wrongWithoutReviewAfter": 0
+          },
+          "address": {
+            "exactBefore": 9,
+            "exactAfter": 7,
+            "gained": 0,
+            "previouslyExactLost": 2,
+            "valueChanged": 3,
+            "similarityPercentBefore": 99.01830808080808,
+            "similarityPercentAfter": 98.7928391053391,
+            "blankBefore": 0,
+            "blankAfter": 0,
+            "newBlank": 0,
+            "reviewBefore": 12,
+            "reviewAfter": 12,
+            "reviewLost": 0,
+            "wrongWithoutReviewAfter": 0
+          }
+        }
+      },
+      "compressed": {
+        "images": 12,
+        "meetsCoverageMinimum": 12,
+        "geometry": {
+          "before": {
+            "images": 12,
+            "unknown": 0,
+            "card": {
+              "full99": 0,
+              "fraction": {
+                "min": 0.588,
+                "median": 0.588,
+                "max": 0.649
+              },
+              "full999": 0
+            },
+            "address": {
+              "full99": 5,
+              "fraction": {
+                "min": 0.752,
+                "median": 0.87,
+                "max": 1.0
+              }
+            },
+            "roi": {
+              "full99": 0,
+              "fraction": {
+                "min": 0.304,
+                "median": 0.34,
+                "max": 0.403
+              }
+            },
+            "chain": {
+              "crop": 12
+            },
+            "source": {
+              "crop": 12
+            },
+            "selectedRows": {
+              "1": 12
+            },
+            "fromNumberSearch": {
+              "False": 12
+            },
+            "rectifyCount": {
+              "0": 12
+            },
+            "rotationAbove0.035": 0
+          },
+          "after": {
+            "images": 12,
+            "unknown": 0,
+            "card": {
+              "full99": 12,
+              "fraction": {
+                "min": 1.0,
+                "median": 1.0,
+                "max": 1.0
+              },
+              "full999": 12
+            },
+            "address": {
+              "full99": 12,
+              "fraction": {
+                "min": 1.0,
+                "median": 1.0,
+                "max": 1.0
+              }
+            },
+            "roi": {
+              "full99": 12,
+              "fraction": {
+                "min": 1.0,
+                "median": 1.0,
+                "max": 1.0
+              }
+            },
+            "chain": {
+              "crop": 12
+            },
+            "source": {
+              "crop": 12
+            },
+            "selectedRows": {
+              "0": 11,
+              "2": 1
+            },
+            "fromNumberSearch": {
+              "False": 12
+            },
+            "rectifyCount": {
+              "0": 12
+            },
+            "rotationAbove0.035": 0
+          }
+        },
+        "ocr": {
+          "name": {
+            "exactBefore": 10,
+            "exactAfter": 11,
+            "gained": 1,
+            "previouslyExactLost": 0,
+            "valueChanged": 1,
+            "similarityPercentBefore": 99.14473684210526,
+            "similarityPercentAfter": 99.58333333333333,
+            "blankBefore": 0,
+            "blankAfter": 0,
+            "newBlank": 0,
+            "reviewBefore": 12,
+            "reviewAfter": 12,
+            "reviewLost": 0,
+            "wrongWithoutReviewAfter": 0
+          },
+          "taxId": {
+            "exactBefore": 12,
+            "exactAfter": 12,
+            "gained": 0,
+            "previouslyExactLost": 0,
+            "valueChanged": 0,
+            "similarityPercentBefore": 100.0,
+            "similarityPercentAfter": 100.0,
+            "blankBefore": 0,
+            "blankAfter": 0,
+            "newBlank": 0,
+            "reviewBefore": 0,
+            "reviewAfter": 0,
+            "reviewLost": 0,
+            "wrongWithoutReviewAfter": 0
+          },
+          "address": {
+            "exactBefore": 3,
+            "exactAfter": 6,
+            "gained": 4,
+            "previouslyExactLost": 1,
+            "valueChanged": 10,
+            "similarityPercentBefore": 95.76692598924649,
+            "similarityPercentAfter": 98.59521137298914,
+            "blankBefore": 0,
+            "blankAfter": 0,
+            "newBlank": 0,
+            "reviewBefore": 12,
+            "reviewAfter": 12,
+            "reviewLost": 0,
+            "wrongWithoutReviewAfter": 0
+          }
+        }
+      },
+      "faint": {
+        "images": 12,
+        "meetsCoverageMinimum": 12,
+        "geometry": {
+          "before": {
+            "images": 12,
+            "unknown": 0,
+            "card": {
+              "full99": 0,
+              "fraction": {
+                "min": 0.588,
+                "median": 0.588,
+                "max": 0.649
+              },
+              "full999": 0
+            },
+            "address": {
+              "full99": 5,
+              "fraction": {
+                "min": 0.752,
+                "median": 0.87,
+                "max": 1.0
+              }
+            },
+            "roi": {
+              "full99": 0,
+              "fraction": {
+                "min": 0.304,
+                "median": 0.34,
+                "max": 0.403
+              }
+            },
+            "chain": {
+              "crop": 12
+            },
+            "source": {
+              "crop": 12
+            },
+            "selectedRows": {
+              "1": 12
+            },
+            "fromNumberSearch": {
+              "False": 12
+            },
+            "rectifyCount": {
+              "0": 12
+            },
+            "rotationAbove0.035": 0
+          },
+          "after": {
+            "images": 12,
+            "unknown": 0,
+            "card": {
+              "full99": 12,
+              "fraction": {
+                "min": 1.0,
+                "median": 1.0,
+                "max": 1.0
+              },
+              "full999": 12
+            },
+            "address": {
+              "full99": 12,
+              "fraction": {
+                "min": 1.0,
+                "median": 1.0,
+                "max": 1.0
+              }
+            },
+            "roi": {
+              "full99": 11,
+              "fraction": {
+                "min": 0.707,
+                "median": 1.0,
+                "max": 1.0
+              }
+            },
+            "chain": {
+              "crop": 12
+            },
+            "source": {
+              "crop": 7,
+              "empty": 4,
+              "layoutRows": 1
+            },
+            "selectedRows": {
+              "0": 9,
+              "1": 1,
+              "2": 2
+            },
+            "fromNumberSearch": {
+              "False": 12
+            },
+            "rectifyCount": {
+              "0": 12
+            },
+            "rotationAbove0.035": 0
+          }
+        },
+        "ocr": {
+          "name": {
+            "exactBefore": 9,
+            "exactAfter": 11,
+            "gained": 2,
+            "previouslyExactLost": 0,
+            "valueChanged": 2,
+            "similarityPercentBefore": 98.26049853139637,
+            "similarityPercentAfter": 99.56140350877193,
+            "blankBefore": 0,
+            "blankAfter": 0,
+            "newBlank": 0,
+            "reviewBefore": 12,
+            "reviewAfter": 12,
+            "reviewLost": 0,
+            "wrongWithoutReviewAfter": 0
+          },
+          "taxId": {
+            "exactBefore": 12,
+            "exactAfter": 12,
+            "gained": 0,
+            "previouslyExactLost": 0,
+            "valueChanged": 0,
+            "similarityPercentBefore": 100.0,
+            "similarityPercentAfter": 100.0,
+            "blankBefore": 0,
+            "blankAfter": 0,
+            "newBlank": 0,
+            "reviewBefore": 0,
+            "reviewAfter": 0,
+            "reviewLost": 0,
+            "wrongWithoutReviewAfter": 0
+          },
+          "address": {
+            "exactBefore": 8,
+            "exactAfter": 7,
+            "gained": 0,
+            "previouslyExactLost": 1,
+            "valueChanged": 2,
+            "similarityPercentBefore": 98.49747474747475,
+            "similarityPercentAfter": 98.37121212121212,
+            "blankBefore": 0,
+            "blankAfter": 0,
+            "newBlank": 0,
+            "reviewBefore": 12,
+            "reviewAfter": 12,
+            "reviewLost": 0,
+            "wrongWithoutReviewAfter": 0
+          }
+        }
+      },
+      "skew": {
+        "images": 12,
+        "meetsCoverageMinimum": 12,
+        "geometry": {
+          "before": {
+            "images": 12,
+            "unknown": 0,
+            "card": {
+              "full99": 0,
+              "fraction": {
+                "min": 0.615,
+                "median": 0.787,
+                "max": 0.82
+              },
+              "full999": 0
+            },
+            "address": {
+              "full99": 6,
+              "fraction": {
+                "min": 0.757,
+                "median": 0.992,
+                "max": 1.0
+              }
+            },
+            "roi": {
+              "full99": 0,
+              "fraction": {
+                "min": 0.326,
+                "median": 0.739,
+                "max": 0.974
+              }
+            },
+            "chain": {
+              "crop": 12
+            },
+            "source": {
+              "crop": 7,
+              "empty": 5
+            },
+            "selectedRows": {
+              "0": 12
+            },
+            "fromNumberSearch": {
+              "False": 12
+            },
+            "rectifyCount": {
+              "0": 12
+            },
+            "rotationAbove0.035": 12
+          },
+          "after": {
+            "images": 12,
+            "unknown": 0,
+            "card": {
+              "full99": 12,
+              "fraction": {
+                "min": 1.0,
+                "median": 1.0,
+                "max": 1.0
+              },
+              "full999": 12
+            },
+            "address": {
+              "full99": 12,
+              "fraction": {
+                "min": 1.0,
+                "median": 1.0,
+                "max": 1.0
+              }
+            },
+            "roi": {
+              "full99": 12,
+              "fraction": {
+                "min": 0.991,
+                "median": 1.0,
+                "max": 1.0
+              }
+            },
+            "chain": {
+              "crop": 12
+            },
+            "source": {
+              "crop": 10,
+              "empty": 2
+            },
+            "selectedRows": {
+              "0": 12
+            },
+            "fromNumberSearch": {
+              "False": 12
+            },
+            "rectifyCount": {
+              "0": 12
+            },
+            "rotationAbove0.035": 12
+          }
+        },
+        "ocr": {
+          "name": {
+            "exactBefore": 9,
+            "exactAfter": 9,
+            "gained": 0,
+            "previouslyExactLost": 0,
+            "valueChanged": 0,
+            "similarityPercentBefore": 98.10307017543859,
+            "similarityPercentAfter": 98.10307017543859,
+            "blankBefore": 0,
+            "blankAfter": 0,
+            "newBlank": 0,
+            "reviewBefore": 12,
+            "reviewAfter": 12,
+            "reviewLost": 0,
+            "wrongWithoutReviewAfter": 0
+          },
+          "taxId": {
+            "exactBefore": 12,
+            "exactAfter": 12,
+            "gained": 0,
+            "previouslyExactLost": 0,
+            "valueChanged": 0,
+            "similarityPercentBefore": 100.0,
+            "similarityPercentAfter": 100.0,
+            "blankBefore": 0,
+            "blankAfter": 0,
+            "newBlank": 0,
+            "reviewBefore": 0,
+            "reviewAfter": 0,
+            "reviewLost": 0,
+            "wrongWithoutReviewAfter": 0
+          },
+          "address": {
+            "exactBefore": 6,
+            "exactAfter": 7,
+            "gained": 1,
+            "previouslyExactLost": 0,
+            "valueChanged": 3,
+            "similarityPercentBefore": 97.44549397534472,
+            "similarityPercentAfter": 98.42470286914731,
+            "blankBefore": 0,
+            "blankAfter": 0,
+            "newBlank": 0,
+            "reviewBefore": 12,
+            "reviewAfter": 12,
+            "reviewLost": 0,
+            "wrongWithoutReviewAfter": 0
+          }
+        }
+      },
+      "small": {
+        "images": 12,
+        "meetsCoverageMinimum": 12,
+        "geometry": {
+          "before": {
+            "images": 12,
+            "unknown": 0,
+            "card": {
+              "full99": 0,
+              "fraction": {
+                "min": 0.593,
+                "median": 0.593,
+                "max": 0.593
+              },
+              "full999": 0
+            },
+            "address": {
+              "full99": 4,
+              "fraction": {
+                "min": 0.754,
+                "median": 0.873,
+                "max": 1.0
+              }
+            },
+            "roi": {
+              "full99": 0,
+              "fraction": {
+                "min": 0.177,
+                "median": 0.337,
+                "max": 0.42
+              }
+            },
+            "chain": {
+              "crop": 12
+            },
+            "source": {
+              "crop": 1,
+              "empty": 3,
+              "layoutRows": 8
+            },
+            "selectedRows": {
+              "0": 3,
+              "1": 9
+            },
+            "fromNumberSearch": {
+              "False": 12
+            },
+            "rectifyCount": {
+              "0": 12
+            },
+            "rotationAbove0.035": 0
+          },
+          "after": {
+            "images": 12,
+            "unknown": 0,
+            "card": {
+              "full99": 12,
+              "fraction": {
+                "min": 1.0,
+                "median": 1.0,
+                "max": 1.0
+              },
+              "full999": 12
+            },
+            "address": {
+              "full99": 12,
+              "fraction": {
+                "min": 1.0,
+                "median": 1.0,
+                "max": 1.0
+              }
+            },
+            "roi": {
+              "full99": 12,
+              "fraction": {
+                "min": 0.991,
+                "median": 1.0,
+                "max": 1.0
+              }
+            },
+            "chain": {
+              "crop": 12
+            },
+            "source": {
+              "crop": 11,
+              "empty": 1
+            },
+            "selectedRows": {
+              "0": 1,
+              "2": 11
+            },
+            "fromNumberSearch": {
+              "False": 12
+            },
+            "rectifyCount": {
+              "0": 12
+            },
+            "rotationAbove0.035": 0
+          }
+        },
+        "ocr": {
+          "name": {
+            "exactBefore": 9,
+            "exactAfter": 10,
+            "gained": 1,
+            "previouslyExactLost": 0,
+            "valueChanged": 2,
+            "similarityPercentBefore": 97.68855218855218,
+            "similarityPercentAfter": 97.60765550239235,
+            "blankBefore": 0,
+            "blankAfter": 0,
+            "newBlank": 0,
+            "reviewBefore": 12,
+            "reviewAfter": 12,
+            "reviewLost": 0,
+            "wrongWithoutReviewAfter": 0
+          },
+          "taxId": {
+            "exactBefore": 12,
+            "exactAfter": 12,
+            "gained": 0,
+            "previouslyExactLost": 0,
+            "valueChanged": 0,
+            "similarityPercentBefore": 100.0,
+            "similarityPercentAfter": 100.0,
+            "blankBefore": 0,
+            "blankAfter": 0,
+            "newBlank": 0,
+            "reviewBefore": 0,
+            "reviewAfter": 0,
+            "reviewLost": 0,
+            "wrongWithoutReviewAfter": 0
+          },
+          "address": {
+            "exactBefore": 0,
+            "exactAfter": 0,
+            "gained": 0,
+            "previouslyExactLost": 0,
+            "valueChanged": 10,
+            "similarityPercentBefore": 94.15629404634018,
+            "similarityPercentAfter": 97.21086797264643,
+            "blankBefore": 0,
+            "blankAfter": 0,
+            "newBlank": 0,
+            "reviewBefore": 12,
+            "reviewAfter": 12,
+            "reviewLost": 0,
+            "wrongWithoutReviewAfter": 0
+          }
+        }
+      }
+    }
+  },
+  "descriptionAddedAfterResult": {
+    "lost": {
+      "name": [
+        {
+          "variant": "blur",
+          "cropReason": "full-no-corners",
+          "valueFromBefore": "other",
+          "valueFromAfter": "nameLine",
+          "images": 1
+        }
+      ],
+      "address": [
+        {
+          "variant": "clear",
+          "cropReason": "full-no-corners",
+          "valueFromBefore": "original",
+          "valueFromAfter": "addressBlock",
+          "images": 2
+        },
+        {
+          "variant": "compressed",
+          "cropReason": "full-no-corners",
+          "valueFromBefore": "original",
+          "valueFromAfter": "addressBlock",
+          "images": 1
+        },
+        {
+          "variant": "faint",
+          "cropReason": "full-no-corners",
+          "valueFromBefore": "original",
+          "valueFromAfter": "addressBlock",
+          "images": 1
+        }
+      ]
+    },
+    "lostTemplates": 3,
+    "wholePhotoReadsEqual": 72,
+    "addressRowSelection": {
+      "before": {
+        "noRowLooksLikeAddress": 15,
+        "noRows": 12,
+        "selected": 45
+      },
+      "after": {
+        "noRowLooksLikeAddress": 42,
+        "noRows": 12,
+        "selected": 18
+      }
+    }
+  },
+  "analysisScriptsSha256AfterRun": {
+    "describe.py": "cf6912fec04f848af243a155c00473171c4b0a761e9e8c9f350902fff6970537",
+    "report.py": "2ffcad57896b6073ef79087a6c464c96f6f05d2dbf9d18c7578b155ec2728e6c"
+  },
+  "inspect": {
+    "before.localModules": true,
+    "before.noMissingLocalModuleWarning": true,
+    "before.uiFilesInExeEqualBuilt": true,
+    "before.onlyTappedFilesDifferFromCommit": true,
+    "before.tappedFilesOnlyAddTapLines": true,
+    "before.parserEquals2f07114": true,
+    "before.ocrAssetsEqualPairedAfter": true,
+    "after.localModules": true,
+    "after.noMissingLocalModuleWarning": true,
+    "after.uiFilesInExeEqualBuilt": true,
+    "after.onlyTappedFilesDifferFromCommit": true,
+    "after.tappedFilesOnlyAddTapLines": true,
+    "after.parserEquals2f07114": true,
+    "after.ocrAssetsEqualPairedAfter": true,
+    "before.exeIsReviewedGeometryBuild": true,
+    "ocrAssetsEqualBetweenBuilds": true
+  }
+}
