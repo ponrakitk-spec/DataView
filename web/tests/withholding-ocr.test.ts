@@ -181,3 +181,60 @@ test("prefer a similarly confident card-region address and still request review"
   assert.equal(scan.fields.address, crop.fields.address);
   assert.ok(scan.review.includes("address"));
 });
+
+const addressAttempt = (profile: CardAttempt["profile"], confidence: number, address: string): CardAttempt => ({
+  profile, confidence, ...(profile === "addressBlock" ? { field: "address" as const } : {}),
+  fields: { name: profile === "original" ? "นาย สมมติ ทดสอบ" : "",
+    taxId: profile === "original" ? "0012345678909" : "", address },
+});
+
+for (const [whole, cropped] of [
+  ["99 หมู่ 1 ตำบลสมมติ", "99 หมู่ 1"],
+  ["99 ม.1 ต.สมมติ อ.ทดสอบ", "99 ม.1 ต.สมมติ"],
+] as const) {
+  test(`a cropped address with fewer locality levels gets no extra preference: ${cropped}`, () => {
+    const attempts = [addressAttempt("original", 90, whole), addressAttempt("addressBlock", 89, cropped)];
+    const saved = structuredClone(attempts);
+    const scan = combineCardAttempts(attempts, {});
+    assert.deepEqual(scan.fields, { name: "สมมติ ทดสอบ", taxId: "0012345678909", address: whole });
+    assert.ok(scan.review.includes("address"));
+    assert.deepEqual(attempts, saved);
+  });
+}
+
+test("compare cropped address detail with every whole-photo reading", () => {
+  const original = addressAttempt("original", 90, "99 หมู่ 1 ถนนสมมติ");
+  const contrast = addressAttempt("contrast", 88, "99 หมู่ 1 ถนนสมมติ ตำบลทดสอบ");
+  const crop = addressAttempt("addressBlock", 86, "99 หมู่ 1");
+  assert.equal(combineCardAttempts([original, contrast, crop], {}).fields.address, contrast.fields.address);
+  assert.equal(combineCardAttempts([contrast, original, crop], {}).fields.address, contrast.fields.address);
+});
+
+test("keep cropped-address preference when its locality detail is greater", () => {
+  const photo = addressAttempt("original", 84, "99 หมู่ 1 ตำบลสมมติ");
+  const crop = addressAttempt("addressBlock", 78, "99 หมู่ 1 ตำบลสมมติ อำเภอทดสอบ");
+  assert.equal(combineCardAttempts([photo, crop], {}).fields.address, crop.fields.address);
+});
+
+test("a cropped address without a whole-photo reference remains available for review", () => {
+  const photo = addressAttempt("original", 90, "");
+  const crop = addressAttempt("addressBlock", 89, "99 หมู่ 1");
+  const scan = combineCardAttempts([photo, crop], {});
+  assert.equal(scan.fields.address, crop.fields.address);
+  assert.ok(scan.review.includes("address"));
+});
+
+test("withholding a cropped-address bonus does not reject a high-confidence reading", () => {
+  const photo = addressAttempt("original", 60, "99 หมู่ 1 ตำบลสมมติ");
+  const crop = addressAttempt("addressBlock", 99, "99 หมู่ 1");
+  const scan = combineCardAttempts([photo, crop], {});
+  assert.equal(scan.fields.address, crop.fields.address);
+  assert.ok(scan.review.includes("address"));
+});
+
+test("equal whole-photo address scores still keep the earlier reading", () => {
+  const original = addressAttempt("original", 90, "99 หมู่ 1 ตำบลสมมติ");
+  const contrast = addressAttempt("contrast", 90, "99 หมู่ 1 ตำบลทดสอบ");
+  assert.equal(combineCardAttempts([original, contrast], {}).fields.address, original.fields.address);
+  assert.equal(combineCardAttempts([contrast, original], {}).fields.address, contrast.fields.address);
+});

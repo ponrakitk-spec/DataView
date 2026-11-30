@@ -139,15 +139,20 @@ export function profileScore(stats: ScanStats, profile: ScanProfile, field: Card
 export function combineCardAttempts(attempts: CardAttempt[], stats: ScanStats): CardScan {
   const fields: CardFields = { name: "", taxId: "", address: "" };
   const review: CardField[] = [];
+  const levelCount = (address: string) => addressLevels.filter(level => level.test(address)).length;
+  // The most locality levels found by any reading that was not limited to one field.
+  const wholeLevels = Math.max(0, ...attempts.filter(attempt => attempt.field === undefined && attempt.fields.address)
+    .map(attempt => levelCount(attempt.fields.address)));
   for (const field of cardFields) {
     const readValue = (attempt: CardAttempt) => field === "name" ? withoutCardTitle(attempt.fields[field]) : attempt.fields[field];
     const options = attempts.filter(readValue).map(attempt => {
       const value = readValue(attempt);
       const agreeing = new Set(attempts.filter(other => compact(readValue(other)) === compact(value)).map(other => other.profile)).size;
       const verified = field === "taxId" && validCardChecksum(value);
-      const complete = field === "address" ? addressLevels.filter(level => level.test(value)).length * 5 : 0;
-      // When readings are close, favor the card-only address over text detected elsewhere in the photo.
-      const croppedAddress = field === "address" && attempt.field === "address" ? 8 : 0;
+      const complete = field === "address" ? levelCount(value) * 5 : 0;
+      // When readings are close, favor the card-only address over text detected elsewhere in the photo,
+      // unless it names fewer localities than a whole-photo reading (rule address-locality-bonus-v1).
+      const croppedAddress = field === "address" && attempt.field === "address" && levelCount(value) >= wholeLevels ? 8 : 0;
       const score = attempt.confidence + 10 * agreeing + 30 * profileScore(stats, attempt.profile, field) + complete + croppedAddress;
       return { value, score, confidence: attempt.confidence, verified, agreeing, scope: attempt.field };
     }).sort((a, b) => Number(b.verified) - Number(a.verified) || b.score - a.score);

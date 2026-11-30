@@ -1,0 +1,119 @@
+{
+  "synthetic": true,
+  "corpusId": "fresh-v3",
+  "split": "development",
+  "images": 72,
+  "templates": 12,
+  "stage": "reselection from saved readings; not new OCR and not a rebuilt application",
+  "ruleId": "address-locality-bonus-v1",
+  "rule": {
+    "levels": "count of the three existing addressLevels patterns; no new normalization",
+    "fullReference": "attempt.field undefined and fields.address not empty",
+    "maxWholeLevels": "largest count over all full references, 0 when there is none",
+    "croppedBonus": "8 only when selecting address, attempt.field is address and its count >= maxWholeLevels",
+    "unchanged": "confidence, agreement, prior, completeness, ties and order"
+  },
+  "controls": {
+    "earlierParserReproducesSavedFieldsAndReview": 72
+  },
+  "results": {
+    "before": {
+      "name": {
+        "exact": 56,
+        "blank": 0,
+        "similarityPercent": 98.5,
+        "needsReview": 72
+      },
+      "taxId": {
+        "exact": 72,
+        "blank": 0,
+        "similarityPercent": 100.0,
+        "needsReview": 0
+      },
+      "address": {
+        "exact": 25,
+        "blank": 0,
+        "similarityPercent": 93.6,
+        "needsReview": 72
+      }
+    },
+    "after": {
+      "name": {
+        "exact": 56,
+        "blank": 0,
+        "similarityPercent": 98.5,
+        "needsReview": 72
+      },
+      "taxId": {
+        "exact": 72,
+        "blank": 0,
+        "similarityPercent": 100.0,
+        "needsReview": 0
+      },
+      "address": {
+        "exact": 26,
+        "blank": 0,
+        "similarityPercent": 96.3,
+        "needsReview": 72
+      }
+    }
+  },
+  "afterAgainstBefore": {
+    "name": {
+      "gained": 0,
+      "previouslyExactLost": 0,
+      "keptExact": 56,
+      "valueChanged": 0,
+      "reviewLost": 0,
+      "newBlank": 0
+    },
+    "taxId": {
+      "gained": 0,
+      "previouslyExactLost": 0,
+      "keptExact": 72,
+      "valueChanged": 0,
+      "reviewLost": 0,
+      "newBlank": 0
+    },
+    "address": {
+      "gained": 1,
+      "previouslyExactLost": 0,
+      "keptExact": 25,
+      "valueChanged": 3,
+      "reviewLost": 0,
+      "newBlank": 0
+    }
+  },
+  "criteria": {
+    "addressExactAbove25": true,
+    "noPreviouslyExactLost": true,
+    "nameAndTaxIdUnchanged": true,
+    "noReviewLost": true,
+    "noNewBlank": true
+  },
+  "criteriaMet": true,
+  "changedAddressImages": {
+    "images": 3,
+    "templates": 3,
+    "variants": {
+      "clear": 1,
+      "compressed": 1,
+      "small": 1
+    }
+  },
+  "provenance": {
+    "lockSha256": "dc7325c90e4f68bd359dee2949cfbda995780dfc6a09b390f0547a39d5f2699d",
+    "beforeCommit": "07e6507",
+    "beforeSourceSha256Lf": "42b35d1ff9610439dbfee0023cb546073c71e8bb5c144866e52ca12633206545",
+    "afterSourceSha256Lf": "f393b0fe7327c00de7059d2dd74bbdbe35871a5670bdfe37224fa1399e1c876f",
+    "testSha256Lf": "f93f8902ff10668b3cf23c6eca56c334e557de3d772fe1ea81b0e6a738f547a5",
+    "savedResultsSha256": "5a919ac0530b3db30400dede090db7bbd84c09ca6710d2967d453f3a606f71ba",
+    "regressionReportSha256": "4cb38f3307f18711561a6b09e97f38d861fb83a2768b50baf3190645fbe194c0",
+    "datasetSha256": {
+      "cases.json": "56b66b7e86c971b7f953bb5359081dc5fa01f18419fbe379158f689549d2a281",
+      "boxes.json": "11a983ee99d971a2242563f585d66074350c945ce1fd273d4a5d8d4235e66950",
+      "dataset.json": "0cd027ad285974cfc8d2d3152b202ecb74410509db34893209a27a0e203834ac"
+    },
+    "replayScriptSha256": "e8484729c9dde3bc7fd1270b1bf77245d0e9c12c194caddf3d7cb178558ac7ed"
+  }
+}
