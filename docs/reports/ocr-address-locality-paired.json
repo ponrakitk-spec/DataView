@@ -1,0 +1,287 @@
+{
+  "synthetic": true,
+  "corpusId": "fresh-v3",
+  "split": "development",
+  "images": 72,
+  "templates": 12,
+  "stage": "paired reading in one window with private builds; not a release",
+  "ruleId": "address-locality-bonus-v1",
+  "plan": {
+    "declaredAt": "2026-11-30T11:56:32+07:00",
+    "maximumRuns": 2,
+    "reference": {
+      "file": "build\\ocr-address-locality-exe\\before-results.json",
+      "sha256": "29e7192b988b9741dc472dd7d86885fd82dfbb3e68901b26fb3c68db9c221a4b",
+      "why": "first reading of the latest window; run-3 and run-4 equal it; not chosen for its score"
+    },
+    "control": "paired before equals the reference on fields, review, attempt sequence, values and confidence for all 72",
+    "criteria": [
+      "name and taxId values equal the paired before on every image",
+      "no previously exact value lost in name, taxId or address",
+      "address exact above the paired before",
+      "no new blank, no review lost, no error, 72 complete",
+      "attempt sequence, values and confidence equal the paired before",
+      "actual after fields and review equal the locked combine applied to the paired before, 72 of 72"
+    ],
+    "stop": "any failure or difference stops; no extra run, tuning or new reference",
+    "exeSha256": {
+      "before": "4825891400cbc34cb9ce712892527c537290835bf8765e1f65f145e68a50daea",
+      "after": "893497194157104ee4ced76693c57927eb58568ba54c8eaf3c6d8fdca8b6c99a"
+    },
+    "datasetSha256": {
+      "cases.json": "56b66b7e86c971b7f953bb5359081dc5fa01f18419fbe379158f689549d2a281",
+      "boxes.json": "11a983ee99d971a2242563f585d66074350c945ce1fd273d4a5d8d4235e66950",
+      "dataset.json": "0cd027ad285974cfc8d2d3152b202ecb74410509db34893209a27a0e203834ac"
+    },
+    "orderedIdsSha256": "8cc754b74cedcdca73a913a82b620c5a697dba5371d280ac696bec247b6138eb",
+    "webView2": "158.0.4370.45",
+    "node": "v24.11.0",
+    "runnerSha256": "cf5af161c513d1cc156591cda782b89738b57dc7408ff64129db65de9117c395",
+    "parserSha256Lf": "f393b0fe7327c00de7059d2dd74bbdbe35871a5670bdfe37224fa1399e1c876f",
+    "builds": {
+      "before": {
+        "commit": "4d9957d",
+        "sourceSha256Lf": {
+          "web/src/lib/withholding-ocr.ts": "42b35d1ff9610439dbfee0023cb546073c71e8bb5c144866e52ca12633206545",
+          "desktop/src/card-text.ts": "7864af3f490dc9f237392f2d67ae6fbd09e02a71071a43a58de6688b805f0cb7",
+          "desktop/src/card-ocr.ts": "ca0247c51d06deb7911562a5cb382d510b2319b46a2b4fb5a2d6c9638b7674d8",
+          "desktop/src/card-frame.ts": "76f02e3648232653c4a61321c76dae21b95509b31b3ef774d311acf25937a256",
+          "desktop/bridge.py": "521d2d292de9836afd3ba5f8928beaf881bbb12baecb85e51b0b7ece06c0d5e2",
+          "worker/server.py": "c8517f52b733de43679c30c32beeab3d1f19316e1f910165dd20947444342000",
+          "dataview_analysis.py": "3ad434725e764e61ebf4587b20a91e12509c1f38f1a4245b10b6b4adc43e826c",
+          "tiktok10Latest.py": "e89bad89056b761902cd279c11e0e0fa7e0c3c8a30f25475a324799004c8c194"
+        },
+        "ocrAssetSha256": {
+          "ocr/OpenCV-LICENSE.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "ocr/Tesseract.js-LICENSE.txt": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+          "ocr/Tesseract.js-core-LICENSE.txt": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+          "ocr/eng.traineddata.gz": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+          "ocr/opencv.js": "b873c8211421da7b9bf41ae157a923f05a46a0b8d3e5904c44c6f3ad6d39a1bd",
+          "ocr/tesseract-core-lstm.wasm.js": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680",
+          "ocr/tesseract-core-relaxedsimd-lstm.wasm.js": "861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3",
+          "ocr/tesseract-core-simd-lstm.wasm.js": "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38",
+          "ocr/tha.traineddata.gz": "4550a5505184d1b79cf10416d5b19e643001d95411d5e717954dd26feef3ae74",
+          "ocr/worker.min.js": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d",
+          "ocr/worker.min.js.LICENSE.txt": "45f54171aeaa1d10c0c1a66f374b7bba1f02472b1487fbe892eec04f840002ac"
+        },
+        "uiScripts": [
+          "59ecf2a095780e5e06f5c90c271a4d169819fc30bcacdfc2e465b3b09a81995a",
+          "c25ded3bb82bce2ee1d4fb7cbc7f31ff10a33381073673d1200d553eecc5baf1"
+        ]
+      },
+      "after": {
+        "commit": "2f07114",
+        "sourceSha256Lf": {
+          "web/src/lib/withholding-ocr.ts": "f393b0fe7327c00de7059d2dd74bbdbe35871a5670bdfe37224fa1399e1c876f",
+          "desktop/src/card-text.ts": "7864af3f490dc9f237392f2d67ae6fbd09e02a71071a43a58de6688b805f0cb7",
+          "desktop/src/card-ocr.ts": "ca0247c51d06deb7911562a5cb382d510b2319b46a2b4fb5a2d6c9638b7674d8",
+          "desktop/src/card-frame.ts": "76f02e3648232653c4a61321c76dae21b95509b31b3ef774d311acf25937a256",
+          "desktop/bridge.py": "521d2d292de9836afd3ba5f8928beaf881bbb12baecb85e51b0b7ece06c0d5e2",
+          "worker/server.py": "c8517f52b733de43679c30c32beeab3d1f19316e1f910165dd20947444342000",
+          "dataview_analysis.py": "3ad434725e764e61ebf4587b20a91e12509c1f38f1a4245b10b6b4adc43e826c",
+          "tiktok10Latest.py": "e89bad89056b761902cd279c11e0e0fa7e0c3c8a30f25475a324799004c8c194"
+        },
+        "ocrAssetSha256": {
+          "ocr/OpenCV-LICENSE.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "ocr/Tesseract.js-LICENSE.txt": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+          "ocr/Tesseract.js-core-LICENSE.txt": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+          "ocr/eng.traineddata.gz": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+          "ocr/opencv.js": "b873c8211421da7b9bf41ae157a923f05a46a0b8d3e5904c44c6f3ad6d39a1bd",
+          "ocr/tesseract-core-lstm.wasm.js": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680",
+          "ocr/tesseract-core-relaxedsimd-lstm.wasm.js": "861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3",
+          "ocr/tesseract-core-simd-lstm.wasm.js": "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38",
+          "ocr/tha.traineddata.gz": "4550a5505184d1b79cf10416d5b19e643001d95411d5e717954dd26feef3ae74",
+          "ocr/worker.min.js": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d",
+          "ocr/worker.min.js.LICENSE.txt": "45f54171aeaa1d10c0c1a66f374b7bba1f02472b1487fbe892eec04f840002ac"
+        },
+        "uiScripts": [
+          "0c1f82f5117b909db64df8383b3afe5470c5318830c0563e1a0bf499f7948ff8",
+          "428bca59255d52e1bb358074fb1080600b0236e4d572d7307dcc1b5cf0385ae2"
+        ]
+      }
+    }
+  },
+  "runTimes": [
+    {
+      "run": "before",
+      "started": "2026-11-30T11:56:32+07:00",
+      "ended": "2026-11-30T11:59:33+07:00",
+      "exit": 0,
+      "leftovers": [
+        0,
+        0
+      ]
+    },
+    {
+      "run": "after",
+      "started": "2026-11-30T11:59:34+07:00",
+      "ended": "2026-11-30T12:02:41+07:00",
+      "exit": 0,
+      "leftovers": [
+        0,
+        0
+      ]
+    }
+  ],
+  "control": {
+    "images": 72,
+    "fields": 72,
+    "review": 72,
+    "attempts": 72,
+    "errors": 0
+  },
+  "predictionMadeAt": "2026-11-30T11:59:34+07:00",
+  "results": {
+    "before": {
+      "name": {
+        "exact": 58,
+        "similarityPercent": 98.6,
+        "blank": 0,
+        "needsReview": 72,
+        "wrongWithoutReview": 0
+      },
+      "taxId": {
+        "exact": 72,
+        "similarityPercent": 100.0,
+        "blank": 0,
+        "needsReview": 0,
+        "wrongWithoutReview": 0
+      },
+      "address": {
+        "exact": 25,
+        "similarityPercent": 93.6,
+        "blank": 0,
+        "needsReview": 72,
+        "wrongWithoutReview": 0
+      }
+    },
+    "after": {
+      "name": {
+        "exact": 58,
+        "similarityPercent": 98.6,
+        "blank": 0,
+        "needsReview": 72,
+        "wrongWithoutReview": 0
+      },
+      "taxId": {
+        "exact": 72,
+        "similarityPercent": 100.0,
+        "blank": 0,
+        "needsReview": 0,
+        "wrongWithoutReview": 0
+      },
+      "address": {
+        "exact": 26,
+        "similarityPercent": 96.3,
+        "blank": 0,
+        "needsReview": 72,
+        "wrongWithoutReview": 0
+      }
+    }
+  },
+  "afterAgainstBefore": {
+    "name": {
+      "gained": 0,
+      "previouslyExactLost": 0,
+      "keptExact": 58,
+      "valueChanged": 0,
+      "reviewLost": 0,
+      "newBlank": 0
+    },
+    "taxId": {
+      "gained": 0,
+      "previouslyExactLost": 0,
+      "keptExact": 72,
+      "valueChanged": 0,
+      "reviewLost": 0,
+      "newBlank": 0
+    },
+    "address": {
+      "gained": 1,
+      "previouslyExactLost": 0,
+      "keptExact": 25,
+      "valueChanged": 3,
+      "reviewLost": 0,
+      "newBlank": 0
+    }
+  },
+  "imagesWithEqualAttempts": {
+    "sequence": 72,
+    "values": 72,
+    "confidence": 72
+  },
+  "afterAgainstPrediction": {
+    "fields": 72,
+    "review": 72
+  },
+  "criteria": {
+    "nameAndTaxIdUnchanged": true,
+    "noPreviouslyExactLost": true,
+    "addressExactAboveBefore": true,
+    "noNewBlankNoReviewLostComplete72": true,
+    "attemptsEqualBefore": true,
+    "afterEqualsPrediction": true
+  },
+  "criteriaMet": true,
+  "changedAddressImages": {
+    "images": 3,
+    "templates": 3,
+    "variants": {
+      "clear": 1,
+      "compressed": 1,
+      "small": 1
+    }
+  },
+  "msPerImage": {
+    "before": {
+      "mean": 2475,
+      "median": 2300,
+      "p95": 3444
+    },
+    "after": {
+      "mean": 2549,
+      "median": 2508,
+      "p95": 3302
+    }
+  },
+  "againstEarlierReviewedReading": {
+    "note": "the earlier reading differs in the name crop for an unknown reason; name differences are not an effect of the rule",
+    "reviewedExact": {
+      "name": 56,
+      "taxId": 72,
+      "address": 25
+    },
+    "afterAgainstReviewed": {
+      "name": {
+        "gained": 3,
+        "previouslyExactLost": 1,
+        "keptExact": 55,
+        "valueChanged": 6,
+        "reviewLost": 0,
+        "newBlank": 0
+      },
+      "taxId": {
+        "gained": 0,
+        "previouslyExactLost": 0,
+        "keptExact": 72,
+        "valueChanged": 0,
+        "reviewLost": 0,
+        "newBlank": 0
+      },
+      "address": {
+        "gained": 1,
+        "previouslyExactLost": 0,
+        "keptExact": 25,
+        "valueChanged": 3,
+        "reviewLost": 0,
+        "newBlank": 0
+      }
+    }
+  },
+  "resultFileSha256": {
+    "before": "a1740b83317776317b22a77b4eaf88562895d3ae1d8bc66ec488a9c34af0b539",
+    "after": "95047479fb55c8965708d383b1cea84b9199907cfb7f3d79a1ee09ffe2e8f472",
+    "prediction": "193961c3e55eac75500d3b748794a8d7610cda53b31fbfcf41dcaf4f90af39b7"
+  },
+  "planSha256": "f42efbd9c0f34bc52d39f5e4f67a4411b99ed03f1920f297ce0f6e206228677d"
+}
