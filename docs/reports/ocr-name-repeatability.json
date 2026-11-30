@@ -1,0 +1,377 @@
+{
+  "synthetic": true,
+  "corpusId": "fresh-v3",
+  "split": "development",
+  "images": 72,
+  "templates": 12,
+  "stage": "repeatability of one unchanged EXE; no later build was read",
+  "plan": {
+    "declaredAt": "2026-11-30T11:47:25+07:00",
+    "additionalRuns": 2,
+    "exeSha256": "4825891400cbc34cb9ce712892527c537290835bf8765e1f65f145e68a50daea",
+    "datasetSha256": {
+      "cases.json": "56b66b7e86c971b7f953bb5359081dc5fa01f18419fbe379158f689549d2a281",
+      "boxes.json": "11a983ee99d971a2242563f585d66074350c945ce1fd273d4a5d8d4235e66950",
+      "dataset.json": "0cd027ad285974cfc8d2d3152b202ecb74410509db34893209a27a0e203834ac"
+    },
+    "webView2": "158.0.4370.45",
+    "node": "v24.11.0",
+    "runnerSha256": "cf5af161c513d1cc156591cda782b89738b57dc7408ff64129db65de9117c395",
+    "rule": "all results are reported; no extra run, no change of settings, stop on any failure or change"
+  },
+  "runs": {
+    "reviewed": {
+      "resultSha256": "5a919ac0530b3db30400dede090db7bbd84c09ca6710d2967d453f3a606f71ba",
+      "fileWrittenAt": "2026-11-30T11:24:17+07:00",
+      "declaredBeforehand": false,
+      "name": {
+        "exact": 56,
+        "similarityPercent": 98.5,
+        "blank": 0,
+        "needsReview": 72
+      },
+      "taxId": {
+        "exact": 72,
+        "similarityPercent": 100.0,
+        "blank": 0,
+        "needsReview": 0
+      },
+      "address": {
+        "exact": 25,
+        "similarityPercent": 93.6,
+        "blank": 0,
+        "needsReview": 72
+      },
+      "errors": 0,
+      "ms": {
+        "mean": 2306,
+        "median": 2252,
+        "p95": 2963
+      }
+    },
+    "control": {
+      "resultSha256": "29e7192b988b9741dc472dd7d86885fd82dfbb3e68901b26fb3c68db9c221a4b",
+      "fileWrittenAt": "2026-11-30T11:44:57+07:00",
+      "declaredBeforehand": false,
+      "name": {
+        "exact": 58,
+        "similarityPercent": 98.6,
+        "blank": 0,
+        "needsReview": 72
+      },
+      "taxId": {
+        "exact": 72,
+        "similarityPercent": 100.0,
+        "blank": 0,
+        "needsReview": 0
+      },
+      "address": {
+        "exact": 25,
+        "similarityPercent": 93.6,
+        "blank": 0,
+        "needsReview": 72
+      },
+      "errors": 0,
+      "ms": {
+        "mean": 2543,
+        "median": 2514,
+        "p95": 3175
+      }
+    },
+    "run-3": {
+      "resultSha256": "a738d5462d45b8696857fdff78186e2a792fcadd93f26b39cf15f57e6c8ca6a0",
+      "fileWrittenAt": "2026-11-30T11:50:15+07:00",
+      "declaredBeforehand": true,
+      "name": {
+        "exact": 58,
+        "similarityPercent": 98.6,
+        "blank": 0,
+        "needsReview": 72
+      },
+      "taxId": {
+        "exact": 72,
+        "similarityPercent": 100.0,
+        "blank": 0,
+        "needsReview": 0
+      },
+      "address": {
+        "exact": 25,
+        "similarityPercent": 93.6,
+        "blank": 0,
+        "needsReview": 72
+      },
+      "errors": 0,
+      "ms": {
+        "mean": 2314,
+        "median": 2239,
+        "p95": 3023
+      }
+    },
+    "run-4": {
+      "resultSha256": "53e7c9d4094135a6220c4ee9b68d3c8802b51a517b08efa6dbffe3cbaad5c6b1",
+      "fileWrittenAt": "2026-11-30T11:53:01+07:00",
+      "declaredBeforehand": true,
+      "name": {
+        "exact": 58,
+        "similarityPercent": 98.6,
+        "blank": 0,
+        "needsReview": 72
+      },
+      "taxId": {
+        "exact": 72,
+        "similarityPercent": 100.0,
+        "blank": 0,
+        "needsReview": 0
+      },
+      "address": {
+        "exact": 25,
+        "similarityPercent": 93.6,
+        "blank": 0,
+        "needsReview": 72
+      },
+      "errors": 0,
+      "ms": {
+        "mean": 2252,
+        "median": 2212,
+        "p95": 2960
+      }
+    }
+  },
+  "runTimes": [
+    {
+      "run": "run-3",
+      "started": "2026-11-30T11:47:26+07:00",
+      "ended": "2026-11-30T11:50:16+07:00",
+      "exit": 0,
+      "after": {
+        "stateUnchanged": true,
+        "leftovers": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "run": "run-4",
+      "started": "2026-11-30T11:50:16+07:00",
+      "ended": "2026-11-30T11:53:01+07:00",
+      "exit": 0,
+      "after": {
+        "stateUnchanged": true,
+        "leftovers": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "pairs": {
+    "reviewed vs control": {
+      "imagesWithSameFields": 66,
+      "imagesWithSameReview": 72,
+      "imagesWithSameAttemptSequence": 72,
+      "fieldValuesDifferent": {
+        "name": 6,
+        "taxId": 0,
+        "address": 0
+      },
+      "attemptValueDifferencesByProfile": {
+        "nameLine": 8
+      },
+      "attemptConfidenceDifferencesByProfile": {
+        "nameLine": 18
+      },
+      "confidenceDelta": {
+        "min": 1,
+        "median": 1.0,
+        "max": 2
+      }
+    },
+    "reviewed vs run-3": {
+      "imagesWithSameFields": 66,
+      "imagesWithSameReview": 72,
+      "imagesWithSameAttemptSequence": 72,
+      "fieldValuesDifferent": {
+        "name": 6,
+        "taxId": 0,
+        "address": 0
+      },
+      "attemptValueDifferencesByProfile": {
+        "nameLine": 8
+      },
+      "attemptConfidenceDifferencesByProfile": {
+        "nameLine": 18
+      },
+      "confidenceDelta": {
+        "min": 1,
+        "median": 1.0,
+        "max": 2
+      }
+    },
+    "reviewed vs run-4": {
+      "imagesWithSameFields": 66,
+      "imagesWithSameReview": 72,
+      "imagesWithSameAttemptSequence": 72,
+      "fieldValuesDifferent": {
+        "name": 6,
+        "taxId": 0,
+        "address": 0
+      },
+      "attemptValueDifferencesByProfile": {
+        "nameLine": 8
+      },
+      "attemptConfidenceDifferencesByProfile": {
+        "nameLine": 18
+      },
+      "confidenceDelta": {
+        "min": 1,
+        "median": 1.0,
+        "max": 2
+      }
+    },
+    "control vs run-3": {
+      "imagesWithSameFields": 72,
+      "imagesWithSameReview": 72,
+      "imagesWithSameAttemptSequence": 72,
+      "fieldValuesDifferent": {
+        "name": 0,
+        "taxId": 0,
+        "address": 0
+      },
+      "attemptValueDifferencesByProfile": {},
+      "attemptConfidenceDifferencesByProfile": {},
+      "confidenceDelta": null
+    },
+    "control vs run-4": {
+      "imagesWithSameFields": 72,
+      "imagesWithSameReview": 72,
+      "imagesWithSameAttemptSequence": 72,
+      "fieldValuesDifferent": {
+        "name": 0,
+        "taxId": 0,
+        "address": 0
+      },
+      "attemptValueDifferencesByProfile": {},
+      "attemptConfidenceDifferencesByProfile": {},
+      "confidenceDelta": null
+    },
+    "run-3 vs run-4": {
+      "imagesWithSameFields": 72,
+      "imagesWithSameReview": 72,
+      "imagesWithSameAttemptSequence": 72,
+      "fieldValuesDifferent": {
+        "name": 0,
+        "taxId": 0,
+        "address": 0
+      },
+      "attemptValueDifferencesByProfile": {},
+      "attemptConfidenceDifferencesByProfile": {},
+      "confidenceDelta": null
+    }
+  },
+  "nameAcrossFourRuns": {
+    "exactness": {
+      "always exact": {
+        "images": 55,
+        "templates": 12,
+        "variants": {
+          "blur": 11,
+          "clear": 9,
+          "compressed": 10,
+          "faint": 8,
+          "skew": 9,
+          "small": 8
+        },
+        "byCohortPosition": {
+          "positions 1-24": 18,
+          "positions 25-48": 18,
+          "positions 49-72": 19
+        }
+      },
+      "changes between exact and wrong": {
+        "images": 4,
+        "templates": 2,
+        "variants": {
+          "clear": 1,
+          "faint": 2,
+          "small": 1
+        },
+        "byCohortPosition": {
+          "positions 1-24": 0,
+          "positions 25-48": 2,
+          "positions 49-72": 2
+        }
+      },
+      "never exact": {
+        "images": 13,
+        "templates": 6,
+        "variants": {
+          "blur": 1,
+          "clear": 2,
+          "compressed": 2,
+          "faint": 2,
+          "skew": 3,
+          "small": 3
+        },
+        "byCohortPosition": {
+          "positions 1-24": 6,
+          "positions 25-48": 4,
+          "positions 49-72": 3
+        }
+      }
+    },
+    "finalTextVaries": {
+      "images": 6,
+      "templates": 3,
+      "variants": {
+        "blur": 1,
+        "clear": 1,
+        "faint": 2,
+        "small": 2
+      },
+      "byCohortPosition": {
+        "positions 1-24": 1,
+        "positions 25-48": 2,
+        "positions 49-72": 3
+      }
+    },
+    "nameLineValueOrConfidenceVaries": {
+      "images": 21,
+      "templates": 9,
+      "variants": {
+        "blur": 5,
+        "clear": 3,
+        "compressed": 2,
+        "faint": 6,
+        "small": 5
+      },
+      "byCohortPosition": {
+        "positions 1-24": 7,
+        "positions 25-48": 5,
+        "positions 49-72": 9
+      }
+    }
+  },
+  "observedRange": {
+    "name": [
+      56,
+      58
+    ],
+    "taxId": [
+      72,
+      72
+    ],
+    "address": [
+      25,
+      25
+    ]
+  },
+  "rangeMeaning": "values seen in these four runs only; not a confidence interval or general accuracy",
+  "addressAndTaxIdIdenticalInEveryPair": true,
+  "unknown": [
+    "the pixels given to each reading",
+    "recognizer worker state",
+    "which fallback supplied a nameLine value",
+    "the cause of the variation"
+  ]
+}
