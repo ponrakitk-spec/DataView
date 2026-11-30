@@ -1,0 +1,325 @@
+{
+  "synthetic": true,
+  "corpusId": "fresh-v3",
+  "split": "development",
+  "images": 72,
+  "templates": 12,
+  "stage": "observation only on a tapped private copy of 2f07114; no OCR change; not a release",
+  "plan": {
+    "declaredAt": "2026-11-30T12:10:33+07:00",
+    "purpose": "observe raw text before and after the address parser; no OCR change",
+    "sourceCommit": "2f07114",
+    "maximumRuns": 1,
+    "dataset": "build/ocr-synthetic/fresh-v3-seed-20261130",
+    "split": "development",
+    "images": 72,
+    "datasetSha256": {
+      "cases.json": "56b66b7e86c971b7f953bb5359081dc5fa01f18419fbe379158f689549d2a281",
+      "boxes.json": "11a983ee99d971a2242563f585d66074350c945ce1fd273d4a5d8d4235e66950",
+      "dataset.json": "0cd027ad285974cfc8d2d3152b202ecb74410509db34893209a27a0e203834ac"
+    },
+    "orderedIdsSha256": "8cc754b74cedcdca73a913a82b620c5a697dba5371d280ac696bec247b6138eb",
+    "exeSha256": "e9dcf3a182c7a7188317f3da6c86a7b0554d7eec315fef942fad7460c9ec3518",
+    "webView2": "158.0.4370.45",
+    "node": "v24.11.0",
+    "controlFileSha256": "95047479fb55c8965708d383b1cea84b9199907cfb7f3d79a1ee09ffe2e8f472",
+    "control": "fields, review and attempts (profile, field, fields, confidence) equal the paired after for all 72, name included; every trace complete and consistent with its attempts; otherwise stop, no rerun",
+    "tapDiffSha256": "db4e34aa0aebac976c1c26030ec1529ba6c6a7f516953b35718154d7d90c1689",
+    "tappedSourceSha256Lf": {
+      "desktop/src/card-ocr.ts": "cc2f8df628efed66fab89df4e74cd548079498af68ffe5336eb3a52037eaf6c8",
+      "desktop/src/card-text.ts": "28f00c230ac99cf9dcdd6833a57b2c1a55790498a2022f2dc69a9d41cf252c09"
+    },
+    "captureRunnerSha256": "135d136a9c3143d8bba884aa0d670a58545ce594326038892f2bffa1ab5b5712",
+    "baseRunnerSha256": "cf5af161c513d1cc156591cda782b89738b57dc7408ff64129db65de9117c395",
+    "traceFormat": {
+      "whole": "[{profile, text, confidence, parsedAddress}] per whole-photo read",
+      "layout": "{thaiText, canvasWidth, canvasHeight, rowsSource}",
+      "address": "{selectedRows[{text,box,score}], rectangle, sample, cropText, cropConfidence, fromCrop, fromRows, candidate, source crop|layoutRows|empty}"
+    },
+    "output": "build/ocr-address-raw-diagnostic/trace-results.json"
+  },
+  "run": {
+    "started": "2026-11-30T12:10:33+07:00",
+    "ended": "2026-11-30T12:13:24+07:00",
+    "exit": 0,
+    "stateUnchanged": true,
+    "leftovers": [
+      0,
+      0
+    ],
+    "resultSha256": "6d124470ea455f0b8e3a79008e372774a0fe4fa0a3a590c35aecc30f6380cc7d"
+  },
+  "control": {
+    "images": 72,
+    "fields": 72,
+    "review": 72,
+    "attempts": 72,
+    "completeTraces": 72,
+    "withAddressBlockRead": 72,
+    "errors": 0
+  },
+  "baselineExact": {
+    "name": 58,
+    "taxId": 72,
+    "address": 26
+  },
+  "baselineExactEqualsPaired": true,
+  "fullAddress": {
+    "all": {
+      "images": 72,
+      "templates": 12,
+      "source": {
+        "crop": 44,
+        "layoutRows": 8,
+        "empty": 20
+      },
+      "candidateExact": 0,
+      "cropHas": 0,
+      "cropParsedExact": 0,
+      "rowsHave": 0,
+      "rowsParsedExact": 0,
+      "thaiLayoutHas": 9,
+      "wholeHas": 40,
+      "wholeParsedExact": 40
+    },
+    "finalExact": {
+      "images": 26,
+      "templates": 10,
+      "source": {
+        "crop": 22,
+        "empty": 4
+      },
+      "candidateExact": 0,
+      "cropHas": 0,
+      "cropParsedExact": 0,
+      "rowsHave": 0,
+      "rowsParsedExact": 0,
+      "thaiLayoutHas": 6,
+      "wholeHas": 26,
+      "wholeParsedExact": 26
+    },
+    "finalWrong": {
+      "images": 46,
+      "templates": 12,
+      "source": {
+        "crop": 22,
+        "layoutRows": 8,
+        "empty": 16
+      },
+      "candidateExact": 0,
+      "cropHas": 0,
+      "cropParsedExact": 0,
+      "rowsHave": 0,
+      "rowsParsedExact": 0,
+      "thaiLayoutHas": 3,
+      "wholeHas": 14,
+      "wholeParsedExact": 14
+    },
+    "finalWrongByPlace": {
+      "cropRawHasFull": {
+        "images": 0,
+        "templates": 0,
+        "source": {},
+        "candidateExact": 0,
+        "cropHas": 0,
+        "cropParsedExact": 0,
+        "rowsHave": 0,
+        "rowsParsedExact": 0,
+        "thaiLayoutHas": 0,
+        "wholeHas": 0,
+        "wholeParsedExact": 0,
+        "variants": {}
+      },
+      "onlyLayoutRowsHaveFull": {
+        "images": 0,
+        "templates": 0,
+        "source": {},
+        "candidateExact": 0,
+        "cropHas": 0,
+        "cropParsedExact": 0,
+        "rowsHave": 0,
+        "rowsParsedExact": 0,
+        "thaiLayoutHas": 0,
+        "wholeHas": 0,
+        "wholeParsedExact": 0,
+        "variants": {}
+      },
+      "neitherHasFull": {
+        "images": 46,
+        "templates": 12,
+        "source": {
+          "crop": 22,
+          "layoutRows": 8,
+          "empty": 16
+        },
+        "candidateExact": 0,
+        "cropHas": 0,
+        "cropParsedExact": 0,
+        "rowsHave": 0,
+        "rowsParsedExact": 0,
+        "thaiLayoutHas": 3,
+        "wholeHas": 14,
+        "wholeParsedExact": 14,
+        "variants": {
+          "clear": 3,
+          "small": 12,
+          "skew": 6,
+          "faint": 4,
+          "blur": 12,
+          "compressed": 9
+        }
+      }
+    },
+    "selectedRowCount": {
+      "0": 27,
+      "1": 45
+    }
+  },
+  "addressLines": {
+    "byRowCount": {
+      "0": {
+        "images": 27,
+        "templates": 12,
+        "source": {
+          "crop": 7,
+          "empty": 20
+        },
+        "finalExact": 6,
+        "cropFirstExact": 9,
+        "cropSecondExact": 1,
+        "cropAnyLevelWord": 10,
+        "rowsAnyLevelWord": 0,
+        "thaiLayoutSecondExact": 7,
+        "thaiLayoutAnyLevelWord": 27,
+        "wholeSecondExact": 19
+      },
+      "1": {
+        "images": 45,
+        "templates": 12,
+        "source": {
+          "crop": 37,
+          "layoutRows": 8
+        },
+        "finalExact": 20,
+        "cropFirstExact": 26,
+        "cropSecondExact": 0,
+        "cropAnyLevelWord": 0,
+        "rowsAnyLevelWord": 0,
+        "thaiLayoutSecondExact": 3,
+        "thaiLayoutAnyLevelWord": 45,
+        "wholeSecondExact": 31
+      }
+    },
+    "finalWrongByRowCount": {
+      "0": {
+        "images": 21,
+        "templates": 12,
+        "source": {
+          "crop": 5,
+          "empty": 16
+        },
+        "finalExact": 0,
+        "cropFirstExact": 5,
+        "cropSecondExact": 1,
+        "cropAnyLevelWord": 6,
+        "rowsAnyLevelWord": 0,
+        "thaiLayoutSecondExact": 4,
+        "thaiLayoutAnyLevelWord": 21,
+        "wholeSecondExact": 13
+      },
+      "1": {
+        "images": 25,
+        "templates": 11,
+        "source": {
+          "crop": 17,
+          "layoutRows": 8
+        },
+        "finalExact": 0,
+        "cropFirstExact": 16,
+        "cropSecondExact": 0,
+        "cropAnyLevelWord": 0,
+        "rowsAnyLevelWord": 0,
+        "thaiLayoutSecondExact": 0,
+        "thaiLayoutAnyLevelWord": 25,
+        "wholeSecondExact": 11
+      }
+    },
+    "cropMarginBelowSelectedRowInRowHeights": {
+      "min": -0.11,
+      "max": -0.03
+    }
+  },
+  "positionsReportedByApp": {
+    "canvasWidthOverHeight": {
+      "min": 1.523,
+      "max": 1.598
+    },
+    "rows0": {
+      "images": 27,
+      "cropTop": {
+        "min": 0.519,
+        "max": 0.52
+      },
+      "cropBottom": {
+        "min": 0.8,
+        "max": 0.801
+      }
+    },
+    "rows1": {
+      "images": 45,
+      "cropTop": {
+        "min": 0.74,
+        "max": 0.747
+      },
+      "cropBottom": {
+        "min": 0.84,
+        "max": 0.841
+      },
+      "rowTop": {
+        "min": 0.766,
+        "max": 0.772
+      },
+      "rowBottom": {
+        "min": 0.842,
+        "max": 0.85
+      },
+      "cropEndsAboveRowBottom": 45
+    }
+  },
+  "parser": {
+    "cropHeldFirstLineExactly": 35,
+    "ofWhichParserDroppedIt": 8,
+    "droppedByFinalBlockSource": {
+      "layoutRows": 5,
+      "empty": 3
+    },
+    "layoutRowsFallbacks": 8,
+    "layoutRowsFallbacksWithoutAddressWordInCrop": 8
+  },
+  "syntheticLayoutFromGeneratorCode": {
+    "cardHeight": 630,
+    "addressBaseline": 385,
+    "secondLineBaseline": 433,
+    "note": "used only to interpret positions; never given to the reader"
+  },
+  "temporaryScriptSha256": {
+    "build.py": "af193b3ebc0ece36d672deee0d0554bc9ff38118eb31a5f98b81d6a6a741b48f",
+    "check_exe.py": "0b8cb1885877ad42f18d9f67d25ebf1a1c133cfeee1e88701557c445de576316",
+    "run.py": "3b0b3cdcd4ff745246654e786d8841f2b7409338b6d69ade6bdffcde1ee21e99",
+    "capture.mjs": "135d136a9c3143d8bba884aa0d670a58545ce594326038892f2bffa1ab5b5712",
+    "analyze.py": "b839cf2c8031556bb6a8f7a72e30ff07c621e86589c6bc348a8af22b9ceaa759",
+    "lines.py": "ebd29e4b0d2ccd84c864fa71837a628f3db9b6b5cccb0b46d8b549123115e81d",
+    "geometry.py": "3255668e28fb356cdfc348e50b76a47f7e4e66959d447f0dbadabbacd22fb51d",
+    "report.py": "dacffe22134ce8ec6b07f199915f0631d8ab0a6d676c3bba0d6e75a77e731774"
+  },
+  "inspect": {
+    "localModules": true,
+    "noMissingLocalModuleWarning": true,
+    "uiFilesInExeEqualBuilt": true,
+    "onlyTappedFilesDifferFromCommit": true,
+    "tappedFilesOnlyAddTraceLines": true,
+    "traceInBundle": true,
+    "ocrAssetsEqualPairedAfter": true,
+    "parserEqualsPairedAfter": true
+  }
+}
