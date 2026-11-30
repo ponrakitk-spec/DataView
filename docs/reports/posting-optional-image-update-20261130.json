@@ -1,0 +1,138 @@
+{
+  "updatedOn": "2026-11-30",
+  "feature": "Facebook posts with or without an image",
+  "stage": "local release folder updated; awaiting the Planner's check of the destination",
+  "sourceCommit": "e74dc51",
+  "version": "1.0.0 (unchanged)",
+  "release": {
+    "DataView.exe": {
+      "path": "release/DataView.exe",
+      "sha256": "e02d7bf9d839312776196378924e29e32d904967629ce729aaaa810d54df6bc9",
+      "bytes": 47997539
+    },
+    "DataView-Windows-x64.zip": {
+      "path": "release/DataView-Windows-x64.zip",
+      "sha256": "13283cbf56911fa7b2fb7d548567d98364a68d67ebecdb5307df2cc1d081fd6f",
+      "bytes": 47591317
+    },
+    "อ่านก่อนใช้งาน.txt": {
+      "path": "release/อ่านก่อนใช้งาน.txt",
+      "sha256": "861b461606edce0bbd8b3d45f6bb5406c1042c507c7d3f0ba30cb39ac2bf7755",
+      "bytes": 12315
+    }
+  },
+  "previousReleaseBackup": {
+    "DataView.exe": {
+      "path": "build/posting-optional-image-release-20261130/backup/DataView.exe",
+      "sha256": "901e8e4ee2c688298b72ffa382bcb23eb888acebc25d6393d950dbb71c97b49c",
+      "bytes": 47995804
+    },
+    "DataView-Windows-x64.zip": {
+      "path": "build/posting-optional-image-release-20261130/backup/DataView-Windows-x64.zip",
+      "sha256": "f2fd5e2cf957e45f8ce50cb95b22cccf9206ff1eeb42798dabdcd3fcf4cb4ecd",
+      "bytes": 47590070
+    },
+    "อ่านก่อนใช้งาน.txt": {
+      "path": "build/posting-optional-image-release-20261130/backup/อ่านก่อนใช้งาน.txt",
+      "sha256": "1b78d54000dce9a9bb47e587bc9b8a2fc6d90afa98782ea3d815c4710d000f45",
+      "bytes": 10719
+    }
+  },
+  "runtime": {
+    "python": "3.12.0",
+    "node": "v24.11.0",
+    "packages": {
+      "pillow": "13.0.0",
+      "pyinstaller": "6.22.3",
+      "pypdf": "7.2.0",
+      "pythonnet": "3.2.1",
+      "pywebview": "6.2.1",
+      "selenium": "4.38.0"
+    }
+  },
+  "staticChecks": {
+    "sourceCopyEqualsCommit": true,
+    "requiredModules": true,
+    "localImportClosureInExe": true,
+    "noMissingLocalWarnings": true,
+    "uiInExeEqualsBuilt": true,
+    "checkboxInUi": true,
+    "ocrAssetsEqualCurrentRelease": true,
+    "cardOcrChunkEqualCurrentReleaseExceptIndexName": true,
+    "postAssetsEqualCurrentRelease": true,
+    "licensesSameAsCurrentRelease": true,
+    "guideIsCommittedText": true,
+    "parserEquals2f07114": true,
+    "cardFrameEquals2f07114": true,
+    "noPrototypeInBundle": true,
+    "noTapOrObserverInBundle": true,
+    "noPrivateLookingEntries": true,
+    "postAssetsEqualCommittedBytes": true,
+    "zipIntegrity": true,
+    "zipExeEqualsExe": true,
+    "zipGuideEqualsGuide": true
+  },
+  "licenseEntries": 20,
+  "cardOcrChunk": {
+    "candidate": "desktop-ui/assets/card-ocr-TwHjxYyl.js",
+    "release": "desktop-ui/assets/card-ocr-DyjOX34p.js",
+    "bytesIdentical": false
+  },
+  "uiSha256": {
+    "assets/card-ocr-TwHjxYyl.js": "a022e920408f17dc68b660de3495d60c7606f06f8917ab791ff4cb9a93edad5c",
+    "assets/ibm-plex-sans-thai-thai-400-normal-Bt1rR4gi.woff2": "2d66381c26d32bf2a95bfe559d1a5ed5475fcdac3fa128e45a33301010d42056",
+    "assets/ibm-plex-sans-thai-thai-400-normal-DKc8V4lk.woff": "06b31e6c79ac6e4cc2c2ca8ceebe5488f6a8ddec3ac19509b8ccd8746c620b72",
+    "assets/ibm-plex-sans-thai-thai-500-normal-BoHUoq0p.woff": "2b9ae8392edc288195c7ec86c47bc1f569266c43e436800730b844c3b30f713a",
+    "assets/ibm-plex-sans-thai-thai-500-normal-BrMc1XKn.woff2": "7e01c133031aba4ca902d81930096f0224d83f808014c1232016b49e0a7ecff6",
+    "assets/ibm-plex-sans-thai-thai-600-normal-BOwfviun.woff": "71bb1fb5a6e2ee9ee3966a11fed1d3051de61a6a0b7666bfb936b81a359eb97f",
+    "assets/ibm-plex-sans-thai-thai-600-normal-DvfsyWAn.woff2": "ea935955dc3bccb684f8fb772dbd429250dd0d3dfee9483995a3ee3456471df8",
+    "assets/ibm-plex-sans-thai-thai-700-normal-0moayseG.woff2": "0862e44c00761da16f929a078d2c6d5ed302b9eef84b143bc1c5a1c8a3a31878",
+    "assets/ibm-plex-sans-thai-thai-700-normal-Bo0ALcDh.woff": "7ccde46cb31b4f44e9ff215e482281417e80fbfde6d5b4b15377c86780c08f44",
+    "assets/index-BODHt7-L.js": "488095b0d6f9a7acd0f73ba78a7c27b751c3b09eaad20a7966360c243cd259e6",
+    "assets/index-DvFMuBKo.css": "9d138eed22fb02f8d88749da42bbacb8533e11b39d4425730864f4122b5cc4e1",
+    "assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2": "c268b459a9329e59fecf39a17618efd44c71735532048d60b12aab76a8c14914",
+    "assets/manrope-greek-wght-normal-DL7QRZyv.woff2": "2fb2e8cbfd52ae46179a8b6024eb162f1f9c6de3d22d6e3a30d8f395de7220be",
+    "assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2": "3911b66d9f2e005a4b989223405d0e5032619c668597ba467cc76a23c8fffcfb",
+    "assets/manrope-latin-wght-normal-DHIcAJRg.woff2": "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972",
+    "assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2": "6bbb044ab420e07edb0a3042d2eb314b85e83a0182e945a15ab3b9092668dfd5",
+    "index.html": "e4ac5e08bdb9cda557f51e346b6e4e2f83922b75ae8e4c2f30f3c30a79d9b19a",
+    "licenses/fontsource-ibm-plex-sans-thai.txt": "0eda9417087c7f8fd73ef70d2598e66bbf2e5fabc121fe796fa2e36b9eb16789",
+    "licenses/fontsource-variable-manrope.txt": "d826ab6583b12c26807d8716a545bdbbb672df04f48608a364ba9efdbe501c30",
+    "licenses/pypdf.txt": "a97ac230e5f33ef10a5367a850eb01f91f1a0b064e34742c7794d2294557f524",
+    "licenses/react-dom.txt": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "licenses/react.txt": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "ocr/OpenCV-LICENSE.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "ocr/Tesseract.js-LICENSE.txt": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "ocr/Tesseract.js-core-LICENSE.txt": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+    "ocr/eng.traineddata.gz": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+    "ocr/opencv.js": "b873c8211421da7b9bf41ae157a923f05a46a0b8d3e5904c44c6f3ad6d39a1bd",
+    "ocr/tesseract-core-lstm.wasm.js": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680",
+    "ocr/tesseract-core-relaxedsimd-lstm.wasm.js": "861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3",
+    "ocr/tesseract-core-simd-lstm.wasm.js": "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38",
+    "ocr/tha.traineddata.gz": "4550a5505184d1b79cf10416d5b19e643001d95411d5e717954dd26feef3ae74",
+    "ocr/worker.min.js": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d",
+    "ocr/worker.min.js.LICENSE.txt": "45f54171aeaa1d10c0c1a66f374b7bba1f02472b1487fbe892eec04f840002ac"
+  },
+  "tests": {
+    "uiRehearsalCandidate": "pass (isolated, stub bridge)",
+    "packagedSmokeCandidate": "pass (isolated app data, no Chrome, no Facebook)",
+    "packagedSmokePlannerRerun": "pass (reported by the Planner)"
+  },
+  "logSha256": {
+    "package.log": "acb77826d18b326aede61f77b77873f5886dfc7a365cc5fc16e8d43868d87771",
+    "test-native.log": "53ee5b0c74384a26aff7b65d7ccddbee1922fb808ee45bdc1f6a4bea8c97b4b2",
+    "test-ui.log": "1c6a7aebd53617b5313102087d6021f07c1ecb5e47275c1d510a8b0bed04c2ce",
+    "ui-build.log": "e487d4d473fb187aaaab8390173a57c162064e06b67a47325e9b001a00eaf247"
+  },
+  "scriptSha256": {
+    "adapt.py": "e1d11e9f544ae020bb96046ff9bccf9befa08aeeb65c1699d26728538280b365",
+    "build_candidate.py": "1f8347e9689cea1b258eb359bcde8756dd79e5850bc8a6596d756fda729eac3f",
+    "finish.py": "dadbd31be6ed136442c7ada63dd85df4fa5007e245c5755339b1b0e869cf2e85",
+    "inspect_candidate.py": "2866f580e44280b54504eec5ac744a770e3e25a1156bc3042460b4f4e669ab15"
+  },
+  "limitations": [
+    "no real Facebook post or real Chrome profile",
+    "no card OCR reading or accuracy measurement",
+    "the EXE is not code-signed"
+  ]
+}

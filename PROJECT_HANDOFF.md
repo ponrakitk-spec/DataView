@@ -4,11 +4,11 @@
 
 เริ่มอ่านไฟล์นี้กับ AGENTS.md หลังเปิด repository ในเครื่องมือใหม่ โครงการหลักอยู่ที่ D:\MyProgram\DataView และ remote คือ https://github.com/ponrakitk-spec/DataView สาขาที่ใช้ส่งต่อคือ main
 
-## สถานะรอบล่าสุด: โพสต์แบบไม่แนบรูปได้ (โค้ดผ่านรีวิว รอแพ็ก)
+## สถานะรอบล่าสุด: อัปเดตโปรแกรมให้โพสต์แบบไม่แนบรูปได้ รอ Planner ตรวจไฟล์ปลายทาง
 
-ผู้ใช้ขอให้โพสต์ได้ทั้งแบบแนบรูปและไม่แนบรูป [โพสต์แบบแนบรูปเป็นตัวเลือก](docs/posting-optional-image.md) โค้ดผ่านรีวิวของ Planner แล้ว คู่มือผู้ใช้ปรับแล้ว **รอแพ็กตัวทดสอบ** ยังไม่ได้แพ็ก `release/` ยังเป็นรุ่นก่อนซึ่งต้องแนบรูป ยังไม่ได้ลองกับ Facebook จริง
+ผู้ใช้ขอให้โพสต์ได้ทั้งแบบแนบรูปและไม่แนบรูป [โพสต์แบบแนบรูปเป็นตัวเลือก](docs/posting-optional-image.md): `release/` เป็นรุ่นจาก source `e74dc51` (เลขเวอร์ชันยัง 1.0.0) EXE `e02d7bf9d839312776196378924e29e32d904967629ce729aaaa810d54df6bc9`, ZIP `13283cbf56911fa7b2fb7d548567d98364a68d67ebecdb5307df2cc1d081fd6f` สำรองรุ่นก่อนแล้ว ไม่ได้ push ยังไม่ได้ลองกับ Facebook จริง
 
-## รอบก่อน: อัปเดตโปรแกรมในเครื่อง
+## รอบก่อน: อัปเดตโปรแกรมในเครื่อง (รุ่นนี้ถูกแทนด้วยรุ่นด้านบนแล้ว)
 
 [อัปเดต DataView ในเครื่อง](docs/dataview-update-20261130.md): `release/` เป็นรุ่นจาก source `c1065b5` วันที่ 30 พฤศจิกายน 2569 (เลขเวอร์ชันยัง 1.0.0) EXE `901e8e4ee2c688298b72ffa382bcb23eb888acebc25d6393d950dbb71c97b49c`, ZIP `f2fd5e2cf957e45f8ce50cb95b22cccf9206ff1eeb42798dabdcd3fcf4cb4ecd` สำรองรุ่นก่อนแล้ว ไม่ได้ push ไม่ได้วัดความแม่นยำบนรุ่นนี้ ข้อความด้านล่างที่ว่ายังไม่ใช่ release หรือยังไม่ได้สร้างใหม่ เป็นสถานะ ณ ขั้นนั้น
 
@@ -152,7 +152,7 @@ node desktop/benchmark-ocr-crops.mjs build/ocr-photo-benchmark/dataset30 build/o
 
 prepare รองรับชื่อรูปเป็นเลขและ PDF แม่แบบเดียวกับชุดตัวอย่าง เก็บ hash เพื่อตรวจรูปเปลี่ยนและกันภาพซ้ำ ใช้ output ใหม่แต่ละครั้ง กรอบด้วยมือต้องอยู่ใน development และมีการตรวจภาพก่อนตั้ง reviewed เป็น true
 
-ไฟล์ Windows รุ่นปัจจุบัน (source c1065b5, 30 พฤศจิกายน 2569) คือ release/DataView.exe มี SHA256 901e8e4ee2c688298b72ffa382bcb23eb888acebc25d6393d950dbb71c97b49c พร้อม release/DataView-Windows-x64.zip และคู่มือภาษาไทย โปรแกรม Tkinter รุ่นก่อนอยู่ที่ dist/DataView.exe
+ไฟล์ Windows รุ่นปัจจุบัน (source e74dc51, 30 พฤศจิกายน 2569) คือ release/DataView.exe มี SHA256 e02d7bf9d839312776196378924e29e32d904967629ce729aaaa810d54df6bc9 พร้อม release/DataView-Windows-x64.zip และคู่มือภาษาไทย โปรแกรม Tkinter รุ่นก่อนอยู่ที่ dist/DataView.exe
 
 ประวัติการยืนยันผลล่าสุดก่อนส่งต่อมีดังนี้
 
