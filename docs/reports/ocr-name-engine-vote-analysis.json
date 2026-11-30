@@ -1,0 +1,364 @@
+{
+  "synthetic": true,
+  "split": "development",
+  "corpusId": "fresh-v3",
+  "stage": "offline analysis of the saved run; no OCR, no rule change, no new measurement",
+  "controls": {
+    "loadRunAndReplayCheck": "passed before answers were read",
+    "records": 72,
+    "listedScoresReproduceBothRules": 72,
+    "segmentLinesReasonChecked": 92,
+    "answersUsed": "development IDs of the locked plan only"
+  },
+  "baseline": {
+    "exact": {
+      "app": 58,
+      "profile": 62,
+      "engine": 60
+    },
+    "engineVsApp": {
+      "gained": 7,
+      "lost": 5,
+      "kept": 53
+    },
+    "engineVsProfile": {
+      "gained": 2,
+      "lost": 4,
+      "kept": 58
+    },
+    "profileVsApp": {
+      "gained": 5,
+      "lost": 1,
+      "kept": 57
+    },
+    "fallback": {
+      "noAcceptedLine": 19
+    }
+  },
+  "similarityPercent": {
+    "app": 98.6,
+    "profile": 99.1,
+    "engine": 98.9
+  },
+  "lossSets": {
+    "sizes": {
+      "engineVsApp": 5,
+      "engineVsProfile": 4,
+      "profileVsApp": 1
+    },
+    "uniqueImages": 5,
+    "disjointParts": {
+      "engineVsApp+engineVsProfile": 4,
+      "engineVsApp+profileVsApp": 1
+    }
+  },
+  "engineLosses": {
+    "images": 5,
+    "variants": {
+      "blur": 2,
+      "compressed": 1,
+      "faint": 1,
+      "small": 1
+    },
+    "appCorrectNameCameFrom": {
+      "contrast+nameLine": 1,
+      "contrast+nameLine+original": 1,
+      "contrast+original": 1,
+      "nameLine+original": 2
+    },
+    "appWasWrong": 0,
+    "paddleCandidate": {
+      "wrong; parsed text is contained in the recognised text": 5
+    },
+    "winnerSource": {
+      "paddle": 4,
+      "tesseract:nameLine": 1
+    },
+    "decidedBy": {
+      "confidence and agreement": 1,
+      "confidence only": 4
+    },
+    "winnerAgreeing": {
+      "1": 4,
+      "2": 1
+    },
+    "correctAgreeing": {
+      "1": 5
+    },
+    "winnerConfidence": {
+      "min": 93,
+      "median": 96.12,
+      "max": 98.72
+    },
+    "correctConfidence": {
+      "min": 92,
+      "median": 93,
+      "max": 94
+    },
+    "confidencePart": {
+      "min": 1,
+      "median": 3.12,
+      "max": 4.72
+    },
+    "agreementPart": {
+      "min": 0,
+      "median": 0,
+      "max": 10
+    },
+    "priorPart": {
+      "min": 0,
+      "median": 0,
+      "max": 0
+    },
+    "margin": {
+      "min": 1,
+      "median": 3.76,
+      "max": 13.12
+    },
+    "characterDifferences": {
+      "extra tone mark": 1,
+      "missing above or below vowel mark": 1,
+      "missing other combining mark": 1,
+      "missing tone mark": 1,
+      "replaced consonant": 1
+    }
+  },
+  "engineLossesByPart": {
+    "engineVsApp+engineVsProfile": {
+      "images": 4,
+      "variants": {
+        "blur": 2,
+        "faint": 1,
+        "small": 1
+      },
+      "appCorrectNameCameFrom": {
+        "contrast+nameLine": 1,
+        "contrast+nameLine+original": 1,
+        "contrast+original": 1,
+        "nameLine+original": 1
+      },
+      "appWasWrong": 0,
+      "paddleCandidate": {
+        "wrong; parsed text is contained in the recognised text": 4
+      },
+      "winnerSource": {
+        "paddle": 3,
+        "tesseract:nameLine": 1
+      },
+      "decidedBy": {
+        "confidence only": 4
+      },
+      "winnerAgreeing": {
+        "1": 4
+      },
+      "correctAgreeing": {
+        "1": 4
+      },
+      "winnerConfidence": {
+        "min": 93,
+        "median": 95.88,
+        "max": 98.72
+      },
+      "correctConfidence": {
+        "min": 92,
+        "median": 93.0,
+        "max": 94
+      },
+      "confidencePart": {
+        "min": 1,
+        "median": 2.88,
+        "max": 4.72
+      },
+      "agreementPart": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "priorPart": {
+        "min": 0,
+        "median": 0.0,
+        "max": 0
+      },
+      "margin": {
+        "min": 1,
+        "median": 2.88,
+        "max": 4.72
+      },
+      "characterDifferences": {
+        "extra tone mark": 1,
+        "missing above or below vowel mark": 1,
+        "missing other combining mark": 1,
+        "replaced consonant": 1
+      }
+    },
+    "engineVsApp+profileVsApp": {
+      "images": 1,
+      "variants": {
+        "compressed": 1
+      },
+      "appCorrectNameCameFrom": {
+        "nameLine+original": 1
+      },
+      "appWasWrong": 0,
+      "paddleCandidate": {
+        "wrong; parsed text is contained in the recognised text": 1
+      },
+      "winnerSource": {
+        "paddle": 1
+      },
+      "decidedBy": {
+        "confidence and agreement": 1
+      },
+      "winnerAgreeing": {
+        "2": 1
+      },
+      "correctAgreeing": {
+        "1": 1
+      },
+      "winnerConfidence": {
+        "min": 96.12,
+        "median": 96.12,
+        "max": 96.12
+      },
+      "correctConfidence": {
+        "min": 93,
+        "median": 93,
+        "max": 93
+      },
+      "confidencePart": {
+        "min": 3.12,
+        "median": 3.12,
+        "max": 3.12
+      },
+      "agreementPart": {
+        "min": 10,
+        "median": 10,
+        "max": 10
+      },
+      "priorPart": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "margin": {
+        "min": 13.12,
+        "median": 13.12,
+        "max": 13.12
+      },
+      "characterDifferences": {
+        "missing tone mark": 1
+      }
+    }
+  },
+  "lostAgainstProfileVote": {
+    "correctNameAgreementCounts": {
+      "profiles 2 -> engines 1": 3,
+      "profiles 3 -> engines 1": 1
+    }
+  },
+  "profileVoteLoss": {
+    "images": 1,
+    "variants": {
+      "compressed": 1
+    },
+    "appCorrectNameCameFrom": {
+      "nameLine+original": 1
+    },
+    "appWasWrong": 0,
+    "paddleCandidate": {
+      "wrong; parsed text is contained in the recognised text": 1
+    },
+    "winnerSource": {
+      "paddle": 1
+    },
+    "decidedBy": {
+      "confidence only": 1
+    },
+    "winnerAgreeing": {
+      "2": 1
+    },
+    "correctAgreeing": {
+      "2": 1
+    },
+    "winnerConfidence": {
+      "min": 96.12,
+      "median": 96.12,
+      "max": 96.12
+    },
+    "correctConfidence": {
+      "min": 93,
+      "median": 93,
+      "max": 93
+    },
+    "confidencePart": {
+      "min": 3.12,
+      "median": 3.12,
+      "max": 3.12
+    },
+    "agreementPart": {
+      "min": 0,
+      "median": 0,
+      "max": 0
+    },
+    "priorPart": {
+      "min": 0,
+      "median": 0,
+      "max": 0
+    },
+    "margin": {
+      "min": 3.12,
+      "median": 3.12,
+      "max": 3.12
+    },
+    "characterDifferences": {
+      "missing tone mark": 1
+    }
+  },
+  "noAcceptedLine": {
+    "images": 19,
+    "appAlreadyCorrect": 15,
+    "variants": {
+      "clear": 1,
+      "faint": 2,
+      "skew": 12,
+      "small": 4
+    },
+    "cropKind": {
+      "band": 12,
+      "row": 7
+    },
+    "rowLocated": {
+      "False": 12,
+      "True": 7
+    },
+    "boxesPerImage": {
+      "2": 10,
+      "3": 4,
+      "4": 1,
+      "5": 4
+    },
+    "textLines": 36,
+    "lineRejectionReasons": {
+      "lengthOutside6to90": 3,
+      "noTitleOrLabelAndRowNotLocated": 27,
+      "nonThaiCharacter": 6
+    },
+    "reasonSetsPerImage": {
+      "lengthOutside6to90": 1,
+      "lengthOutside6to90 + nonThaiCharacter": 1,
+      "noTitleOrLabelAndRowNotLocated": 12,
+      "nonThaiCharacter": 5
+    },
+    "emptyRecognisedLines": 0,
+    "unknown": "whether the name was present in the crop and what a different rule would have read"
+  },
+  "sha256": {
+    "executionLock": "68ef954e8b3d542e295d9f5c24cfa8c66b36ecb6195af01706d5005e502ff6ee",
+    "run": "cdcbd95bff56c92c45c0147226172da66974a30f08dc24e330680381810badb2",
+    "parentLock": "35ef072f4eda103296d173655e074f91ea2e4f1be64ed4a4934cea9dc208f063",
+    "scripts": {
+      "analyse.py": "4a9570d06fb32b287483de2332269fce5d77b1862e1e2489ecf32397e0ece2db",
+      "explain.mjs": "b0c3e22aba8edeb8360323e58a9afd67ba9adaa65ce19c8e60decd930c8ea632"
+    }
+  }
+}
