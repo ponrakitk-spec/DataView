@@ -237,7 +237,7 @@ class PostingBrowser:
         if not any(ANONYMOUS_IDENTITY.fullmatch(line.strip()) for line in dialog.text.splitlines()):
             raise CheckRequired("ยืนยันผู้โพสต์เป็น Anonymous ไม่ได้ จึงหยุดก่อนส่ง")
 
-    def prepare(self, message, image):
+    def prepare(self, message, image=None):
         self.check_group_capacity()
         self.stage("เปิดหน้าต่าง Anonymous post")
         until = time.monotonic() + 20
@@ -267,11 +267,35 @@ class PostingBrowser:
             raise CheckRequired("เปิดหน้าต่าง Anonymous post ไม่สำเร็จ")
         self.stage("กรอกข้อความต้นฉบับ")
         self.fill_message(message)
-        self.stage("แนบรูปที่เลือก")
+        self.stage("ตรวจผู้โพสต์" if image is None else "แนบรูปที่เลือก")
         dialog = self.dialog()
         if dialog is None:
             raise CheckRequired("หน้าต่างโพสต์เปลี่ยนระหว่างกรอกข้อความ กรุณาลองเตรียมตัวอย่างใหม่")
         self.ensure_anonymous(dialog)
+        before = None if image is None else self.attach_image(dialog, image)
+        self.stage("ตรวจข้อความและปุ่มส่ง" if image is None else "รอรูปอัปโหลดและตรวจข้อความ")
+        until = time.monotonic() + 60
+        while time.monotonic() < until:
+            self.checkpoint()
+            dialog = self.dialog()
+            if dialog is None:
+                time.sleep(.25)
+                continue
+            loaded = image is None or self.driver.execute_script("return [...arguments[0].querySelectorAll('img')].some(e=>!arguments[1].includes(e.currentSrc||e.src)&&e.complete&&e.naturalWidth>0&&e.naturalHeight>0)", dialog, before)
+            busy = visible(dialog.find_elements(By.CSS_SELECTOR, '[role="progressbar"], [aria-busy="true"]'))
+            button = named(dialog, SUBMIT)
+            if loaded and not busy and button and button.is_enabled() and button.get_attribute("aria-disabled") != "true":
+                self.wait(1)
+                self.ensure_anonymous(dialog)
+                editor = visible(dialog.find_elements(By.CSS_SELECTOR, '[contenteditable="true"][role="textbox"]')) or visible(dialog.find_elements(By.CSS_SELECTOR, '[contenteditable="true"]'))
+                if editor is None or self.editor_text(editor).strip() != message.strip():
+                    raise CheckRequired("ข้อความในช่องโพสต์ไม่ตรงกับต้นฉบับ จึงหยุดก่อนส่ง")
+                return dialog
+            time.sleep(.25)
+        raise CheckRequired("ปุ่มส่งโพสต์ยังไม่พร้อม จึงหยุดก่อนส่ง" if image is None else "ยังยืนยันไม่ได้ว่ารูปอัปโหลดเสร็จ จึงหยุดก่อนส่ง")
+
+    def attach_image(self, dialog, image):
+        """Send the file to the composer; returns the pictures it showed before, to recognise the new one."""
         inputs = dialog.find_elements(By.CSS_SELECTOR, 'input[type="file"][accept*="image"]')
         if not inputs:
             add = named(dialog, re.compile(r".*(?:Photo/video|รูปภาพ/วิดีโอ|รูปภาพหรือวิดีโอ).*", re.I))
@@ -283,26 +307,7 @@ class PostingBrowser:
             raise CheckRequired("ไม่พบช่องอัปโหลดรูปในหน้าต่างโพสต์")
         before = self.driver.execute_script("return [...arguments[0].querySelectorAll('img')].map(e=>e.currentSrc||e.src)", dialog)
         inputs[0].send_keys(str(image.resolve()))
-        self.stage("รอรูปอัปโหลดและตรวจข้อความ")
-        until = time.monotonic() + 60
-        while time.monotonic() < until:
-            self.checkpoint()
-            dialog = self.dialog()
-            if dialog is None:
-                time.sleep(.25)
-                continue
-            loaded = self.driver.execute_script("return [...arguments[0].querySelectorAll('img')].some(e=>!arguments[1].includes(e.currentSrc||e.src)&&e.complete&&e.naturalWidth>0&&e.naturalHeight>0)", dialog, before)
-            busy = visible(dialog.find_elements(By.CSS_SELECTOR, '[role="progressbar"], [aria-busy="true"]'))
-            button = named(dialog, SUBMIT)
-            if loaded and not busy and button and button.is_enabled() and button.get_attribute("aria-disabled") != "true":
-                self.wait(1)
-                self.ensure_anonymous(dialog)
-                editor = visible(dialog.find_elements(By.CSS_SELECTOR, '[contenteditable="true"][role="textbox"]')) or visible(dialog.find_elements(By.CSS_SELECTOR, '[contenteditable="true"]'))
-                if editor is None or self.editor_text(editor).strip() != message.strip():
-                    raise CheckRequired("ข้อความในช่องโพสต์ไม่ตรงกับต้นฉบับ จึงหยุดก่อนส่ง")
-                return dialog
-            time.sleep(.25)
-        raise CheckRequired("ยังยืนยันไม่ได้ว่ารูปอัปโหลดเสร็จ จึงหยุดก่อนส่ง")
+        return before
 
     def fill_message(self, message):
         # React can replace the composer/editor between discovery and click.

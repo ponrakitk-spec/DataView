@@ -69,11 +69,12 @@ def canonical_group_url(url: str) -> str | None:
     return f"https://www.facebook.com/groups/{parts[1]}/"
 
 
-def campaign_id(message: str, image: Path) -> str:
+def campaign_id(message: str, image: Path | None) -> str:
     # The same content and image retain their history across restarts.
     h = hashlib.sha256(message.encode("utf-8"))
     h.update(b"\x00")
-    h.update(image.read_bytes())
+    # The image formula must not change, or already sent groups would be posted again.
+    h.update(b"dataview:no-image:v1" if image is None else image.read_bytes())
     return h.hexdigest()
 
 

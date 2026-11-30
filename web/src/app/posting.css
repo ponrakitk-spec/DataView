@@ -34,7 +34,7 @@
 .posting-message textarea{display:block;resize:vertical;width:100%;min-height:320px;border:1px solid #dce4e8;border-radius:9px;padding:13px 15px;margin-top:8px;font:inherit;font-size:13px;line-height:1.85;color:#425862;background:#fcfdfc}
 .posting-message textarea:focus{outline:3px solid #bfe5db;border-color:var(--teal)}
 .posting-image{margin:0;align-self:start;padding:10px;background:#fafbf9;border:1px solid #e4eae5;border-radius:10px}
-.posting-image img{display:block;width:100%;height:auto;border-radius:6px}.posting-image figcaption{font-size:10px;text-align:center;color:#8a998f;margin-top:9px}
+.posting-attach{display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:9px;font-size:12px;color:#496e5c;cursor:pointer}.posting-attach input{accent-color:var(--teal);width:16px;height:16px;margin:0;cursor:pointer}.posting-attach input:disabled{cursor:default}.posting-no-image{display:grid;place-items:center;min-height:120px;padding:10px;border:1px dashed #cfd9d1;border-radius:6px;font-size:12px;color:#82948a;text-align:center}.posting-image img{display:block;width:100%;height:auto;border-radius:6px}.posting-image figcaption{font-size:10px;text-align:center;color:#8a998f;margin-top:9px}
 .posting-controls{border-top:1px solid #edf1ee;padding:20px 26px}.posting-actions{display:flex;flex-wrap:wrap;gap:9px}
 .posting-secondary{border:1px solid #d7e4dd;background:white;color:#416d5b;border-radius:8px;font-size:13px;font-weight:500;min-height:42px;padding:9px 14px}
 .posting-secondary:disabled,.posting-start .primary-button:disabled{opacity:.45;cursor:default;box-shadow:none}

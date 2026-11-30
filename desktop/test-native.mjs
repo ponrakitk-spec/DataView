@@ -75,6 +75,17 @@ try {
   await page.waitForFunction(() => document.querySelectorAll('#posting-preset option').length === 2);
   assert.equal(await message.inputValue(), originalMessage);
   const output = fileURLToPath(new URL("./test-results/", import.meta.url));
+  const attachImage = page.getByRole("checkbox", { name: "แนบรูปภาพ", exact: true });
+  await attachImage.uncheck();
+  await page.waitForFunction(async () => {
+    const saved = await window.pywebview.api.request("GET", "/api/posting/content");
+    return saved.body.includeImage === false && !document.querySelector('.posting-image img');
+  });
+  await attachImage.check();
+  await page.waitForFunction(async () => {
+    const saved = await window.pywebview.api.request("GET", "/api/posting/content");
+    return saved.body.includeImage === true && Boolean(document.querySelector('.posting-image img'));
+  });
   await mkdir(output, { recursive: true });
   await page.screenshot({ path: path.join(output, "packaged-posting.png"), fullPage: true });
   await page.getByRole("button", { name: "วิเคราะห์ยอดวิว", exact: true }).click();

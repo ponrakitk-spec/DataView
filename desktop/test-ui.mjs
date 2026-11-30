@@ -10,6 +10,7 @@ const root = path.resolve(fileURLToPath(new URL("./ui-dist/", import.meta.url)))
 const output = fileURLToPath(new URL("./test-results/", import.meta.url));
 await mkdir(output, { recursive: true });
 const content = {
+  includeImage: true,
   message: (await readFile(new URL("./post_assets/message.txt", import.meta.url), "utf8")).replace(/\n$/, ""),
   imageName: "carslan-original.jpg",
   imagePreview: "data:image/jpeg;base64," + (await readFile(new URL("./post_assets/carslan-original.jpg", import.meta.url))).toString("base64"),
@@ -36,7 +37,13 @@ try {
     let presets = [];
     window.pywebview = { api: { request: async (method, path, body) => {
       if (path === "/api/worker") return { status: 200, body: { status: "online" } };
-      if (path === "/api/posting/content") { if (method === "POST") content.message = body.message; return { status: 200, body: structuredClone(content) }; }
+      if (path === "/api/posting/content") {
+        if (method === "POST") {
+          content.message = body.message;
+          if (typeof body.includeImage === "boolean") content.includeImage = body.includeImage;
+        }
+        return { status: 200, body: structuredClone(content) };
+      }
       if (path === "/api/posting/presets") {
         if (method === "GET") return { status: 200, body: { presets } };
         let selectedId = "";
@@ -97,6 +104,11 @@ try {
   await page.waitForFunction(() => document.querySelectorAll('#posting-preset option').length === 2);
   assert.equal(await message.inputValue(), "ข้อความใหม่ที่แก้ไข 💄\nพร้อมรูปชุดใหม่");
   assert.equal(await page.getByRole("button", { name: "2. อ่านรายชื่อกลุ่ม", exact: true }).isEnabled(), false);
+  const attachImage = page.getByRole("checkbox", { name: "แนบรูปภาพ", exact: true });
+  await attachImage.uncheck();
+  await page.waitForFunction(() => !document.querySelector('.posting-image img'));
+  await attachImage.check();
+  await page.locator('.posting-image img').waitFor();
   await page.screenshot({ path: path.join(output, "posting-ready.png"), fullPage: true });
   await page.getByRole("button", { name: "Log in", exact: true }).click();
   await page.getByRole("button", { name: "Log out", exact: true }).click();
@@ -127,6 +139,7 @@ try {
   await page.getByText("เลือกโพสต์ 3 จาก 3 กลุ่ม", { exact: true }).waitFor();
   await page.getByRole("button", { name: "เตรียมตัวอย่าง (ไม่ส่ง)", exact: true }).click();
   await page.getByRole("button", { name: "ปิดตัวอย่าง / ร่างโพสต์", exact: true }).waitFor();
+  assert.equal(await attachImage.isEnabled(), false);
   assert.equal(await page.getByRole("button", { name: "เปลี่ยนรูป", exact: true }).isEnabled(), false);
   assert.equal(await message.isEnabled(), false);
   assert.equal(await groupChecks.first().isEnabled(), false);

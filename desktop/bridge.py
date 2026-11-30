@@ -80,9 +80,10 @@ class DesktopAPI:
                     if len(json.dumps(body, ensure_ascii=False)) > 370000:
                         raise ValueError("ข้อมูลชุดโพสต์มีขนาดใหญ่เกินไป")
                     if path.endswith("/content"):
-                        if not isinstance(body, dict) or set(body) != {"message"}:
+                        if (not isinstance(body, dict) or "message" not in body or set(body) - {"message", "includeImage"}
+                                or ("includeImage" in body and type(body["includeImage"]) is not bool)):
                             raise ValueError("ข้อมูลข้อความโพสต์ไม่ถูกต้อง")
-                        result = self._posts().update_message(body["message"])
+                        result = self._posts().update_message(body["message"], include_image=body.get("includeImage"))
                     else:
                         result = self._posts().preset_command(body)
                     return {"status": 200, "body": result}

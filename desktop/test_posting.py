@@ -81,6 +81,23 @@ class BrowserTests(unittest.TestCase):
         self.assertIn("60 วัน", MESSAGE)
         self.assertEqual(MESSAGE.count("อันดับ 1 เงินรางวัล"), 3)
 
+    def test_text_only_prepare_needs_no_upload_control_and_does_not_submit(self):
+        html = fixture().replace('<input type="file" accept="image/*" onchange="attach()">', '')
+        browser = self.load(html)
+        dialog = browser.prepare(MESSAGE, None)
+        self.assertIsNotNone(dialog)
+        editor = self.driver.find_element(By.CSS_SELECTOR, '[contenteditable=true]')
+        self.assertEqual(browser.editor_text(editor).strip(), MESSAGE.strip())
+        self.assertEqual(self.driver.execute_script("return sent"), 0)
+        self.assertEqual(dialog.find_elements(By.CSS_SELECTOR, 'input[type=file]'), [])
+
+    def test_text_only_still_requires_anonymous_identity(self):
+        html = fixture(checked=False).replace('<input type="file" accept="image/*" onchange="attach()">', '')
+        browser = self.load(html)
+        with self.assertRaises(CheckRequired):
+            browser.prepare(MESSAGE, None)
+        self.assertEqual(self.driver.execute_script("return sent"), 0)
+
     def test_completed_send_does_not_scroll_or_click_share_or_copy_controls(self):
         browser = self.load(fixture())
         dialog = browser.prepare(MESSAGE, IMAGE)

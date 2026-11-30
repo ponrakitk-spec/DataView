@@ -63,10 +63,14 @@ class PostingService:
         self.thread.start()
 
     def content(self):
-        image, name, mime = self.selected_image()
         saved = self.content_metadata()
+        include = saved.get("includeImage") is not False  # Content saved before this option attaches an image.
+        name, preview = "", ""
+        if include:
+            image, name, mime = self.selected_image()
+            preview = f"data:{mime};base64," + base64.b64encode(image.read_bytes()).decode("ascii")
         return {"message": saved.get("message", (self.assets / "message.txt").read_text(encoding="utf-8").rstrip("\n")),
-                "imageName": name, "imagePreview": f"data:{mime};base64," + base64.b64encode(image.read_bytes()).decode("ascii")}
+                "imageName": name, "imagePreview": preview, "includeImage": include}
 
     def content_metadata(self):
         try:
@@ -91,16 +95,26 @@ class PostingService:
             raise ValueError("กรุณากรอกข้อความโพสต์ 1–60,000 ตัวอักษร")
         return message
 
-    def update_message(self, message):
+    def update_message(self, message, *, include_image=None):
+        """Save the text and, when given, whether an image is attached. None keeps the current choice."""
         message = self.validate_message(message)
+        if include_image is not None and type(include_image) is not bool:
+            raise ValueError("ตัวเลือกแนบรูปไม่ถูกต้อง")
         with self.lock:
             self.require_content_idle()
             saved = self.content_metadata()
-            changed = message != self.content()["message"]
-            self.write_json(self.state / "post-content.json", {**saved, "message": message})
-            if changed:
+            current = self.content()
+            changed = message != current["message"]
+            switched = include_image is not None and include_image != current["includeImage"]
+            update = {**saved, "message": message}
+            if include_image is not None:
+                update["includeImage"] = include_image
+            self.write_json(self.state / "post-content.json", update)
+            if changed or switched:
                 self.results = {}
-                self.message = "ใช้ข้อความใหม่แล้ว ตรวจข้อความและรูปก่อนเริ่มโพสต์"
+                self.message = ("ใช้ข้อความใหม่แล้ว ตรวจข้อความและรูปก่อนเริ่มโพสต์" if changed else
+                                "แนบรูปภาพแล้ว ตรวจข้อความและรูปก่อนเริ่มโพสต์" if include_image else
+                                "จะโพสต์ข้อความอย่างเดียว ไม่แนบรูปภาพ")
             return self.content()
 
     def read_presets(self):
@@ -110,7 +124,7 @@ class PostingService:
             return []
         except (OSError, ValueError) as error:
             raise ValueError("อ่านชุดโพสต์ที่บันทึกไว้ไม่สำเร็จ") from error
-        if not isinstance(data, list) or any(not isinstance(p, dict) or not all(isinstance(p.get(k), str) for k in ("id", "name", "message", "file", "imageName")) for p in data):
+        if not isinstance(data, list) or any(not isinstance(p, dict) or not all(isinstance(p.get(k), str) for k in ("id", "name", "message", "file", "imageName")) or type(p.get("includeImage", True)) is not bool for p in data):
             raise ValueError("ข้อมูลชุดโพสต์ที่บันทึกไว้ไม่ถูกต้อง")
         return data
 
@@ -137,10 +151,12 @@ class PostingService:
                 name = name.strip()
                 if any(p["name"].casefold() == name.casefold() for p in presets):
                     raise ValueError("มีชุดโพสต์ชื่อนี้แล้ว กรุณาใช้ชื่ออื่น")
+                # The selection is remembered even when it is not attached; its bytes are not read here.
                 image, image_name, _ = self.selected_image()
                 filename = image.name if image.parent == self.state / "posting-images" else ""
                 selected_id = uuid.uuid4().hex
-                presets.append({"id": selected_id, "name": name, "message": message, "file": filename, "imageName": image_name})
+                presets.append({"id": selected_id, "name": name, "message": message, "file": filename, "imageName": image_name,
+                                "includeImage": self.content_metadata().get("includeImage") is not False})
                 self.write_json(self.state / "post-presets.json", presets)
                 self.update_message(message)
                 self.message = f"บันทึกชุดโพสต์ {name} แล้ว"
@@ -150,10 +166,12 @@ class PostingService:
                     raise ValueError("ไม่พบชุดโพสต์ที่เลือก กรุณาเลือกใหม่")
                 if action == "load":
                     filename = preset["file"]
-                    if filename and (not re.fullmatch(r"[0-9a-f]{64}\.(jpg|png|webp)", filename) or not (self.state / "posting-images" / filename).is_file()):
+                    include = preset.get("includeImage", True)
+                    if include and filename and (not re.fullmatch(r"[0-9a-f]{64}\.(jpg|png|webp)", filename) or not (self.state / "posting-images" / filename).is_file()):
                         raise ValueError("ไม่พบรูปของชุดโพสต์นี้ กรุณาเลือกรูปและบันทึกใหม่")
                     message = self.validate_message(preset["message"])
-                    self.write_json(self.state / "post-content.json", {"file": filename, "name": preset["imageName"], "message": message})
+                    self.write_json(self.state / "post-content.json",
+                                    {"file": filename, "name": preset["imageName"], "message": message, "includeImage": include})
                     selected_id = preset["id"]
                     self.results = {}
                     self.message = f"เลือกชุดโพสต์ {preset['name']} แล้ว ตรวจข้อความและรูปก่อนเริ่ม"
@@ -203,7 +221,8 @@ class PostingService:
             directory.mkdir(parents=True, exist_ok=True)
             filename = hashlib.sha256(data).hexdigest() + "." + ext
             (directory / filename).write_bytes(data)  # Preserve the selected file bytes.
-            self.write_json(self.state / "post-content.json", {**self.content_metadata(), "file": filename, "name": path.name})
+            self.write_json(self.state / "post-content.json",
+                            {**self.content_metadata(), "file": filename, "name": path.name, "includeImage": True})
             with self.lock:
                 self.results = {}
                 self.message = "เลือกรูปแล้ว รูปที่ต่างจากเดิมถือเป็นงานชุดใหม่และโพสต์กลุ่มเดิมได้อีกครั้ง"
@@ -378,7 +397,7 @@ class PostingService:
         if not groups:
             raise ValueError("กรุณาเลือกอย่างน้อยหนึ่งกลุ่มก่อนเริ่ม")
         content = self.content()
-        message, image = content["message"], self.selected_image()[0]
+        message, image = content["message"], self.selected_image()[0] if content["includeImage"] else None
         campaign = campaign_id(message, image)
         ledger = Ledger(self.state / "post-history.sqlite3")
         try:
