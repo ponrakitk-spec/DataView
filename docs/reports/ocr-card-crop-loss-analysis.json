@@ -1,0 +1,1112 @@
+{
+  "synthetic": true,
+  "corpusId": "fresh-v3",
+  "split": "development",
+  "images": 72,
+  "stage": "read-only analysis of saved results; no OCR, rule trial or code change",
+  "temporaryScriptSha256": {
+    "ledger.mjs": "b1d3aa1bf63be36dc7f1f188b74f3221e54846a1f0faff042461b16b36a32b21",
+    "analyze.py": "1153dbc3952af6e5fa0354cae5b2339caf7a111802f9032127b476d3afb92741",
+    "report.py": "57547036b95f4cff891e282569f6efa68974b457a3801146286802e95bc01159"
+  },
+  "summarySha256": "8a269acd02e1b3deca3cbda10322a438a7e0ef7f3cf9c048e7f234415b2b5eed",
+  "detailsSha256": "dbbb477befc2507635303fb27c6a76bb4582da7a0afc838f2a72351795df4e43",
+  "guards": {
+    "resultSha256": {
+      "before": "084d362ace19cc5ad51fc87a06f194ba67b8279ee22ab0d4e034f7bbc64d6ecc",
+      "after": "5f2ca181840ee5cd11d2c117b38ff175847568bf606eab0fce7f7cb726184441"
+    },
+    "planSha256": "4231c08e18fb4fb6dc050fb3b89caf0c13cfadc42b4b3f34872c77746d0e639f",
+    "records": 72,
+    "imageBytes": "not read in this step; relies on the hashes recorded by the trial"
+  },
+  "replay": {
+    "calls": 144,
+    "instrumentedEqualsOriginal": 144,
+    "equalsSavedFieldsAndReview": {
+      "before": 72,
+      "after": 72
+    },
+    "scorePartsSumToScore": true,
+    "instrumentationAddedOrChangedLines": [
+      "      return { value, score, confidence: attempt.confidence, verified, agreeing, scope: attempt.field, profile: attempt.profile, index: attempts.indexOf(attempt), parts: { confidence: attempt.confidence, agreement: 10 * agreeing, profile: 30 * profileScore(stats, attempt.profile, field), localities: complete, cropped: croppedAddress } };",
+      "    (globalThis as any).__ledger?.push({ field, wholeLevels, options: structuredClone(options) });",
+      "export { addressTerms };"
+    ]
+  },
+  "byFieldAndKind": {
+    "name": {
+      "lost": {
+        "images": 1,
+        "variants": {
+          "blur": 1
+        },
+        "beforeWinnerProfile": {
+          "original": 1
+        },
+        "beforeWinnerSharedBy": {
+          "original": 1
+        },
+        "afterWinnerProfile": {
+          "contrast": 1
+        },
+        "afterWinnerSharedBy": {
+          "contrast+nameLine": 1
+        },
+        "afterExactCandidatePresent": 1,
+        "afterExactPresentButNotSelected": 1,
+        "beforeExactCandidatePresent": 1,
+        "gapWhenExactLost": [
+          9
+        ],
+        "afterMarginToOtherText": [
+          9
+        ]
+      },
+      "gained": {
+        "images": 5,
+        "variants": {
+          "clear": 1,
+          "compressed": 1,
+          "faint": 2,
+          "small": 1
+        },
+        "beforeWinnerProfile": {
+          "nameLine": 2,
+          "original": 3
+        },
+        "beforeWinnerSharedBy": {
+          "nameLine": 2,
+          "original": 3
+        },
+        "afterWinnerProfile": {
+          "contrast": 1,
+          "nameLine": 4
+        },
+        "afterWinnerSharedBy": {
+          "contrast": 1,
+          "contrast+nameLine": 1,
+          "nameLine": 3
+        },
+        "afterExactCandidatePresent": 5,
+        "afterExactPresentButNotSelected": 0,
+        "beforeExactCandidatePresent": 2,
+        "gapWhenExactLost": [],
+        "afterMarginToOtherText": [
+          0,
+          1,
+          1,
+          1,
+          10
+        ]
+      },
+      "changedOnly": {
+        "images": 1,
+        "variants": {
+          "small": 1
+        },
+        "beforeWinnerProfile": {
+          "contrast": 1
+        },
+        "beforeWinnerSharedBy": {
+          "contrast+nameLine": 1
+        },
+        "afterWinnerProfile": {
+          "nameLine": 1
+        },
+        "afterWinnerSharedBy": {
+          "nameLine": 1
+        },
+        "afterExactCandidatePresent": 0,
+        "afterExactPresentButNotSelected": 0,
+        "beforeExactCandidatePresent": 0,
+        "gapWhenExactLost": [],
+        "afterMarginToOtherText": [
+          1
+        ]
+      },
+      "unchanged": {
+        "images": 65,
+        "variants": {
+          "blur": 11,
+          "clear": 11,
+          "compressed": 11,
+          "faint": 10,
+          "skew": 12,
+          "small": 10
+        },
+        "beforeWinnerProfile": {
+          "contrast": 9,
+          "nameLine": 15,
+          "original": 41
+        },
+        "beforeWinnerSharedBy": {
+          "contrast": 6,
+          "contrast+nameLine": 2,
+          "contrast+nameLine+original": 20,
+          "contrast+original": 18,
+          "nameLine": 5,
+          "nameLine+original": 8,
+          "original": 6
+        },
+        "afterWinnerProfile": {
+          "contrast": 10,
+          "nameLine": 17,
+          "original": 38
+        },
+        "afterWinnerSharedBy": {
+          "contrast": 6,
+          "contrast+nameLine": 2,
+          "contrast+nameLine+original": 28,
+          "contrast+original": 10,
+          "nameLine": 5,
+          "nameLine+original": 7,
+          "original": 7
+        },
+        "afterExactCandidatePresent": 60,
+        "afterExactPresentButNotSelected": 3,
+        "beforeExactCandidatePresent": 59,
+        "gapWhenExactLost": [
+          0,
+          0,
+          6
+        ],
+        "afterMarginToOtherText": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          2,
+          6,
+          7,
+          9,
+          9,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          11,
+          11,
+          12,
+          12,
+          12,
+          12,
+          13,
+          16
+        ]
+      },
+      "changedTotal": 7
+    },
+    "taxId": {
+      "unchanged": {
+        "images": 72,
+        "variants": {
+          "blur": 12,
+          "clear": 12,
+          "compressed": 12,
+          "faint": 12,
+          "skew": 12,
+          "small": 12
+        },
+        "beforeWinnerProfile": {
+          "contrast": 13,
+          "original": 59
+        },
+        "beforeWinnerSharedBy": {
+          "contrast+original": 72
+        },
+        "afterWinnerProfile": {
+          "contrast": 13,
+          "original": 59
+        },
+        "afterWinnerSharedBy": {
+          "contrast+original": 72
+        },
+        "afterExactCandidatePresent": 72,
+        "afterExactPresentButNotSelected": 0,
+        "beforeExactCandidatePresent": 72,
+        "gapWhenExactLost": [],
+        "afterMarginToOtherText": []
+      },
+      "changedTotal": 0
+    },
+    "address": {
+      "lost": {
+        "images": 4,
+        "variants": {
+          "clear": 2,
+          "compressed": 1,
+          "faint": 1
+        },
+        "beforeWinnerProfile": {
+          "original": 4
+        },
+        "beforeWinnerSharedBy": {
+          "original": 4
+        },
+        "afterWinnerProfile": {
+          "addressBlock": 4
+        },
+        "afterWinnerSharedBy": {
+          "addressBlock": 4
+        },
+        "afterExactCandidatePresent": 4,
+        "afterExactPresentButNotSelected": 4,
+        "beforeExactCandidatePresent": 4,
+        "gapWhenExactLost": [
+          7,
+          7,
+          7,
+          8
+        ],
+        "afterMarginToOtherText": [
+          7,
+          7,
+          7,
+          8
+        ]
+      },
+      "gained": {
+        "images": 5,
+        "variants": {
+          "compressed": 4,
+          "skew": 1
+        },
+        "beforeWinnerProfile": {
+          "addressBlock": 1,
+          "original": 4
+        },
+        "beforeWinnerSharedBy": {
+          "addressBlock": 1,
+          "original": 4
+        },
+        "afterWinnerProfile": {
+          "addressBlock": 5
+        },
+        "afterWinnerSharedBy": {
+          "addressBlock": 3,
+          "addressBlock+contrast": 1,
+          "addressBlock+original": 1
+        },
+        "afterExactCandidatePresent": 5,
+        "afterExactPresentButNotSelected": 0,
+        "beforeExactCandidatePresent": 2,
+        "gapWhenExactLost": [],
+        "afterMarginToOtherText": [
+          7,
+          7,
+          8,
+          17,
+          18
+        ]
+      },
+      "changedOnly": {
+        "images": 19,
+        "variants": {
+          "clear": 1,
+          "compressed": 5,
+          "faint": 1,
+          "skew": 2,
+          "small": 10
+        },
+        "beforeWinnerProfile": {
+          "contrast": 10,
+          "original": 9
+        },
+        "beforeWinnerSharedBy": {
+          "contrast": 10,
+          "contrast+original": 1,
+          "original": 8
+        },
+        "afterWinnerProfile": {
+          "addressBlock": 19
+        },
+        "afterWinnerSharedBy": {
+          "addressBlock": 17,
+          "addressBlock+contrast": 1,
+          "addressBlock+contrast+original": 1
+        },
+        "afterExactCandidatePresent": 7,
+        "afterExactPresentButNotSelected": 6,
+        "beforeExactCandidatePresent": 7,
+        "gapWhenExactLost": [
+          7,
+          7,
+          7,
+          7,
+          8,
+          8
+        ],
+        "afterMarginToOtherText": [
+          5,
+          6,
+          6,
+          6,
+          6,
+          6,
+          7,
+          7,
+          7,
+          7,
+          7,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          19
+        ]
+      },
+      "unchanged": {
+        "images": 44,
+        "variants": {
+          "blur": 12,
+          "clear": 9,
+          "compressed": 2,
+          "faint": 10,
+          "skew": 9,
+          "small": 2
+        },
+        "beforeWinnerProfile": {
+          "contrast": 4,
+          "original": 40
+        },
+        "beforeWinnerSharedBy": {
+          "contrast": 3,
+          "contrast+original": 19,
+          "original": 22
+        },
+        "afterWinnerProfile": {
+          "addressBlock": 6,
+          "contrast": 3,
+          "original": 35
+        },
+        "afterWinnerSharedBy": {
+          "addressBlock+contrast": 1,
+          "addressBlock+contrast+original": 2,
+          "addressBlock+original": 3,
+          "contrast": 2,
+          "contrast+original": 17,
+          "original": 19
+        },
+        "afterExactCandidatePresent": 27,
+        "afterExactPresentButNotSelected": 6,
+        "beforeExactCandidatePresent": 27,
+        "gapWhenExactLost": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "afterMarginToOtherText": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          8,
+          18,
+          18,
+          19,
+          19
+        ]
+      },
+      "changedTotal": 28
+    }
+  },
+  "lostCases": {
+    "name": [
+      {
+        "variant": "blur",
+        "before": {
+          "winner": {
+            "profile": "original",
+            "scope": "whole",
+            "index": 0,
+            "score": 118,
+            "agreeing": 1,
+            "parts": {
+              "confidence": 93,
+              "agreement": 10,
+              "profile": 15,
+              "localities": 0,
+              "cropped": 0
+            }
+          },
+          "winnerSharedBy": [
+            "original"
+          ],
+          "marginToOtherText": 1,
+          "exactCandidates": 1,
+          "exactRank": 0,
+          "exactBest": {
+            "profile": "original",
+            "scope": "whole",
+            "index": 0,
+            "score": 118,
+            "agreeing": 1,
+            "parts": {
+              "confidence": 93,
+              "agreement": 10,
+              "profile": 15,
+              "localities": 0,
+              "cropped": 0
+            }
+          },
+          "gapWinnerMinusExact": 0,
+          "exactSharedBy": [
+            "original"
+          ],
+          "wholeLevels": null,
+          "rawContainsExpected": {
+            "wholeRaw": true,
+            "thaiLayoutRaw": true
+          }
+        },
+        "after": {
+          "winner": {
+            "profile": "contrast",
+            "scope": "whole",
+            "index": 1,
+            "score": 127,
+            "agreeing": 2,
+            "parts": {
+              "confidence": 92,
+              "agreement": 20,
+              "profile": 15,
+              "localities": 0,
+              "cropped": 0
+            }
+          },
+          "winnerSharedBy": [
+            "contrast",
+            "nameLine"
+          ],
+          "marginToOtherText": 9,
+          "exactCandidates": 1,
+          "exactRank": 2,
+          "exactBest": {
+            "profile": "original",
+            "scope": "whole",
+            "index": 0,
+            "score": 118,
+            "agreeing": 1,
+            "parts": {
+              "confidence": 93,
+              "agreement": 10,
+              "profile": 15,
+              "localities": 0,
+              "cropped": 0
+            }
+          },
+          "gapWinnerMinusExact": 9,
+          "exactSharedBy": [
+            "original"
+          ],
+          "wholeLevels": null,
+          "rawContainsExpected": {
+            "wholeRaw": true,
+            "thaiLayoutRaw": true
+          }
+        }
+      }
+    ],
+    "address": [
+      {
+        "variant": "clear",
+        "before": {
+          "winner": {
+            "profile": "original",
+            "scope": "whole",
+            "index": 0,
+            "score": 123,
+            "agreeing": 1,
+            "parts": {
+              "confidence": 93,
+              "agreement": 10,
+              "profile": 15,
+              "localities": 5,
+              "cropped": 0
+            }
+          },
+          "winnerSharedBy": [
+            "original"
+          ],
+          "marginToOtherText": 0,
+          "exactCandidates": 1,
+          "exactRank": 0,
+          "exactBest": {
+            "profile": "original",
+            "scope": "whole",
+            "index": 0,
+            "score": 123,
+            "agreeing": 1,
+            "parts": {
+              "confidence": 93,
+              "agreement": 10,
+              "profile": 15,
+              "localities": 5,
+              "cropped": 0
+            }
+          },
+          "gapWinnerMinusExact": 0,
+          "exactSharedBy": [
+            "original"
+          ],
+          "wholeLevels": 1,
+          "rawContainsExpected": {
+            "wholeRaw": true,
+            "thaiLayoutRaw": false,
+            "blockCropRaw": false
+          }
+        },
+        "after": {
+          "winner": {
+            "profile": "addressBlock",
+            "scope": "address",
+            "index": 3,
+            "score": 131,
+            "agreeing": 1,
+            "parts": {
+              "confidence": 93,
+              "agreement": 10,
+              "profile": 15,
+              "localities": 5,
+              "cropped": 8
+            }
+          },
+          "winnerSharedBy": [
+            "addressBlock"
+          ],
+          "marginToOtherText": 8,
+          "exactCandidates": 1,
+          "exactRank": 1,
+          "exactBest": {
+            "profile": "original",
+            "scope": "whole",
+            "index": 0,
+            "score": 123,
+            "agreeing": 1,
+            "parts": {
+              "confidence": 93,
+              "agreement": 10,
+              "profile": 15,
+              "localities": 5,
+              "cropped": 0
+            }
+          },
+          "gapWinnerMinusExact": 8,
+          "exactSharedBy": [
+            "original"
+          ],
+          "wholeLevels": 1,
+          "rawContainsExpected": {
+            "wholeRaw": true,
+            "thaiLayoutRaw": false,
+            "blockCropRaw": false
+          }
+        },
+        "wholeReadsEqual": true,
+        "addressBlockAfter": {
+          "source": "crop",
+          "selectedRows": 0,
+          "confidence": 93,
+          "edits": {
+            "substitutedInFirstPart": 0,
+            "substitutedInLocalityPart": 0,
+            "missingInFirstPart": 0,
+            "missingInLocalityPart": 0,
+            "extraInFirstPart": 1,
+            "extraInLocalityPart": 0
+          }
+        }
+      },
+      {
+        "variant": "compressed",
+        "before": {
+          "winner": {
+            "profile": "original",
+            "scope": "whole",
+            "index": 0,
+            "score": 133,
+            "agreeing": 1,
+            "parts": {
+              "confidence": 93,
+              "agreement": 10,
+              "profile": 15,
+              "localities": 15,
+              "cropped": 0
+            }
+          },
+          "winnerSharedBy": [
+            "original"
+          ],
+          "marginToOtherText": 6,
+          "exactCandidates": 1,
+          "exactRank": 0,
+          "exactBest": {
+            "profile": "original",
+            "scope": "whole",
+            "index": 0,
+            "score": 133,
+            "agreeing": 1,
+            "parts": {
+              "confidence": 93,
+              "agreement": 10,
+              "profile": 15,
+              "localities": 15,
+              "cropped": 0
+            }
+          },
+          "gapWinnerMinusExact": 0,
+          "exactSharedBy": [
+            "original"
+          ],
+          "wholeLevels": 3,
+          "rawContainsExpected": {
+            "wholeRaw": true,
+            "thaiLayoutRaw": false,
+            "blockCropRaw": false
+          }
+        },
+        "after": {
+          "winner": {
+            "profile": "addressBlock",
+            "scope": "address",
+            "index": 3,
+            "score": 140,
+            "agreeing": 1,
+            "parts": {
+              "confidence": 92,
+              "agreement": 10,
+              "profile": 15,
+              "localities": 15,
+              "cropped": 8
+            }
+          },
+          "winnerSharedBy": [
+            "addressBlock"
+          ],
+          "marginToOtherText": 7,
+          "exactCandidates": 1,
+          "exactRank": 1,
+          "exactBest": {
+            "profile": "original",
+            "scope": "whole",
+            "index": 0,
+            "score": 133,
+            "agreeing": 1,
+            "parts": {
+              "confidence": 93,
+              "agreement": 10,
+              "profile": 15,
+              "localities": 15,
+              "cropped": 0
+            }
+          },
+          "gapWinnerMinusExact": 7,
+          "exactSharedBy": [
+            "original"
+          ],
+          "wholeLevels": 3,
+          "rawContainsExpected": {
+            "wholeRaw": true,
+            "thaiLayoutRaw": true,
+            "blockCropRaw": false
+          }
+        },
+        "wholeReadsEqual": true,
+        "addressBlockAfter": {
+          "source": "crop",
+          "selectedRows": 0,
+          "confidence": 92,
+          "edits": {
+            "substitutedInFirstPart": 0,
+            "substitutedInLocalityPart": 0,
+            "missingInFirstPart": 0,
+            "missingInLocalityPart": 0,
+            "extraInFirstPart": 0,
+            "extraInLocalityPart": 1
+          }
+        }
+      },
+      {
+        "variant": "clear",
+        "before": {
+          "winner": {
+            "profile": "original",
+            "scope": "whole",
+            "index": 0,
+            "score": 133,
+            "agreeing": 1,
+            "parts": {
+              "confidence": 93,
+              "agreement": 10,
+              "profile": 15,
+              "localities": 15,
+              "cropped": 0
+            }
+          },
+          "winnerSharedBy": [
+            "original"
+          ],
+          "marginToOtherText": 1,
+          "exactCandidates": 1,
+          "exactRank": 0,
+          "exactBest": {
+            "profile": "original",
+            "scope": "whole",
+            "index": 0,
+            "score": 133,
+            "agreeing": 1,
+            "parts": {
+              "confidence": 93,
+              "agreement": 10,
+              "profile": 15,
+              "localities": 15,
+              "cropped": 0
+            }
+          },
+          "gapWinnerMinusExact": 0,
+          "exactSharedBy": [
+            "original"
+          ],
+          "wholeLevels": 3,
+          "rawContainsExpected": {
+            "wholeRaw": true,
+            "thaiLayoutRaw": false,
+            "blockCropRaw": false
+          }
+        },
+        "after": {
+          "winner": {
+            "profile": "addressBlock",
+            "scope": "address",
+            "index": 3,
+            "score": 140,
+            "agreeing": 1,
+            "parts": {
+              "confidence": 92,
+              "agreement": 10,
+              "profile": 15,
+              "localities": 15,
+              "cropped": 8
+            }
+          },
+          "winnerSharedBy": [
+            "addressBlock"
+          ],
+          "marginToOtherText": 7,
+          "exactCandidates": 1,
+          "exactRank": 1,
+          "exactBest": {
+            "profile": "original",
+            "scope": "whole",
+            "index": 0,
+            "score": 133,
+            "agreeing": 1,
+            "parts": {
+              "confidence": 93,
+              "agreement": 10,
+              "profile": 15,
+              "localities": 15,
+              "cropped": 0
+            }
+          },
+          "gapWinnerMinusExact": 7,
+          "exactSharedBy": [
+            "original"
+          ],
+          "wholeLevels": 3,
+          "rawContainsExpected": {
+            "wholeRaw": true,
+            "thaiLayoutRaw": true,
+            "blockCropRaw": false
+          }
+        },
+        "wholeReadsEqual": true,
+        "addressBlockAfter": {
+          "source": "crop",
+          "selectedRows": 0,
+          "confidence": 92,
+          "edits": {
+            "substitutedInFirstPart": 0,
+            "substitutedInLocalityPart": 0,
+            "missingInFirstPart": 0,
+            "missingInLocalityPart": 0,
+            "extraInFirstPart": 1,
+            "extraInLocalityPart": 0
+          }
+        }
+      },
+      {
+        "variant": "faint",
+        "before": {
+          "winner": {
+            "profile": "original",
+            "scope": "whole",
+            "index": 0,
+            "score": 133,
+            "agreeing": 1,
+            "parts": {
+              "confidence": 93,
+              "agreement": 10,
+              "profile": 15,
+              "localities": 15,
+              "cropped": 0
+            }
+          },
+          "winnerSharedBy": [
+            "original"
+          ],
+          "marginToOtherText": 1,
+          "exactCandidates": 1,
+          "exactRank": 0,
+          "exactBest": {
+            "profile": "original",
+            "scope": "whole",
+            "index": 0,
+            "score": 133,
+            "agreeing": 1,
+            "parts": {
+              "confidence": 93,
+              "agreement": 10,
+              "profile": 15,
+              "localities": 15,
+              "cropped": 0
+            }
+          },
+          "gapWinnerMinusExact": 0,
+          "exactSharedBy": [
+            "original"
+          ],
+          "wholeLevels": 3,
+          "rawContainsExpected": {
+            "wholeRaw": true,
+            "thaiLayoutRaw": false,
+            "blockCropRaw": false
+          }
+        },
+        "after": {
+          "winner": {
+            "profile": "addressBlock",
+            "scope": "address",
+            "index": 3,
+            "score": 140,
+            "agreeing": 1,
+            "parts": {
+              "confidence": 92,
+              "agreement": 10,
+              "profile": 15,
+              "localities": 15,
+              "cropped": 8
+            }
+          },
+          "winnerSharedBy": [
+            "addressBlock"
+          ],
+          "marginToOtherText": 7,
+          "exactCandidates": 1,
+          "exactRank": 1,
+          "exactBest": {
+            "profile": "original",
+            "scope": "whole",
+            "index": 0,
+            "score": 133,
+            "agreeing": 1,
+            "parts": {
+              "confidence": 93,
+              "agreement": 10,
+              "profile": 15,
+              "localities": 15,
+              "cropped": 0
+            }
+          },
+          "gapWinnerMinusExact": 7,
+          "exactSharedBy": [
+            "original"
+          ],
+          "wholeLevels": 3,
+          "rawContainsExpected": {
+            "wholeRaw": true,
+            "thaiLayoutRaw": true,
+            "blockCropRaw": false
+          }
+        },
+        "wholeReadsEqual": true,
+        "addressBlockAfter": {
+          "source": "crop",
+          "selectedRows": 0,
+          "confidence": 92,
+          "edits": {
+            "substitutedInFirstPart": 0,
+            "substitutedInLocalityPart": 0,
+            "missingInFirstPart": 0,
+            "missingInLocalityPart": 0,
+            "extraInFirstPart": 1,
+            "extraInLocalityPart": 0
+          }
+        }
+      }
+    ]
+  },
+  "addressRowSelection": {
+    "before": {
+      "replayEqualsSaved": 72,
+      "outcomes": {
+        "noRowPassesLooksLikeAddress": 15,
+        "noRowsRotation": 12,
+        "selected": 45
+      },
+      "referenceRowsByOutcome": {
+        "noRowPassesLooksLikeAddress": {
+          "images": 15,
+          "unknownRotation": 0,
+          "rowsInside": {
+            "2": 15
+          },
+          "topRowChecked": 15,
+          "topRowConditions": {
+            "head=False house=False terms=True below0.42H=True": 15
+          },
+          "topRowHeightPxMedian": 54
+        },
+        "noRowsRotation": {
+          "images": 12,
+          "unknownRotation": 12,
+          "rowsInside": {},
+          "topRowChecked": 0,
+          "topRowConditions": {},
+          "topRowHeightPxMedian": null
+        },
+        "selected": {
+          "images": 45,
+          "unknownRotation": 0,
+          "rowsInside": {
+            "2": 45
+          },
+          "topRowChecked": 45,
+          "topRowConditions": {
+            "head=True house=False terms=True below0.42H=True": 45
+          },
+          "topRowHeightPxMedian": 53
+        }
+      }
+    },
+    "after": {
+      "replayEqualsSaved": 72,
+      "outcomes": {
+        "noRowPassesLooksLikeAddress": 42,
+        "noRowsRotation": 12,
+        "selected": 18
+      },
+      "referenceRowsByOutcome": {
+        "noRowPassesLooksLikeAddress": {
+          "images": 42,
+          "unknownRotation": 0,
+          "rowsInside": {
+            "2": 42
+          },
+          "topRowChecked": 42,
+          "topRowConditions": {
+            "head=False house=False terms=True below0.42H=True": 42
+          },
+          "topRowHeightPxMedian": 38.0
+        },
+        "noRowsRotation": {
+          "images": 12,
+          "unknownRotation": 12,
+          "rowsInside": {},
+          "topRowChecked": 0,
+          "topRowConditions": {},
+          "topRowHeightPxMedian": null
+        },
+        "selected": {
+          "images": 18,
+          "unknownRotation": 0,
+          "rowsInside": {
+            "2": 18
+          },
+          "topRowChecked": 18,
+          "topRowConditions": {
+            "head=False house=False terms=True below0.42H=True": 1,
+            "head=True house=False terms=True below0.42H=True": 17
+          },
+          "topRowHeightPxMedian": 39.0
+        }
+      }
+    },
+    "transition": {
+      "noRowPassesLooksLikeAddress -> noRowPassesLooksLikeAddress": 13,
+      "noRowPassesLooksLikeAddress -> selected": 2,
+      "noRowsRotation -> noRowsRotation": 12,
+      "selected -> noRowPassesLooksLikeAddress": 29,
+      "selected -> selected": 16
+    }
+  },
+  "addressBlockAfter": {
+    "noSelectedRows": {
+      "images": 54,
+      "blockValueEmpty": 20,
+      "blockWins": 23,
+      "blockWinsExact": 11,
+      "blockWinsWrongWithExactAvailable": 8,
+      "lost": 4,
+      "gained": 5
+    },
+    "selectedRows": {
+      "images": 18,
+      "blockValueEmpty": 0,
+      "blockWins": 11,
+      "blockWinsExact": 0,
+      "blockWinsWrongWithExactAvailable": 2,
+      "lost": 0,
+      "gained": 0
+    }
+  }
+}
