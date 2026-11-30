@@ -1,0 +1,610 @@
+{
+  "policyId": "ocr-text-policy-v2-reject-name-digits",
+  "synthetic": true,
+  "origin": "invented",
+  "sourceSha256": "685c2987a0aa2c51437f0dc2c6bd85245cc7f9736e31d9cc81ce968529d3c430",
+  "changes": [
+    {
+      "id": "TEXT-noise-5",
+      "rule": "Reject the name reading instead of removing its trailing digit; user decision on 2026-11-30. This is a policy change, not an OCR accuracy gain."
+    }
+  ],
+  "cases": [
+    {
+      "id": "TEXT-title-1",
+      "category": "title",
+      "field": "name",
+      "input": "ชื่อตัวและชื่อสกุล นาย สมมติ ทดสอบดี",
+      "located": false,
+      "expected": {
+        "value": "สมมติ ทดสอบดี",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-title-2",
+      "category": "title",
+      "field": "name",
+      "input": "ชื่อตัวและชื่อสกุล นางสาว ตัวอย่าง สังเคราะห์",
+      "located": false,
+      "expected": {
+        "value": "ตัวอย่าง สังเคราะห์",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-title-3",
+      "category": "title",
+      "field": "name",
+      "input": "ชื่อตัวและชื่อสกุล นาง ทดสอบ สมมติวงศ์",
+      "located": false,
+      "expected": {
+        "value": "ทดสอบ สมมติวงศ์",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-title-4",
+      "category": "title",
+      "field": "name",
+      "input": "น.ส. สมมติ ใจทดสอบ",
+      "located": false,
+      "expected": {
+        "value": "สมมติ ใจทดสอบ",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-title-5",
+      "category": "title",
+      "field": "name",
+      "input": "เด็กชาย ทดสอบ สังเคราะห์ศรี",
+      "located": false,
+      "expected": {
+        "value": "ทดสอบ สังเคราะห์ศรี",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-title-6",
+      "category": "title",
+      "field": "name",
+      "input": "เด็กหญิง ตัวอย่าง สมมติรัตน์",
+      "located": false,
+      "expected": {
+        "value": "ตัวอย่าง สมมติรัตน์",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-tone-1",
+      "category": "tone",
+      "field": "name",
+      "input": "กิ่งแก้ว ทดสอบใหม่",
+      "located": true,
+      "expected": {
+        "value": "กิ่งแก้ว ทดสอบใหม่",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-tone-2",
+      "category": "tone",
+      "field": "name",
+      "input": "น้ำฝน สมมติรุ่งเรือง",
+      "located": true,
+      "expected": {
+        "value": "น้ำฝน สมมติรุ่งเรือง",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-tone-3",
+      "category": "tone",
+      "field": "name",
+      "input": "จันทร์เพ็ญ สังเคราะห์ศรี",
+      "located": true,
+      "expected": {
+        "value": "จันทร์เพ็ญ สังเคราะห์ศรี",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-tone-4",
+      "category": "tone",
+      "field": "name",
+      "input": "ต้อยติ่ง ทดสอบไว้ก่อน",
+      "located": true,
+      "expected": {
+        "value": "ต้อยติ่ง ทดสอบไว้ก่อน",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-tone-5",
+      "category": "tone",
+      "field": "name",
+      "input": "ฟ้าใส สมมติเรื่อยมา",
+      "located": true,
+      "expected": {
+        "value": "ฟ้าใส สมมติเรื่อยมา",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-tone-6",
+      "category": "tone",
+      "field": "name",
+      "input": "ปู่เจ้า ตัวอย่างเกื้อกูล",
+      "located": true,
+      "expected": {
+        "value": "ปู่เจ้า ตัวอย่างเกื้อกูล",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-noise-1",
+      "category": "noise",
+      "field": "name",
+      "input": "| สมมติ ทดสอบดี",
+      "located": true,
+      "expected": {
+        "value": "สมมติ ทดสอบดี",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-noise-2",
+      "category": "noise",
+      "field": "name",
+      "input": "สมมติ ทดสอบดี _",
+      "located": true,
+      "expected": {
+        "value": "สมมติ ทดสอบดี",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-noise-3",
+      "category": "noise",
+      "field": "name",
+      "input": "ชื่อตัวและชื่อสกุล นาย สมมติ ใจทดสอบ |",
+      "located": false,
+      "expected": {
+        "value": "สมมติ ใจทดสอบ",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-noise-4",
+      "category": "noise",
+      "field": "name",
+      "input": "= ตัวอย่าง สังเคราะห์ ~",
+      "located": true,
+      "expected": {
+        "value": "ตัวอย่าง สังเคราะห์",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-noise-5",
+      "category": "noise",
+      "field": "name",
+      "input": "ทดสอบ  สมมติวงศ์ 1",
+      "located": true,
+      "expected": {
+        "value": "",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-noise-6",
+      "category": "noise",
+      "field": "name",
+      "input": "[ น้ำฝน สมมติรัตน์ ]",
+      "located": true,
+      "expected": {
+        "value": "น้ำฝน สมมติรัตน์",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-multiline_address-1",
+      "category": "multiline_address",
+      "field": "address",
+      "input": "ที่อยู่ 11/2 หมู่ 3 ถนนสมมติ\nตำบลทดสอบ อำเภอตัวอย่าง จังหวัดสังเคราะห์",
+      "expected": {
+        "value": "11/2 หมู่ 3 ถนนสมมติ ตำบลทดสอบ อำเภอตัวอย่าง จังหวัดสังเคราะห์",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-multiline_address-2",
+      "category": "multiline_address",
+      "field": "address",
+      "input": "ที่อยู่ 25 ซอยทดสอบ ถนนสมมติ\nแขวงตัวอย่าง เขตสังเคราะห์\nกรุงเทพมหานคร",
+      "expected": {
+        "value": "25 ซอยทดสอบ ถนนสมมติ แขวงตัวอย่าง เขตสังเคราะห์ กรุงเทพมหานคร",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-multiline_address-3",
+      "category": "multiline_address",
+      "field": "address",
+      "input": "ที่อยู่\n7/9 หมู่ 1 ตำบลสมมติ\nอำเภอทดสอบ จังหวัดตัวอย่าง",
+      "expected": {
+        "value": "7/9 หมู่ 1 ตำบลสมมติ อำเภอทดสอบ จังหวัดตัวอย่าง",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-multiline_address-4",
+      "category": "multiline_address",
+      "field": "address",
+      "input": "ที่อยู่ 300 หมู่บ้านสังเคราะห์ หมู่ 5\nถนนทดสอบ ตำบลสมมติ\nอำเภอตัวอย่าง จังหวัดทดสอบ",
+      "expected": {
+        "value": "300 หมู่บ้านสังเคราะห์ หมู่ 5 ถนนทดสอบ ตำบลสมมติ อำเภอตัวอย่าง จังหวัดทดสอบ",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-multiline_address-5",
+      "category": "multiline_address",
+      "field": "address",
+      "input": "48 ถนนตัวอย่าง\nแขวงสมมติ เขตทดสอบ กรุงเทพมหานคร",
+      "expected": {
+        "value": "48 ถนนตัวอย่าง แขวงสมมติ เขตทดสอบ กรุงเทพมหานคร",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-multiline_address-6",
+      "category": "multiline_address",
+      "field": "address",
+      "input": "ที่อยู่ 9/99 ซอยสมมติ 4\n\nตำบลทดสอบ อำเภอสังเคราะห์ จังหวัดตัวอย่าง",
+      "expected": {
+        "value": "9/99 ซอยสมมติ 4 ตำบลทดสอบ อำเภอสังเคราะห์ จังหวัดตัวอย่าง",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-abbreviation-1",
+      "category": "abbreviation",
+      "field": "address",
+      "input": "ที่อยู่ 12 ม.4 ต.สมมติ อ.ทดสอบ จ.ตัวอย่าง",
+      "expected": {
+        "value": "12 ม.4 ต.สมมติ อ.ทดสอบ จ.ตัวอย่าง",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-abbreviation-2",
+      "category": "abbreviation",
+      "field": "address",
+      "input": "ที่อยู่ 5/1 ถ.สมมติ ต.ทดสอบ อ.สังเคราะห์ จ.ตัวอย่าง",
+      "expected": {
+        "value": "5/1 ถ.สมมติ ต.ทดสอบ อ.สังเคราะห์ จ.ตัวอย่าง",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-abbreviation-3",
+      "category": "abbreviation",
+      "field": "address",
+      "input": "ที่อยู่ 88 ม.2 ต.ตัวอย่าง\nอ.สมมติ จ.ทดสอบ",
+      "expected": {
+        "value": "88 ม.2 ต.ตัวอย่าง อ.สมมติ จ.ทดสอบ",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-abbreviation-4",
+      "category": "abbreviation",
+      "field": "address",
+      "input": "ที่อยู่ 101 ซอยทดสอบ แขวงสมมติ เขตตัวอย่าง กทม.",
+      "expected": {
+        "value": "101 ซอยทดสอบ แขวงสมมติ เขตตัวอย่าง กทม.",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-abbreviation-5",
+      "category": "abbreviation",
+      "field": "address",
+      "input": "ที่อยู่ 64/3 หมู่ที่ 7 ต.สังเคราะห์ อ.เมืองทดสอบ จ.สมมติ",
+      "expected": {
+        "value": "64/3 หมู่ที่ 7 ต.สังเคราะห์ อ.เมืองทดสอบ จ.สมมติ",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-abbreviation-6",
+      "category": "abbreviation",
+      "field": "address",
+      "input": "ที่อยู่ 2 ม.11 ต.ทดสอบใหม่ อ.ตัวอย่าง จ.สมมติ 00000",
+      "expected": {
+        "value": "2 ม.11 ต.ทดสอบใหม่ อ.ตัวอย่าง จ.สมมติ 00000",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-thai_digits-1",
+      "category": "thai_digits",
+      "field": "address",
+      "input": "ที่อยู่ ๑๒/๓ หมู่ ๔ ตำบลสมมติ อำเภอทดสอบ",
+      "expected": {
+        "value": "12/3 หมู่ 4 ตำบลสมมติ อำเภอทดสอบ",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-thai_digits-2",
+      "category": "thai_digits",
+      "field": "address",
+      "input": "ที่อยู่ ๙๙ ถนนทดสอบ ๕ แขวงสมมติ เขตตัวอย่าง",
+      "expected": {
+        "value": "99 ถนนทดสอบ 5 แขวงสมมติ เขตตัวอย่าง",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-thai_digits-3",
+      "category": "thai_digits",
+      "field": "address",
+      "input": "ที่อยู่ ๒๕๐ ม.๘ ต.สังเคราะห์\nอ.ทดสอบ จ.สมมติ",
+      "expected": {
+        "value": "250 ม.8 ต.สังเคราะห์ อ.ทดสอบ จ.สมมติ",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-thai_digits-4",
+      "category": "thai_digits",
+      "field": "address",
+      "input": "๗/๑ ซอยสมมติ ๒ ตำบลตัวอย่าง จังหวัดทดสอบ",
+      "expected": {
+        "value": "7/1 ซอยสมมติ 2 ตำบลตัวอย่าง จังหวัดทดสอบ",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-thai_digits-5",
+      "category": "thai_digits",
+      "field": "taxId",
+      "input": "๐๙๐๐๐๐๐๐๐๐๐๑๑",
+      "expected": {
+        "value": "0900000000011",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-thai_digits-6",
+      "category": "thai_digits",
+      "field": "taxId",
+      "input": "๐ ๙ ๐ ๐ ๐ ๐ ๐ ๐ ๐ ๐ ๐ ๒ ๙",
+      "expected": {
+        "value": "0900000000029",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-stop_date-1",
+      "category": "stop_date",
+      "field": "address",
+      "input": "ที่อยู่ 15 หมู่ 2 ตำบลสมมติ อำเภอทดสอบ\nวันออกบัตร 1 ม.ค. 2569",
+      "expected": {
+        "value": "15 หมู่ 2 ตำบลสมมติ อำเภอทดสอบ",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-stop_date-2",
+      "category": "stop_date",
+      "field": "address",
+      "input": "ที่อยู่ 31 ถนนทดสอบ เขตสมมติ วันออกบัตร 2 ก.พ. 2569",
+      "expected": {
+        "value": "31 ถนนทดสอบ เขตสมมติ",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-stop_date-3",
+      "category": "stop_date",
+      "field": "address",
+      "input": "ที่อยู่ 4/4 ม.6 ต.ตัวอย่าง\nอ.ทดสอบ จ.สมมติ\nวันบัตรหมดอายุ 3 มี.ค. 2575",
+      "expected": {
+        "value": "4/4 ม.6 ต.ตัวอย่าง อ.ทดสอบ จ.สมมติ",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-stop_date-4",
+      "category": "stop_date",
+      "field": "address",
+      "input": "ที่อยู่ 77 ซอยสังเคราะห์ ตำบลทดสอบ\nDate of Issue 4 Apr 2026",
+      "expected": {
+        "value": "77 ซอยสังเคราะห์ ตำบลทดสอบ",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-stop_date-5",
+      "category": "stop_date",
+      "field": "address",
+      "input": "ที่อยู่ 52 หมู่ 9 ตำบลทดสอบ อำเภอสมมติ\nวันเกิด 5 พ.ค. 2530",
+      "expected": {
+        "value": "52 หมู่ 9 ตำบลทดสอบ อำเภอสมมติ",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-stop_date-6",
+      "category": "stop_date",
+      "field": "address",
+      "input": "ที่อยู่ 8 ถนนสมมติ แขวงทดสอบ\nเขตตัวอย่าง บัตรหมดอายุ 6 มิ.ย. 2575",
+      "expected": {
+        "value": "8 ถนนสมมติ แขวงทดสอบ เขตตัวอย่าง",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-rejection-1",
+      "category": "rejection",
+      "field": "name",
+      "input": "ชื่อตัวและชื่อสกุล",
+      "located": false,
+      "expected": {
+        "value": "",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-rejection-2",
+      "category": "rejection",
+      "field": "name",
+      "input": "วันเกิด 5 พ.ค. 2530",
+      "located": true,
+      "expected": {
+        "value": "",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-rejection-3",
+      "category": "rejection",
+      "field": "address",
+      "input": "ที่อยู่ ถนนสมมติ ตำบลทดสอบ อำเภอตัวอย่าง",
+      "expected": {
+        "value": "",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-rejection-4",
+      "category": "rejection",
+      "field": "address",
+      "input": "ชื่อตัวและชื่อสกุล นาย สมมติ ทดสอบดี",
+      "expected": {
+        "value": "",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-rejection-5",
+      "category": "rejection",
+      "field": "taxId",
+      "input": "0900000000011\n0900000000029",
+      "expected": {
+        "value": "",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    },
+    {
+      "id": "TEXT-rejection-6",
+      "category": "rejection",
+      "field": "taxId",
+      "input": "0900000000012",
+      "expected": {
+        "value": "",
+        "review": true
+      },
+      "synthetic": true,
+      "origin": "invented"
+    }
+  ]
+}

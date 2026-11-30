@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import textPolicyV2 from "./fixtures/ocr-text-policy-v2.json";
 import { cardFeedback, combineCardAttempts, extractAddressBlock, extractNameLine, parseCard, readTaxIdLine, type CardAttempt } from "../src/lib/withholding-ocr";
 
 for (const title of ["นาย", "นางสาว", "นาง"]) {
@@ -102,6 +103,35 @@ test("edge punctuation cleanup preserves the name evidence and internal characte
   }
   for (const raw of ["น้ำฝน สมมติรัตน์", "สมมติ ทดสอบ-ดี", "สมมติ ทดสอบ'ดี"]) {
     assert.equal(extractNameLine(raw, true), raw);
+  }
+});
+
+for (const raw of [
+  "สมมติ ทดสอบดี 1", "สมมติ ทดสอบดี1", "สมมติ1 ทดสอบดี",
+  "สมมติ ทดสอบดี ๑", "สมมติ ทดสอบดี๑", "สมมติ๑ ทดสอบดี",
+]) {
+  test(`reject a name reading containing a digit instead of deleting it: ${raw}`, () => {
+    assert.equal(extractNameLine(raw, true), "");
+    assert.equal(extractNameLine(`ชื่อตัวและชื่อสกุล นาย ${raw}`, false), "");
+    assert.equal(parseCard(`ชื่อตัวและชื่อสกุล นาย ${raw}`).name, "");
+  });
+}
+
+test("synthetic text policy v2 accepts or rejects all 48 readings and requests review", () => {
+  assert.equal(textPolicyV2.policyId, "ocr-text-policy-v2-reject-name-digits");
+  assert.equal(textPolicyV2.cases.length, 48);
+  assert.equal(new Set(textPolicyV2.cases.map(item => item.id)).size, 48);
+  for (const item of textPolicyV2.cases) {
+    assert.ok(item.synthetic && item.origin === "invented", item.id);
+    assert.ok(["name", "address", "taxId"].includes(item.field), item.id);
+    const field = item.field as "name" | "address" | "taxId";
+    const value = field === "name" ? extractNameLine(item.input, item.located === true)
+      : field === "address" ? extractAddressBlock(item.input) : readTaxIdLine(item.input);
+    assert.equal(value, item.expected.value, item.id);
+    const profile = field === "name" ? "nameLine" : field === "address" ? "addressBlock" : "numberLine";
+    const scan = combineCardAttempts([{ profile, field, confidence: 90,
+      fields: { name: "", address: "", taxId: "", [field]: value } }], {});
+    assert.equal(scan.review.includes(field), item.expected.review, item.id);
   }
 });
 

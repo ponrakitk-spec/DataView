@@ -40,6 +40,9 @@ export function extractNameLine(value: string, located: boolean) {
   const flexible = label ? line.slice(label.index + label[0].length).replace(/^น\s*\.\s*[ก-ฮ][ิีุู]?\s*\.\s*/, "") : line;
   // Applied only to a line that already passed the evidence tests above.
   const candidate = withoutCardTitle(flexible.replace(nameEdges, "")).replace(nameEdges, "");
+  // A digit means the reading is wrong: reject it for the user to check, never delete it.
+  // The range below also contains the Thai digits, so they are tested first.
+  if (/[0-9๐-๙]/.test(candidate)) return "";
   if (candidate.length < 6 || candidate.length > 90 || !/^[ก-๙ .'-]+$/.test(candidate) ||
       /(?:ชื่อ|สกุล|ที่อยู่|บัตร|ประจำตัว|เกิด|ประชาชน|ประเทศไทย|ศาสนา|พุทธ)/.test(candidate)) return "";
   return candidate;
