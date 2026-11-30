@@ -30,12 +30,16 @@ export function withoutCardTitle(value: string) {
   return value.trim().replace(title, "");
 }
 
+// Marks that OCR leaves at the edges of a name line (card rules and specks). Never removed inside a name.
+const nameEdges = /^[|_=~\[\]•:：.\s]+|[|_=~\[\]•:：.\s]+$/g;
+
 export function extractNameLine(value: string, located: boolean) {
   const line = tidy(value.normalize("NFC"));
   if (!line || (!located && !hasNameAnchor(line)) || otherField.test(line)) return "";
   const label = nameLabel.exec(line) ?? thaiNameLabel.exec(line);
   const flexible = label ? line.slice(label.index + label[0].length).replace(/^น\s*\.\s*[ก-ฮ][ิีุู]?\s*\.\s*/, "") : line;
-  const candidate = withoutCardTitle(flexible).replace(/^[•:：.\s]+|[•:：.\s]+$/g, "");
+  // Applied only to a line that already passed the evidence tests above.
+  const candidate = withoutCardTitle(flexible.replace(nameEdges, "")).replace(nameEdges, "");
   if (candidate.length < 6 || candidate.length > 90 || !/^[ก-๙ .'-]+$/.test(candidate) ||
       /(?:ชื่อ|สกุล|ที่อยู่|บัตร|ประจำตัว|เกิด|ประชาชน|ประเทศไทย|ศาสนา|พุทธ)/.test(candidate)) return "";
   return candidate;

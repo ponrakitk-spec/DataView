@@ -81,6 +81,30 @@ test("recover printed Thai name only from a supplied name region or label", () =
   assert.equal(extractNameLine("วันออกบัตร มิถุนายน", true), "");
 });
 
+for (const [raw, expected, located] of [
+  ["| สมมติ ทดสอบดี", "สมมติ ทดสอบดี", true],
+  ["สมมติ ทดสอบดี _", "สมมติ ทดสอบดี", true],
+  ["ชื่อตัวและชื่อสกุล นาย สมมติ ใจทดสอบ |", "สมมติ ใจทดสอบ", false],
+  ["= ตัวอย่าง สังเคราะห์ ~", "ตัวอย่าง สังเคราะห์", true],
+  ["[ น้ำฝน สมมติรัตน์ ]", "น้ำฝน สมมติรัตน์", true],
+] as const) {
+  test(`recover a supported name from punctuation at its edges: ${raw}`, () => {
+    assert.equal(extractNameLine(raw, located), expected);
+  });
+}
+
+test("edge punctuation cleanup preserves the name evidence and internal characters", () => {
+  for (const raw of ["| สมมติ ทดสอบดี", "[ น้ำฝน สมมติรัตน์ ]"]) {
+    assert.equal(extractNameLine(raw, false), "");
+  }
+  for (const raw of ["สมมติ | ทดสอบดี", "สมมติ_ทดสอบดี", "[ วันออกบัตร มิถุนายน ]", "[ ]"]) {
+    assert.equal(extractNameLine(raw, true), "");
+  }
+  for (const raw of ["น้ำฝน สมมติรัตน์", "สมมติ ทดสอบ-ดี", "สมมติ ทดสอบ'ดี"]) {
+    assert.equal(extractNameLine(raw, true), raw);
+  }
+});
+
 test("read the address across lines and stop at the issue date", () => {
   assert.equal(extractAddressBlock("ที่อยู่ ๙๙/๑ ถนนทดสอบ\nแขวงตัวอย่าง เขตทดสอบ กรุงเทพมหานคร วันออกบัตร\nมิถุนายน"),
     "99/1 ถนนทดสอบ แขวงตัวอย่าง เขตทดสอบ กรุงเทพมหานคร");
