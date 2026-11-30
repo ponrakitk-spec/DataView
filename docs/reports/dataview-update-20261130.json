@@ -1,0 +1,175 @@
+{
+  "updatedOn": "2026-11-30",
+  "stage": "local release folder updated; awaiting the Planner's check of the destination",
+  "sourceCommit": "c1065b5",
+  "version": "1.0.0 (unchanged; tell builds apart by hash, source and date)",
+  "release": {
+    "DataView.exe": {
+      "path": "release/DataView.exe",
+      "sha256": "901e8e4ee2c688298b72ffa382bcb23eb888acebc25d6393d950dbb71c97b49c",
+      "bytes": 47995804
+    },
+    "DataView-Windows-x64.zip": {
+      "path": "release/DataView-Windows-x64.zip",
+      "sha256": "f2fd5e2cf957e45f8ce50cb95b22cccf9206ff1eeb42798dabdcd3fcf4cb4ecd",
+      "bytes": 47590070
+    },
+    "อ่านก่อนใช้งาน.txt": {
+      "path": "release/อ่านก่อนใช้งาน.txt",
+      "sha256": "1b78d54000dce9a9bb47e587bc9b8a2fc6d90afa98782ea3d815c4710d000f45",
+      "bytes": 10719
+    }
+  },
+  "previousReleaseBackup": {
+    "DataView.exe": {
+      "path": "build/dataview-update-20261130/backup/DataView.exe",
+      "sha256": "b0086cc2fd97e16ab82245eb8a69046878c1bbe2c331dce73518751204fe4e05",
+      "bytes": 47996284
+    },
+    "DataView-Windows-x64.zip": {
+      "path": "build/dataview-update-20261130/backup/DataView-Windows-x64.zip",
+      "sha256": "134f2de9548b459345cf1db53f9e609e6a036010c9d3b3f4b975621c5885de5d",
+      "bytes": 47590124
+    },
+    "อ่านก่อนใช้งาน.txt": {
+      "path": "build/dataview-update-20261130/backup/อ่านก่อนใช้งาน.txt",
+      "sha256": "1b78d54000dce9a9bb47e587bc9b8a2fc6d90afa98782ea3d815c4710d000f45",
+      "bytes": 10719
+    }
+  },
+  "runtime": {
+    "python": "3.12.0",
+    "node": "v24.11.0",
+    "packages": {
+      "pillow": "13.0.0",
+      "pyinstaller": "6.22.3",
+      "pypdf": "7.2.0",
+      "pythonnet": "3.2.1",
+      "pywebview": "6.2.1",
+      "selenium": "4.38.0"
+    }
+  },
+  "staticChecks": {
+    "sourceCopyEqualsCommit": true,
+    "requiredModules": true,
+    "localImportClosureInExe": true,
+    "noMissingLocalWarnings": true,
+    "uiInExeEqualsBuilt": true,
+    "uiScriptsEqualMeasured2f07114Build": true,
+    "ocrAssetsEqualPinned": true,
+    "parserEquals2f07114": true,
+    "cardFrameEquals2f07114": true,
+    "noPrototypeInBundle": true,
+    "noTapOrObserverInBundle": true,
+    "noPrivateLookingEntries": true,
+    "postAssetsEqualCommittedBytes": true,
+    "zipIntegrity": true,
+    "zipExeEqualsExe": true,
+    "zipGuideEqualsGuide": true
+  },
+  "licenseEntries": 20,
+  "ocrAssetSha256": {
+    "ocr/OpenCV-LICENSE.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "ocr/Tesseract.js-LICENSE.txt": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "ocr/Tesseract.js-core-LICENSE.txt": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+    "ocr/eng.traineddata.gz": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+    "ocr/opencv.js": "b873c8211421da7b9bf41ae157a923f05a46a0b8d3e5904c44c6f3ad6d39a1bd",
+    "ocr/tesseract-core-lstm.wasm.js": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680",
+    "ocr/tesseract-core-relaxedsimd-lstm.wasm.js": "861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3",
+    "ocr/tesseract-core-simd-lstm.wasm.js": "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38",
+    "ocr/tha.traineddata.gz": "4550a5505184d1b79cf10416d5b19e643001d95411d5e717954dd26feef3ae74",
+    "ocr/worker.min.js": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d",
+    "ocr/worker.min.js.LICENSE.txt": "45f54171aeaa1d10c0c1a66f374b7bba1f02472b1487fbe892eec04f840002ac"
+  },
+  "uiSha256": {
+    "assets/card-ocr-DyjOX34p.js": "0c1f82f5117b909db64df8383b3afe5470c5318830c0563e1a0bf499f7948ff8",
+    "assets/ibm-plex-sans-thai-thai-400-normal-Bt1rR4gi.woff2": "2d66381c26d32bf2a95bfe559d1a5ed5475fcdac3fa128e45a33301010d42056",
+    "assets/ibm-plex-sans-thai-thai-400-normal-DKc8V4lk.woff": "06b31e6c79ac6e4cc2c2ca8ceebe5488f6a8ddec3ac19509b8ccd8746c620b72",
+    "assets/ibm-plex-sans-thai-thai-500-normal-BoHUoq0p.woff": "2b9ae8392edc288195c7ec86c47bc1f569266c43e436800730b844c3b30f713a",
+    "assets/ibm-plex-sans-thai-thai-500-normal-BrMc1XKn.woff2": "7e01c133031aba4ca902d81930096f0224d83f808014c1232016b49e0a7ecff6",
+    "assets/ibm-plex-sans-thai-thai-600-normal-BOwfviun.woff": "71bb1fb5a6e2ee9ee3966a11fed1d3051de61a6a0b7666bfb936b81a359eb97f",
+    "assets/ibm-plex-sans-thai-thai-600-normal-DvfsyWAn.woff2": "ea935955dc3bccb684f8fb772dbd429250dd0d3dfee9483995a3ee3456471df8",
+    "assets/ibm-plex-sans-thai-thai-700-normal-0moayseG.woff2": "0862e44c00761da16f929a078d2c6d5ed302b9eef84b143bc1c5a1c8a3a31878",
+    "assets/ibm-plex-sans-thai-thai-700-normal-Bo0ALcDh.woff": "7ccde46cb31b4f44e9ff215e482281417e80fbfde6d5b4b15377c86780c08f44",
+    "assets/index-ChTpA0bg.css": "e16d5e47a91a25e9e9e944e352a2148a41219ba387a4d1a05bfb16a5de55ba6f",
+    "assets/index-Colsf3qJ.js": "428bca59255d52e1bb358074fb1080600b0236e4d572d7307dcc1b5cf0385ae2",
+    "assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2": "c268b459a9329e59fecf39a17618efd44c71735532048d60b12aab76a8c14914",
+    "assets/manrope-greek-wght-normal-DL7QRZyv.woff2": "2fb2e8cbfd52ae46179a8b6024eb162f1f9c6de3d22d6e3a30d8f395de7220be",
+    "assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2": "3911b66d9f2e005a4b989223405d0e5032619c668597ba467cc76a23c8fffcfb",
+    "assets/manrope-latin-wght-normal-DHIcAJRg.woff2": "a30ddcd349703aff7464c34bef3fffdff405ee50c113440d7c8693c02d210972",
+    "assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2": "6bbb044ab420e07edb0a3042d2eb314b85e83a0182e945a15ab3b9092668dfd5",
+    "index.html": "b7958be2da59b144346b22697dd019eb631c3eb29783791535b3adacc3569bed",
+    "licenses/fontsource-ibm-plex-sans-thai.txt": "0eda9417087c7f8fd73ef70d2598e66bbf2e5fabc121fe796fa2e36b9eb16789",
+    "licenses/fontsource-variable-manrope.txt": "d826ab6583b12c26807d8716a545bdbbb672df04f48608a364ba9efdbe501c30",
+    "licenses/pypdf.txt": "a97ac230e5f33ef10a5367a850eb01f91f1a0b064e34742c7794d2294557f524",
+    "licenses/react-dom.txt": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "licenses/react.txt": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
+    "ocr/OpenCV-LICENSE.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "ocr/Tesseract.js-LICENSE.txt": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "ocr/Tesseract.js-core-LICENSE.txt": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+    "ocr/eng.traineddata.gz": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+    "ocr/opencv.js": "b873c8211421da7b9bf41ae157a923f05a46a0b8d3e5904c44c6f3ad6d39a1bd",
+    "ocr/tesseract-core-lstm.wasm.js": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680",
+    "ocr/tesseract-core-relaxedsimd-lstm.wasm.js": "861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3",
+    "ocr/tesseract-core-simd-lstm.wasm.js": "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38",
+    "ocr/tha.traineddata.gz": "4550a5505184d1b79cf10416d5b19e643001d95411d5e717954dd26feef3ae74",
+    "ocr/worker.min.js": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d",
+    "ocr/worker.min.js.LICENSE.txt": "45f54171aeaa1d10c0c1a66f374b7bba1f02472b1487fbe892eec04f840002ac"
+  },
+  "postAssetSha256": {
+    "carslan-original.jpg": "0683c2f74880ef6b10f826c4965a58f4d9d2bd3eeafa0275939a5e8149fdf2e5",
+    "message.txt": "c203d1853c564ebfba9f6ad370deacf2ddd1ae4cc0099194b23e0181c15f601c"
+  },
+  "tests": {
+    "web": "47/47",
+    "desktopCardNode": "32/32",
+    "typecheck": "web and desktop passed",
+    "pythonDesktopBridgeWithholdingPosting": "78/78",
+    "pythonWorker": "11/11",
+    "uiRehearsalCandidateV2": "pass",
+    "packagedSmokeCandidateV2": "pass (isolated app data, no Facebook)",
+    "packagedSmokePlannerRerun": "pass (reported by the Planner)"
+  },
+  "oneSyntheticImageRead": {
+    "images": 1,
+    "exeSha256": "901e8e4ee2c688298b72ffa382bcb23eb888acebc25d6393d950dbb71c97b49c",
+    "imageSha256": "1ffa4e3af64d1d031e56f6341d2cf477889679a61e10dff84185bffc141e4954",
+    "milliseconds": 2750,
+    "attempts": 4,
+    "checks": {
+      "threeStringFields": true,
+      "attemptsPresent": true,
+      "cardTextAttemptsPresent": true,
+      "nameAndAddressNeedReview": true
+    }
+  },
+  "packagingFailure": "candidate v1 carried post_assets/message.txt with CRLF from git archive; the UI rehearsal failed; kept under build, repackaged with the committed LF bytes as candidate v2",
+  "logSha256": {
+    "card-test.log": "65fec87334725e50ae954795462115997ed1ea6e3b2b976c2c4f9b737fbc5a89",
+    "package-v2.log": "da5dafd943c215faf5363c16b4856156aa612d540ffeff6af4923001ded1be78",
+    "package.log": "08d9acb7918c3937b155aa7a2af4391ecf5d58f247633802d7e7378a38aa12ea",
+    "py-desktop.log": "dfaf54be8d76c24cbd4936951d1fa5792b632d1a52126f7c6873565e4fb970d8",
+    "py-worker.log": "cac1db0cd9185f14e711731ae36a59ebdad4a031dc0ea86cee0fdec075a56e0d",
+    "test-native-v2.log": "53ee5b0c74384a26aff7b65d7ccddbee1922fb808ee45bdc1f6a4bea8c97b4b2",
+    "test-native.log": "53ee5b0c74384a26aff7b65d7ccddbee1922fb808ee45bdc1f6a4bea8c97b4b2",
+    "test-ui-v2.log": "1c6a7aebd53617b5313102087d6021f07c1ecb5e47275c1d510a8b0bed04c2ce",
+    "test-ui.log": "61fb0552ffa82d186062fecc8b64d9b5c52b00ad31a3ed9bf819efae030199d3",
+    "tsc.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ui-build.log": "72553a632a85728ad53492d15528ada8c200eb2100792e74e7066e1fdabb179c",
+    "web-test.log": "f5e88438c77475f826fe3a10edc2a983e81c79abd3484376ba608086991d335c"
+  },
+  "scriptSha256": {
+    "build_candidate.py": "1718fa258ba24633c479125ed10ed3bc298f7b6cfb5053d1fb25adc1c670f077",
+    "compare_release.py": "927e1f392098b50badca31b53b474d11b0fc77aa16738d11da3fb3d6716a7a2e",
+    "finish.py": "35550da1ccc1b1425ef6633deecd53e19a4dc6ad5247e4b19ac4be4998468e1b",
+    "inspect_candidate.py": "bebb3afa43f04dbf0524abeb5729b5741d056aea1e7c2dfbf8f8eab03205fcf7",
+    "package_v2.py": "6461197bff0bcc93295ad01d0664a971870263f748954a87f819acb5c35eef7a",
+    "smoke.py": "3f7f60e3076b2dfe2fae97fe6f890a52de62460d7a9198d69c9348bf807457b2"
+  },
+  "limitations": [
+    "accuracy was not benchmarked on this build",
+    "no real card images or unseen data",
+    "no real Chrome, Facebook or personal templates",
+    "the EXE is not code-signed"
+  ]
+}
