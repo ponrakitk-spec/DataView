@@ -19,6 +19,27 @@ def option(index, value=NAME, score=120, profile="nameLine"):
             "confidence": score - 25, "agreeing": 1}
 
 
+class CompactTests(unittest.TestCase):
+    def test_removes_every_ecmascript_whitespace_character(self):
+        spaces = ("\t\n\v\f\r \u00a0\u1680" +
+                  "".join(chr(code) for code in range(0x2000, 0x200b)) +
+                  "\u2028\u2029\u202f\u205f\u3000\ufeff")
+        for character in spaces:
+            with self.subTest(codepoint=f"U+{ord(character):04X}"):
+                self.assertEqual(subject.compact("a" + character + "b"), "ab")
+
+    def test_preserves_controls_and_format_characters_not_removed_by_javascript(self):
+        for character in "\u001c\u001d\u001e\u001f\u0085\u180e\u200b":
+            with self.subTest(codepoint=f"U+{ord(character):04X}"):
+                self.assertEqual(subject.compact("a" + character + "b"), "a" + character + "b")
+
+    def test_normalizes_nfc_without_compatibility_folding(self):
+        self.assertEqual(subject.compact("e\u0301"), "\u00e9")
+        self.assertEqual(subject.compact("\uff21"), "\uff21")
+        self.assertNotEqual(subject.compact("\uff21"), subject.compact("A"))
+        self.assertEqual(subject.compact("\u0e33"), "\u0e33")
+
+
 class ContestTests(unittest.TestCase):
     def test_no_different_name_has_no_opponent_or_margin(self):
         item = {"before": [option(0)], "after": [option(1, score=121), option(0)], "appendedIndex": 1}

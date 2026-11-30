@@ -3,11 +3,38 @@
   "corpusId": "fresh-v3",
   "split": "development",
   "images": 72,
-  "stage": "read-only analysis of saved results; no OCR, rule trial or code change",
+  "stage": "read-only analysis of saved results from a withdrawn prototype; no OCR, rule trial or code change",
+  "normalizationCorrection": {
+    "reason": "the first script grouped texts with Python \\s, which is not JavaScript's; v2 uses the shared helper",
+    "countsChanged": false,
+    "controls": 38,
+    "controlsEqualNode": 38,
+    "controlsWherePreviousKeyDiffered": 6,
+    "attemptValues": 1782,
+    "attemptValuesEqualNode": 1782,
+    "attemptValuesWherePreviousKeyDiffered": 0,
+    "charactersWhereKeysDiffer": [
+      "U+001C",
+      "U+001D",
+      "U+001E",
+      "U+001F",
+      "U+0085",
+      "U+FEFF"
+    ],
+    "attemptValuesContainingThem": 0,
+    "summaryEqual": true,
+    "detailsEqual": true
+  },
   "temporaryScriptSha256": {
     "ledger.mjs": "b1d3aa1bf63be36dc7f1f188b74f3221e54846a1f0faff042461b16b36a32b21",
-    "analyze.py": "1153dbc3952af6e5fa0354cae5b2339caf7a111802f9032127b476d3afb92741",
-    "report.py": "57547036b95f4cff891e282569f6efa68974b457a3801146286802e95bc01159"
+    "make-v2.py": "8a58bb8025d71e44b6f6e6adaa40b5f02064b32d21cd4fa2e99967faed9cc497",
+    "analyze-v2.py": "b698da098c1ed9ae72d856af26e56899fc76fc346064f217dca75e96d9e9fba0",
+    "parity.py": "ace6ed93f604ac2224dc6de6b694f129622f3fa06462c9872832a983884c14bb",
+    "report-v2.py": "760e55ae5a56bda433e5153733de94ebd06ae52c81464ae1f2888cf293f8b31b"
+  },
+  "sharedCompactHelper": {
+    "file": "desktop/ocr_name_competition_analysis.py",
+    "sha256": "8786a827b662898c93c2d24e2e91d265640cd3f0766e30d7b23c100383de1b25"
   },
   "summarySha256": "8a269acd02e1b3deca3cbda10322a438a7e0ef7f3cf9c048e7f234415b2b5eed",
   "detailsSha256": "dbbb477befc2507635303fb27c6a76bb4582da7a0afc838f2a72351795df4e43",
