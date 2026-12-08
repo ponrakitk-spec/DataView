@@ -380,6 +380,7 @@ class PostingService:
         self.check()
         options = webdriver.ChromeOptions()
         options.add_argument("--start-maximized")
+        options.page_load_strategy = "eager"  # A stalled Facebook image must not hold up navigation.
         driver = self.factory(options=options)
         self.browser = PostingBrowser(driver, self.check, self.progress)
         driver.set_page_load_timeout(60)

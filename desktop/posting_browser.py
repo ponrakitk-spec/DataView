@@ -4,7 +4,7 @@ import time
 from urllib.parse import urlsplit
 
 from selenium.common.exceptions import (ElementClickInterceptedException,
-    ElementNotInteractableException, StaleElementReferenceException)
+    ElementNotInteractableException, StaleElementReferenceException, WebDriverException)
 from selenium.webdriver.common.by import By
 
 from desktop.posting_store import (ANONYMOUS, ANONYMOUS_IDENTITY, CREATE_ANON, GROUPS_URL, GROUP_PENDING_LIMIT, PENDING,
@@ -86,6 +86,8 @@ class PostingBrowser:
 
     def set_visible(self, show):
         info = self.driver.execute_cdp_cmd("Browser.getWindowForTarget", {})
+        if not info:  # A closing Chrome can answer with nothing; keep the worker thread alive.
+            raise WebDriverException("Chrome returned no window information")
         current = info["bounds"].get("windowState", "normal")
         if not show:
             self.set_focus_emulation(True)
@@ -155,12 +157,24 @@ class PostingBrowser:
     def open(self):
         self.driver.get(GROUPS_URL)
 
+    def wait_for_joined_section(self):
+        # "eager" returns before Facebook has rendered; on timeout, scan() reports what is missing.
+        until = time.monotonic() + 20
+        while time.monotonic() < until:
+            try:
+                mains = [m for m in self.driver.find_elements(By.CSS_SELECTOR, '[role="main"],main') if m.is_displayed()]
+                if len(mains) == 1 and joined_group_rows(self.driver, mains[0]) is not None:
+                    return
+            except StaleElementReferenceException:
+                pass
+            self.wait(.5)
+
     def scan(self):
         self.close_draft()
         self.driver.switch_to.window(self.home)
         self.check()
         self.driver.get(GROUPS_URL)
-        self.wait(3)
+        self.wait_for_joined_section()
         seen, stable, expected = {}, 0, None
         for _ in range(300):
             self.checkpoint()

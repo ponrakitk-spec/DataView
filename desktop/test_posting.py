@@ -9,7 +9,7 @@ from unittest.mock import MagicMock, patch
 from urllib.parse import quote
 
 from selenium import webdriver
-from selenium.common.exceptions import StaleElementReferenceException
+from selenium.common.exceptions import StaleElementReferenceException, WebDriverException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.remote.webelement import WebElement
 
@@ -368,6 +368,20 @@ class BrowserTests(unittest.TestCase):
         self.assertEqual(count, 2)
         self.assertEqual([g.name for g in groups], ["Group One", "Group Two"])
 
+    def test_scan_waits_for_a_joined_heading_rendered_after_dom_ready(self):
+        html = """<main></main><script>setTimeout(()=>{document.querySelector('main').innerHTML=
+        "<h1>All groups you've joined (1)</h1><a href='https://www.facebook.com/groups/123/'>One</a>"},5000)</script>"""
+        browser = self.load("<main></main>")
+        original_get = self.driver.get
+        with patch.object(self.driver, "get", lambda _: original_get("data:text/html;charset=utf-8," + quote(html))):
+            groups, count = browser.scan()
+        self.assertEqual((len(groups), count), (1, 1))
+
+    def test_missing_window_info_is_a_webdriver_error_not_a_type_error(self):
+        driver = MagicMock(); driver.execute_cdp_cmd.return_value = None
+        with self.assertRaises(WebDriverException):
+            PostingBrowser(driver, lambda: None, lambda _: None).set_visible(True)
+
     def test_incomplete_scan_cannot_enable_posting(self):
         html = "<main><h1>All groups you've joined (2)</h1><a href='https://www.facebook.com/groups/123/'>One</a></main>"
         browser = self.load(html)
@@ -595,6 +609,19 @@ class ServiceTests(unittest.TestCase):
             server.local_chrome(options=options)
         passed = chrome.call_args.kwargs["options"]
         self.assertIn("--user-data-dir=" + str(server.STATE / "chrome-profile"), passed.arguments)
+
+    def test_posting_chrome_does_not_wait_for_every_image_to_load(self):
+        passed = {}
+        def factory(*, options):
+            passed["options"] = options
+            return MagicMock()
+        service = PostingService(threading.Lock(), factory=factory, state=Path(self.folder.name))
+        try:
+            with patch('desktop.posting.PostingBrowser'):
+                service.launch_browser()
+            self.assertEqual(passed["options"].page_load_strategy, "eager")
+        finally:
+            service.stop(); service.thread.join(3)
 
     def test_busy_posting_blocks_analysis(self):
         self.service.busy = True
